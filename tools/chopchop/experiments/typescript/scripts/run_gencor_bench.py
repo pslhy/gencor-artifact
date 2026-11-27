@@ -117,6 +117,7 @@ def gencor_statics(run_info, compiled, errors, elapsed, timeout):
     is_uv = bool(errors) and any("Cannot find name" in m for m in errors)
     is_synerr = False
     is_err = (bool(errors) and not is_uv) or is_synerr
+    timings = run_info.realizability_timings
     return {
         "decoded": run_info.num_tokens_generated,
         "llm_time": max(0.0, elapsed - run_info.total_realizability_time),
@@ -139,6 +140,19 @@ def gencor_statics(run_info, compiled, errors, elapsed, timeout):
         "num_tokens_guessed": run_info.num_tokens_guessed,
         "num_tokens_generated": run_info.num_tokens_generated,
         "total_realizability_time": run_info.total_realizability_time,
+        # Seconds, accumulated over all accepted and rejected candidate checks
+        # in this task. The existing total/check_after_gen_time is unchanged.
+        "lexing_time": timings.get("lexing_time", 0.0),
+        "parsing_time": timings.get("parsing_time", 0.0),
+        "syntax_conversion_time": timings.get("syntax_conversion_time", 0.0),
+        "type_constraint_time": timings.get("type_constraint_time", 0.0),
+        "nonempty_time": timings.get("nonempty_time", 0.0),
+        "check_without_lex_parse_time": max(
+            0.0,
+            run_info.total_realizability_time
+            - timings.get("lexing_time", 0.0)
+            - timings.get("parsing_time", 0.0),
+        ),
     }
 
 

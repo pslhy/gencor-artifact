@@ -7,7 +7,6 @@ import re
 import shlex
 import shutil
 import subprocess
-import sys
 import tempfile
 import threading
 import time
@@ -27,13 +26,6 @@ UNKNOWN = "UNKNOWN"
 
 class ScopeLensLspError(RuntimeError):
     pass
-
-
-class ScopeLensAnalysisError(ScopeLensLspError):
-    """The server failed to analyze a query; this is not an empty name set."""
-
-
-ANALYSIS_ERROR = -32050
 
 
 def _path_to_uri(path: Path) -> str:
@@ -117,7 +109,7 @@ class _JsonRpcEndpoint:
         self._stderr_thread = threading.Thread(target=self._read_stderr_loop, daemon=True)
         self._reader_thread.start()
         self._stderr_thread.start()
-        # Retire readers before interpreter finalization stops daemon threads.
+        # Close the server before interpreter finalization stops daemon threads.
         atexit.register(self.close)
 
     def close(self):
@@ -127,14 +119,6 @@ class _JsonRpcEndpoint:
                 self.proc.wait(timeout=2)
             except subprocess.TimeoutExpired:
                 self.proc.kill()
-                self.proc.wait()
-        # Recovery creates another process immediately. Retire the readers and
-        # pipes of this one so repeated failures do not leak file descriptors.
-        for thread in (self._reader_thread, self._stderr_thread):
-            thread.join(timeout=2)
-        for stream in (self.proc.stdin, self.proc.stdout, self.proc.stderr):
-            if stream is not None:
-                stream.close()
         atexit.unregister(self.close)
 
     def request(self, method: str, params: Any | None = None) -> Any:
@@ -147,13 +131,7 @@ class _JsonRpcEndpoint:
 
         response = self._wait_for_response(request_id)
         if "error" in response:
-            error = response["error"]
-            error_type = (
-                ScopeLensAnalysisError
-                if error.get("code") == ANALYSIS_ERROR
-                else ScopeLensLspError
-            )
-            raise error_type(f"{method} failed: {error}")
+            raise ScopeLensLspError(f"{method} failed: {response['error']}")
         return response.get("result")
 
     def notify(self, method: str, params: Any | None = None):
@@ -272,13 +250,6 @@ class _ScopeLensSession:
     def start(self):
         if self._rpc is not None:
             return
-        try:
-            self._start()
-        except BaseException:
-            self._discard_server()
-            raise
-
-    def _start(self):
         self._rpc = _JsonRpcEndpoint(self.server_command, timeout=self.timeout)
         self._rpc.request(
             "initialize",
@@ -332,8 +303,10 @@ class _ScopeLensSession:
             self._tmpdir.cleanup()
 
     def complete(self, code: str, line: int, character: int) -> list[dict[str, Any]]:
-        result = self._document_request(
-            code,
+        self.start()
+        self._update_document(code)
+        assert self._rpc is not None
+        result = self._rpc.request(
             "textDocument/completion",
             {
                 "textDocument": {"uri": self.uri},
@@ -344,45 +317,24 @@ class _ScopeLensSession:
         return _normalize_completion_items(result)
 
     def is_module(self, code: str, line: int, character: int) -> bool:
-        result = self._document_request(
-            code,
+        self.start()
+        self._update_document(code)
+        assert self._rpc is not None
+        result = self._rpc.request(
             "scopelens/isModule",
             {"uri": self.uri, "line": line, "character": character},
         )
         return bool(result)
 
     def undefined_module_members(self, code: str) -> list[dict]:
-        result = self._document_request(
-            code,
+        self.start()
+        self._update_document(code)
+        assert self._rpc is not None
+        result = self._rpc.request(
             "scopelens/undefinedModuleMembers",
             {"uri": self.uri},
         )
         return result or []
-
-    def _discard_server(self):
-        if self._rpc is not None:
-            self._rpc.close()
-            self._rpc = None
-        self._is_open = False
-        self._code = None
-
-    def _document_request(self, code: str, method: str, params: dict):
-        for attempt in range(2):
-            try:
-                self.start()
-                self._update_document(code)
-                assert self._rpc is not None
-                return self._rpc.request(method, params)
-            except ScopeLensAnalysisError as exc:
-                self._discard_server()
-                if attempt:
-                    raise ScopeLensAnalysisError(
-                        f"{method}: analysis failed after one server restart: {exc}"
-                    ) from exc
-                print(f"[ScopeLens recovery] {method}: restarting server after {exc}",
-                      file=sys.stderr, flush=True)
-        # The enclosing generation time_limit remains active across start and
-        # retry. Transport timeouts and cancellation propagate without retry.
 
     def stderr_tail(self) -> str:
         if self._rpc is None:

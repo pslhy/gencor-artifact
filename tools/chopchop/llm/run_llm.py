@@ -1,5 +1,5 @@
 import gc
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from collections import Counter, defaultdict
 from typing import Any
 import torch
@@ -37,6 +37,7 @@ class RunInfo:
     num_tokens_generated: int
     tries_per_token: Counter
     timed_out: bool = False
+    realizability_timings: dict[str, float] = field(default_factory=dict)
 
 
 class LanguageModelRunner:
@@ -137,6 +138,9 @@ class LanguageModelRunner:
         fixed_prefix: str = "",
         realizability_checker=None,
     ) -> RunInfo:
+        reset_timings = getattr(realizability_checker, "reset_timings", None)
+        if reset_timings is not None:
+            reset_timings()
         input_ids = self._tokenize_prompt(prompt, context, fixed_prefix)
         # `input_ids` already contains `fixed_prefix` (tokenized together with the
         # chat template, gencor-style -- the chat/prefix boundary tokens merge, so
@@ -206,6 +210,9 @@ class LanguageModelRunner:
                         num_tokens_generated=len(generated_tokens),
                         tries_per_token=try_counts,
                         timed_out=False,
+                        realizability_timings=dict(
+                            getattr(realizability_checker, "timings", {})
+                        ),
                     )
             else:
                 forbidden_tokens[tuple(generated_tokens)].add(new_token)
@@ -218,6 +225,9 @@ class LanguageModelRunner:
             num_tokens_generated=len(generated_tokens),
             tries_per_token=try_counts,
             timed_out=time.time() - start_time > config.timeout,
+            realizability_timings=dict(
+                getattr(realizability_checker, "timings", {})
+            ),
         )
 
     def __del__(self):

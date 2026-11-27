@@ -165,8 +165,8 @@ class TypeHeuristics:
                                                         bnd_active, bnd_reduced,
                                                         expressions):
                 return TypeSemanticCheckResult(terminal_seq, check_items=[], rejected=True)
-        # (0c) INC/DEC WRITE-TARGET probe (user design "reject a readonly LHS
-        #      when probing its current type for =/++"): a POSTFIX ++/-- writes the operand on
+        # (0c) INC/DEC WRITE-TARGET probe (user design "=/++의 LHS current type을
+        #      볼 때 readonly면 바로 reject"): a POSTFIX ++/-- writes the operand on
         #      its left. Probe the write exactly as tsc judges it (a bare `;` seal
         #      after the operator) and reject the operator on 2357 (operand is not a
         #      variable/property), 2540/2542 (readonly), 2588 (const). A PREFIX
@@ -268,7 +268,7 @@ class TypeHeuristics:
                     item = _dc_replace(item, continued_operand=True)
                 items.append(item)
         # (0c') ASSIGNMENT WRITE-TARGET gate, driven by the CHECK TARGETS (user
-        #      design "on =, reject if the LHS is not an assignment target", scoped to the Exp
+        #      design "=을 보고 왼쪽이 대입 대상이 아니면 reject", scoped to the Exp
         #      items SymbolsToCheck exposes): an assignment operator is judged only
         #      where it appears as an `assignment_rhs` frame of an ACTIVE Exp item.
         #      A declaration initializer's `=` (`const m: Map<..> =`, `let u =`,
@@ -284,8 +284,8 @@ class TypeHeuristics:
         if self._assignment_target_violation(items):
             return TypeSemanticCheckResult(terminal_seq, check_items=items, rejected=True)
         # Positions where the arrow-param (bnd=False) reading is a PHANTOM (user design:
-        # "outside a function argument, if expected is not functional (including
-        # absent expected), ignore arrow(False) and treat it as True(value-ref)"): an ACTIVE item none of whose
+        # "함수 인자 자리가 아니고 expected가 함수형이 아니면 -- expected 없음도 함수형 아님 --
+        # arrow(False)를 무시하고 True(value-ref)로 본다"): an ACTIVE item none of whose
         # interpretations could accept a function AND that is not in a grouped cover. A
         # trailing bare ident there cannot be an arrow param, so an ambiguous {True,False}
         # lineage is really a value-ref. The TYPE layer enforces it: the value reading
@@ -303,7 +303,7 @@ class TypeHeuristics:
         }
         # COLLAPSE the phantom arrow-param (False) lineage at those positions: with no
         # arrow route the ident IS a value-ref, so set its bnd to {True} (user design
-        # "in an expression outside a function argument with nonfunctional expected type, set its ident bnd=true").
+        # "expr인데 함수 인자 자리 아니고 expected 함수형 아니면 그 안의 ident는 bnd=true로").
         # Downstream consumers of bnd (the generic-annotation forcing's param-lineage
         # test) then see it as a plain value-ref; a genuine callback param (function
         # expected) is NOT arrow-dead, keeps {True,False}, and is left alone.
@@ -345,7 +345,7 @@ class TypeHeuristics:
         # A bnd value-ref FINALIZED by the following terminal (WS/operator/...)
         # at a position with NO live arrow route: it can only be a value
         # reference, so ask its OWN completed type -- do not fill (user design:
-        # "when WS follows, query the current type without filling -> undefined error ->
+        # "다음에 WS가 오면 채워넣지 않고 현재 타입 조회 -> undefined error ->
         # reject"). Direct, NOT via the frontier fill: at a bare-WS step no
         # active expr item is built (same as the ARROW step above), so the
         # fill's WS branch never runs and an undefined `t ` committed and
@@ -377,8 +377,8 @@ class TypeHeuristics:
                         if code in (2304, 2552, 2593, 2448):
                             return TypeSemanticCheckResult(
                                 terminal_seq, check_items=items, rejected=True)
-        # A member-access DOT on a `never` base (user design "block '.' when
-        # the base type is never"): NO member exists on never -- tsc reports 2339 for
+        # A member-access DOT on a `never` base (user design "베이스가 never면
+        # '.'을 막아야지"): NO member exists on never -- tsc reports 2339 for
         # EVERY name -- so the dot itself is the problem-introducing token.
         # Left accepted, the model strands INSIDE the member position with zero
         # valid continuations (observed mbpp/788: a redundant typeof guard on a
@@ -405,8 +405,8 @@ class TypeHeuristics:
                                 and (lk.type_text or "").strip() == "never"):
                             return TypeSemanticCheckResult(
                                 terminal_seq, check_items=items, rejected=True)
-        # NAME checks are NOT run as a separate pass (user design "handle name checking
-        # inside the type layer"): undefined / self-ref value-refs are caught
+        # NAME checks are NOT run as a separate pass (user design "변수명 검사를
+        # 하지 말고 타입 레이어에서"): undefined / self-ref value-refs are caught
         # by the type layer itself --
         #   * a FINALIZED ident in the fixed part (binary LHS `isFinit &&`, a
         #     WS-sealed `test `) hard-fails its type lookup on the name codes
@@ -418,14 +418,17 @@ class TypeHeuristics:
         #     prefix has no candidate and rejects, a self-ref candidate is dropped
         #     by the 2448/7022 probe (candidates_for_frontier) -- while a base of
         #     type `any` always accepts (call/member/index any rules).
-        # (1d) TRAILING ident RESERVED-WORD gate. This is the ONE name-shaped
+        # (1d) COMPLETED ident RESERVED-WORD gate. This is the ONE name-shaped
         #      check that cannot live in the type layer: a reserved keyword
         #      (`switch`/`case`/...) lexed as a bare ident parses as VALID tsc
         #      code, so no diagnostic and no completion mismatch ever fires
         #      (HumanEval/105). Everything else about the trailing ident
         #      (junk prefix, undefined name, self-ref) is handled by the
         #      completion-filled reachability check -- see the note above.
-        if full_tokens:
+        # A forming identifier may still grow past a reserved spelling
+        # (`in` -> `index`). Check it when step() seals the terminal with
+        # last_forming=False, before any following token can be accepted.
+        if full_tokens and not selection.get("last_forming", True):
             fin_i = len(full_tokens) - 1
             fin_tok = full_tokens[fin_i]
             vals = bnd_active.get(fin_i)
@@ -462,7 +465,10 @@ class TypeHeuristics:
         # (2) @TBOUND type-name refs (tbnd). value/member name errors are NOT
         #     separately name-checked -- handled implicitly by reachability
         #     completion (spec lines 15-16); bnd is consumed inside the frontier.
-        items.extend(self._build_tbound_items(view, terminal_seq, full_text, cum, full_tokens, cum_end))
+        items.extend(self._build_tbound_items(
+            view, terminal_seq, full_text, cum, full_tokens, cum_end,
+            last_forming=selection.get("last_forming", True),
+        ))
         # (2b) spec 7.4 grouped-vs-arrow, bnd-based (user design): a bare-identifier
         #      expr item in a cover paren is judged by its GRAMMAR lineages --
         #      grouped-committed idents are value-refs and ARE checked (prefix
@@ -477,7 +483,7 @@ class TypeHeuristics:
             if not (it.kind in (KIND_EXPR_ACTIVE, KIND_EXPR_REDUCED)
                     # the deferral question ("value-ref or a future param?") only
                     # exists for a TERMINAL that can be a binding name -- judge by
-                    # the token TYPE (user design "inspect the terminal type"), not the text
+                    # the token TYPE (user design "터미널을 봐야지"), not the text
                     # shape: the NULL literal's text matches the ident regex and
                     # slipped in here (mbpp/440 `return null;`).
                     and full_tokens[it.spos].type in self._bnd_syms
@@ -491,12 +497,21 @@ class TypeHeuristics:
         #      => it MAY be a bare arrow's param (`... map(x` -> `map(x => ...)`). Mark
         #      ACTIVE items so _analyze_active can, when the value-ref reading fails,
         #      validate the ARROW reading via the param gate (a fresh single/multi
-        #      bare param yields a clean callback). Only the trailing (candidate) token
-        #      matters -- an inner already-committed ident is decided by its own reduce.
+        #      bare param yields a clean callback). Horizontal whitespace does
+        #      not end a parameter reading. Line terminators require a still-open
+        #      parameter cover: `(x\n) => ...` is valid, `x\n=> ...` is not.
         trail_i = len(full_tokens) - 1
+        trailing_line_break = False
+        while trail_i >= 0 and full_tokens[trail_i].type == "WS":
+            trailing_line_break |= any(ch in full_tokens[trail_i].value
+                                       for ch in "\r\n\u2028\u2029")
+            trail_i -= 1
         trail_arrow = (trail_i >= 0
                        and full_tokens[trail_i].type in self._bnd_syms
                        and False in bnd_active.get(trail_i, set()))
+        if trail_arrow and trailing_line_break:
+            trail_arrow = self._spos_in_potential_arrow(
+                full_tokens[:trail_i + 1], trail_i, expr_starts)
         # in_potential_arrow is INDEPENDENT of trail_arrow: an active span sits in
         # a live arrow-capable cover regardless of whether the trailing token is a
         # bnd ident. In particular a JUST-CLOSED single-param cover `( a )` (trailing

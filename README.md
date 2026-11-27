@@ -1,81 +1,40 @@
 # Artifact for "When to Analyze: Attribute-Guided Semantic Filtering for Constrained Decoding"
 
-## Setup
+This package contains the GenCor implementation and the experimental data for the camera-ready paper.
 
-Tested on Ubuntu 22.04 (x86_64). Requires Bash and Python 3.8+.
+## Reproduce Tables 3–6
+
+Clone the repository and run the table check with Python 3.8 or later. It uses the Python standard library and runs on CPU.
 
 ```bash
 git clone https://github.com/pslhy/gencor-artifact.git
 cd gencor-artifact
-./setup.sh
+python3 artifact.py tables --check --output tables.json
 ```
 
-### Using the supplied Docker image
+The command recomputes and checks 264 values from the saved results. The final programs, per-task outcomes, timings and model settings are in `data/camera-ready/`. The benchmark tasks and unit tests are in `data/paper/datasets/`.
 
-Requires NVIDIA Container Toolkit.
+See the [reproduction guide](REPRODUCTION.md) for commands to regrade saved programs, repeat the GPU experiments, and reproduce the profiling measurements. The [reviewed revision](https://github.com/pslhy/gencor-artifact/tree/86bf580d0fde3e57b35994c6ddc3ff05c4064ce5) contains the data and instructions used during artifact evaluation.
+
+## Setup for generation and functional testing
+
+Run the following commands on Linux x86-64. Generating new programs also requires a CUDA-capable GPU with enough memory for the selected model.
 
 ```bash
-docker load --input gencor-artifact.tar.gz
+./setup.sh
+./setup.sh --check
+```
+
+To build the camera-ready Docker image from this checkout and use a GPU with the NVIDIA Container Toolkit, use the following commands.
+
+```bash
+docker build -t gencor-artifact:camera-ready .
 mkdir -p output
 docker run --rm -it --gpus device=0 \
   -v "$PWD/output:/opt/gencor-artifact/output" \
   -v gencor-huggingface:/opt/huggingface \
-  gencor-artifact:latest bash
+  gencor-artifact:camera-ready bash
 ```
-
-Run the commands below inside the container.
-
-## Effectiveness and Overhead of GenCor (Table 1 in the paper)
-
-- Generate Table 1 from the saved execution logs (CPU):
-
-  ```bash
-  python3 artifact.py --tables table1 --output output/table1
-  ```
-
-  Result: `output/table1/table1.txt`.
-
-- Full experiment (4 models, 5 seeds; GPU; estimated about 3 days):
-
-  ```bash
-  python3 artifact.py run --tables table1 --output output/full-table1
-  ```
-
-  Result: `output/full-table1/tables/table1.txt`.
-
-- One model and seed (CodeLlama 7B, seed 0; GPU; estimated 3–4 hours):
-
-  ```bash
-  python3 artifact.py run --tables table1 --models codellama-7b --seeds 0 --output output/rerun-table1
-  ```
-
-  Result: `output/rerun-table1/tables/table1.txt`.
-
-## Comparison with ChopChop (Table 2 in the paper)
-
-- Generate Table 2 from the included results (CPU):
-
-  ```bash
-  python3 artifact.py --tables table2 --output output/table2
-  ```
-
-  Result: `output/table2/table2.txt`.
-
-- Full experiment (4 models, 5 seeds; GPU; estimated 10–15 hours):
-
-  ```bash
-  python3 artifact.py run --tables table2 --output output/full-table2
-  ```
-
-  Result: `output/full-table2/tables/table2.txt`.
-
-- One model and seed (CodeLlama 7B, seed 0; GPU; estimated under 1 hour):
-
-  ```bash
-  python3 artifact.py run --tables table2 --models codellama-7b --seeds 0 --output output/rerun-table2
-  ```
-
-  Result: `output/rerun-table2/tables/table2.txt`.
 
 ## Running GenCor on Other Tasks
 
@@ -104,3 +63,5 @@ We thank the authors of
 and [ChopChop](https://github.com/large-loris-models/chopchop) for sharing their
 implementations. We adapted both to match our vanilla generation settings,
 so configuration differences do not hide errors observed in vanilla.
+
+GenCor contributors license their original work under the [MIT License](LICENSE). Bundled third-party code and benchmark materials retain their original license terms.

@@ -226,17 +226,23 @@ def install_python(uv, env, minimal, refresh):
             contents += "\n" + (REPO / "requirements-bcb.txt").read_text()
         # NumPy < 2 is required for torch 2.2's NumPy bridge, even without BCB.
         contents += "\nnumpy==1.26.4\n"
+        extra_constraints = []
+        observed = ""
+        if name == "gencor" and (platform.system(), platform.machine()) == ("Linux", "x86_64"):
+            generation_versions = REPO / "scripts/setup/generation-versions.txt"
+            extra_constraints = ["-c", generation_versions]
+            observed = generation_versions.read_text()
         inputs = STATE / "locks" / (name + ".in")
         inputs.write_text(contents)
         digest = hashlib.sha256((json.dumps(VERSIONS, sort_keys=True) + str(minimal)
-                 + constraints.read_text() + (GENCOR / "requirements.txt").read_text()
+                 + constraints.read_text() + observed + (GENCOR / "requirements.txt").read_text()
                  + (REPO / "requirements-bcb.txt").read_text() + contents + SCOPE_SHA256).encode()).hexdigest()
         lock = STATE / "locks" / (name + ("-minimal" if minimal else "-bcb") + ".txt")
         stamp = lock.with_suffix(".sha256")
         if refresh or not lock.is_file() or not stamp.is_file() or stamp.read_text() != digest:
             say(name + " dependency lock generation")
             run([uv, "pip", "compile", "--python", folder / "bin/python", "-c", constraints,
-                 "--output-file", lock, inputs], env=env, capture=True)
+                 *extra_constraints, "--output-file", lock, inputs], env=env, capture=True)
             stamp.write_text(digest)
         say(name + " dependency installation (reuse installed packages on subsequent runs)")
         run([uv, "pip", "sync", "--python", folder / "bin/python", lock], env=env)
@@ -350,6 +356,7 @@ def check(config, minimal):
                 "SCOPELENS_LANGSERVER", "GENCOR_TYPESCRIPT_PATH", "GENCOR_NODE_PATH"):
         env.pop(key, None)
     env["GENCOR_RUNTIME_CONFIG"] = str(candidate)
+    env["XDG_CACHE_HOME"] = str(STATE / "scopelens-cache")
     command = [config["paths"]["python"], REPO / "scripts/check_backends.py", "--model-runtime"]
     if not minimal:
         command.append("--bcb")
@@ -394,11 +401,11 @@ def main():
         check_system_dependencies(not args.minimal, args.evaluation_only)
         if args.evaluation_only:
             install_evaluation_python(bootstrap_uv(env), env)
-            say("Done. Evaluate with ./paper-pass --language python --output <new-output-directory>.")
+            say("Done. Evaluate with ./paper-pass --language python --output <results.jsonl>.")
             return
         say("Checking bundled GenCor / sem-lark sources")
         if not (GENCOR / "lark/__init__.py").is_file():
-            raise RuntimeError("Check the tools/gencor/lark -> sem-lark/lark symlink")
+            raise RuntimeError("Check the lark -> sem-lark/lark symlink")
         uv = bootstrap_uv(env)
         node = install_node(env)
         python, scopelens = install_python(uv, env, args.minimal, args.refresh_locks)

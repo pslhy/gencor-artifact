@@ -68,6 +68,11 @@ class SemanticGrammarConstrainer(GrammarConstrainer):
     def make_semantic_constrain(self):
         raise NotImplementedError
 
+    def _realizable_tokens(self, realizable, remainder):
+        """Trial tokens for the pending lexeme; commits still use decoded text."""
+        for term in realizable:
+            yield Token(term.type, remainder)
+
     def reset(self):
         super().reset()
         self.semantic_constrain.reset()
@@ -193,7 +198,7 @@ class SemanticGrammarConstrainer(GrammarConstrainer):
             except ValueError:
                 # A char that is consumable SOMEWHERE (anything_else inside
                 # strings/comments, ce3ce15) but not at the CURRENT lexer state
-                # -- e.g. U+D55C at a statement start. The vocab pre-mask bans it
+                # -- e.g. '한' at a statement start. The vocab pre-mask bans it
                 # per-state; candidates are sampled before grammar checks, so the
                 # token is unlexable here, so judge it infeasible (same as the
                 # indent syntax check's ValueError handling), don't crash.
@@ -257,10 +262,9 @@ class SemanticGrammarConstrainer(GrammarConstrainer):
         #     self.incremental_parser.restore_memo(base_memo, include_attrs=True)
         #     self.statics["semantic_reject"] += 1
         #     return False
-        for term in realizable:
-            last_token = Token(term.type, remainder)
+        for last_token in self._realizable_tokens(realizable, remainder):
             tail = self.postlex_fork(trial)
-            if term.type == "$END":
+            if last_token.type == "$END":
                 last_tokens = self.postlex_eos_tail(tail) + [last_token]
             else:
                 last_tokens = self.postlex_feed(tail, [last_token])

@@ -215,11 +215,14 @@ _NO_EXPECTED = {None, ""}
 # ident_prefix whitespace-finalized lookup, and the self-ref completion probe in
 # candidates_for_frontier.
 
-# TS completion `kind`s that denote a TYPE at a type position (spec 7.6 @TBOUND).
-# Primitives (string/number/boolean/void/never/unknown/object/...) are kind
-# "keyword"; named types are type/interface/class/enum; namespaces are "module".
-# "var"/value kinds are EXCLUDED so a value name is never accepted as a type.
-_TYPE_COMPLETION_KINDS = {"type", "interface", "class", "enum", "keyword", "module"}
+# TS completion `kind`s that denote a named TYPE (spec 7.6 @TBOUND).
+# Primitive keywords and their prefixes are handled by _BUILTIN_TYPE_NAMES.
+# Other keywords must not validate an IDENT reading: e.g. `typeof` needs its
+# own grammar rule and cannot become a type_ref merely because TS suggests it.
+# Modules/namespaces likewise do not name a type themselves (e.g. `Intl`).
+# Qualified type names such as `Intl.DateTimeFormat` need a separate grammar path.
+# "var"/value kinds are excluded, except for the merged constructor names below.
+_TYPE_COMPLETION_KINDS = {"type", "interface", "class", "enum"}
 
 # Built-in globals declared `declare var X: XConstructor` whose SAME-NAME interface
 # makes them valid TYPE names (declaration merging). Their completions surface as
@@ -229,6 +232,7 @@ _BUILTIN_CTOR_TYPE_NAMES = frozenset({
     "Array", "Map", "Set", "WeakMap", "WeakSet", "Promise", "Date", "RegExp",
     "Error", "Object", "Number", "String", "Boolean", "Function", "Symbol",
     "BigInt", "Math", "JSON",
+    "Int8Array", "Int16Array", "Int32Array",
 })
 
 # Completion kinds that name a VALUE binding a bare identifier reference can
@@ -292,7 +296,7 @@ class TypeCheckItem:
     in_potential_arrow: bool = False     # spos sits in a GROUPED cover paren (defers to
                                          # accepts_any) -> the arrow route is kept even
                                          # against a concrete non-function expected
-                                         # (user design: "keep grouped expressions when they are outermost")
+                                         # (user design: "grouped가 outer면 살리는거야")
     in_call_arg: bool = False            # spos sits inside an (unclosed) call argument
                                          # list -> an active arg is eligible for the
                                          # excess-argument (2554 "got > expected") gate
@@ -742,6 +746,7 @@ class TypeSemanticConstrain(SemanticConstrain):
             return False
         from constrainers.ts_expr_reachability import (
             TypeScriptFrontierTypeOracle, PartialExprTypeReachability)
+        from constrainers.ts_expr_frontier import extract_frontier_chains
         oracle = TypeScriptFrontierTypeOracle(
             self.ts,
             item.code_before_expr,
@@ -793,6 +798,7 @@ class TypeSemanticConstrain(SemanticConstrain):
             if item.generic_fin in ("comma", "gt") and _diag_type_arg_type_error(gdiags):
                 return False               # finalized type argument violates a constraint
         lookup = None   # lazily-computed completed type (the "already complete" fallback)
+        missing_identifier_candidates = None
         # EXCESS-ARGUMENT gate (spec 7.3/7.7): an active arg inside a call arg list
         # that already pushes the call OVER its arity (2554 "got > expected") is
         # unfixable -- reject it NOW so the model closes the call (the argument_list
@@ -839,6 +845,24 @@ class TypeSemanticConstrain(SemanticConstrain):
             self._add_stat("type_active_count")
             if bool(getattr(result, "reachable", False)):
                 return True
+            # Only a missing IDENT completion set blocks completed-type rescue.
+            # Candidate type/goal failures retain the existing fallback.
+            if missing_identifier_candidates is None:
+                identifier_chains = [
+                    chain for chain in extract_frontier_chains(item.expr_text, item.terminals)
+                    if chain.frontier.kind == "ident_prefix"
+                    and any(t.kind == "IDENT"
+                            and t.start == chain.frontier.start
+                            and t.end == chain.frontier.end
+                            for t in item.terminals)
+                ]
+                missing_identifier_candidates = bool(identifier_chains) and not any(
+                    any(oracle.candidates_for_frontier(chain.frontier, item.expr_text))
+                    for chain in identifier_chains
+                )
+            if missing_identifier_candidates:
+                # Keep other expected-type interpretations and arrow parameters.
+                continue
             # An ACTIVE expr may already BE a complete, valid expression that the
             # reachability frontier cannot produce a candidate for -- e.g. a
             # complete arrow `(a)=>a` yields 'no-frontier-candidates'. Per spec 4
@@ -866,7 +890,7 @@ class TypeSemanticConstrain(SemanticConstrain):
         # ...UNLESS the ident sits in a GROUPED cover paren (`let a: string = ( x`):
         # the grouped frontier defers to accepts_any (it cannot yet tell a value
         # `( x )` from an arrow `( x , y ) => ...`), so the arrow route stays open
-        # there (user: "keep grouped expressions when they are outermost"). Only a BARE non-grouped
+        # there (user: "grouped가 outer면 살리는거야"). Only a BARE non-grouped
         # position (`let a: string = x`) with a concrete non-function expected
         # blocks it. The value-ref reading above already keeps the ternary escape,
         # so a DEFINED wrong-typed ident is still rescued (`x ? "a" : "b"`); only
@@ -913,8 +937,8 @@ class TypeSemanticConstrain(SemanticConstrain):
     @staticmethod
     def _arrow_reading_probe(full_tokens, full_text):
         """Synthetic completion that reads the current prefix as an ARROW whose
-        param list ends at the trailing ident, PAIR-AWARE (user design: "close matching
-        parentheses before appending => undefined as any"):
+        param list ends at the trailing ident, PAIR-AWARE (user design: "괄호 쌍이
+        있다면 맞춰 닫아서 => undefined as any"):
 
         - trailing ident inside an arrow-capable '(' (cover paren -- possibly with
           an open '[' tuple pattern inside): close the inner pairs, close that
@@ -1060,17 +1084,20 @@ class TypeSemanticConstrain(SemanticConstrain):
                 # (user policy) an empty-array `[]` (never[]) or empty-object `{}`
                 # at an UNTYPED (expected is None) position carries no usable
                 # element/member typing: `never[]` admits no element; `{}` has no
-                # index signature, so every later `m[key]` is a 7053 we
-                # policy-allow (mbpp/777) and `m.member` is a dead end (mbpp/769
+                # index signature, so later `m[key]` can fail with 7053
+                # (mbpp/777) and `m.member` is a dead end (mbpp/769
                 # `map.`, 757 `freq.`). Reject the reduce so the model commits a
                 # type instead: `[] as T[]` / `{} as Record<K, V>` (which also
                 # turns junk like `repeats = "s"` into a rejectable 2322). FIRES
-                # ONLY when expected is None: a concrete/any expected slot keeps
+                # ONLY when the original contextual type is absent too: a
+                # well-typedness interpretation may ignore an existing type.
+                # A concrete/any expected slot keeps
                 # the assignable path (`const a: any = {}`, `let m: Record<...> =
                 # {}` pass), and a literal WITH members (`{a: 1}`) types as
                 # `{a: number}`, not `{}`. Existing `as`-mismatch (2352) and
                 # xt=True assignable are untouched.
-                if expected is None and lookup.type_text in ("never[]", "{}"):
+                if (expected is None and item.expected_type is None
+                        and lookup.type_text in ("never[]", "{}")):
                     return False
                 return True   # well-typedness: a valid current type is enough
             if oracle.assignable(lookup.type_text, expected):
@@ -1117,23 +1144,21 @@ class TypeSemanticConstrain(SemanticConstrain):
         contextual expected type (spec 5); xt=False / untagged is well-typedness
         only ((None, True)).
 
-        xt=True is DOMINANT: when a True lineage exists we use ONLY the
-        expected-type interpretation -- we do NOT also offer a well-typedness escape
-        via a co-occurring False. A False that co-occurs with True is an LR
-        attribute-merge artifact (e.g. a typed array/tuple element `const a:
-        number[] = ["x"` surfaces xt={False,True}); honoring it would let an
-        ill-typed element pass via well-typedness -- exactly the un-instructed
-        leniency the do-not-carry rule forbids (audit finding). This is SOUND in the
-        other direction too: a *spurious* True is harmless because _expected_type_for
-        resolves a position with no real contextual type to None -> (None, None) ->
-        well-typedness, so no false-reject. (When expected is None the True lineage
-        already degrades to accepts_any.)
+        A REDUCED occurrence with both xt=False and xt=True still has an
+        unresolved contextual role. Prefer its well-typedness interpretation;
+        reducing the inner expression does not settle the enclosing expression
+        (e.g. `(array).length`). Once only xt=True survives, enforce its expected
+        type. Use this occurrence's current values, not an earlier active set.
+        ACTIVE occurrences retain their existing expected-type policy.
 
         A REDUCED span that is redundantly grouping-wrapped (`( inner )`) defers its
         expected-type to the enclosing group / expression (see
         _reduced_is_grouped_operand): well-typedness only here, so the coerced-operand
         pattern `(1 ^ 2) + ""` is not false-rejected while the container still enforces
         the real expected type."""
+        if (item.kind == KIND_EXPR_REDUCED
+                and False in item.xt_values and True in item.xt_values):
+            return [(None, True)]
         if getattr(item, "wrapped_operand", False):
             return [(None, True)]
         base = ([(item.expected_type, item.expected_type is None)]
@@ -1357,6 +1382,20 @@ class TypeSemanticConstrain(SemanticConstrain):
         "&&", "||", "??", "?",
     })
 
+    @staticmethod
+    def _object_literal_end_index(full_tokens, spos, end_idx):
+        """Match the leading object's brace using parser terminals, not text."""
+        depth = 0
+        for i in range(spos, end_idx + 1):
+            kind = full_tokens[i].type
+            if kind == "LBRACE":
+                depth += 1
+            elif kind == "RBRACE":
+                depth -= 1
+                if depth == 0:
+                    return i
+        return None
+
     @classmethod
     def _objlit_operand_lbrace_index(cls, full_tokens, spos, end_idx):
         """Index of the first UNCLOSED bracket-depth-0 `{` in the active span that
@@ -1496,9 +1535,9 @@ class TypeSemanticConstrain(SemanticConstrain):
         depth = 0
         for i in range(spos - 1, -1, -1):
             t = full_tokens[i]
-            if t.value == "]":
+            if t.type == "RSQB" or t.value == "]":
                 depth += 1
-            elif t.value == "[":
+            elif t.type == "LSQB" or t.value == "[":
                 if depth == 0:
                     if i == 0:
                         return True
@@ -1644,15 +1683,15 @@ class TypeSemanticConstrain(SemanticConstrain):
         if j < 0:
             return None
         t = full_tokens[j]
-        if t.value == ",":
+        if t.type == "COMMA" or t.value == ",":
             # find the ',' separator's container going left
             depth = 0
             j -= 1
             while j >= 0:
                 v = full_tokens[j]
-                if v.type == "RPAR" or v.value in (")", "]", "}"):
+                if v.type in ("RPAR", "RSQB", "RBRACE") or v.value in (")", "]", "}"):
                     depth += 1
-                elif v.type == "CALL_OPEN" or v.value in ("(", "[", "{"):
+                elif v.type in ("CALL_OPEN", "LSQB", "LBRACE") or v.value in ("(", "[", "{"):
                     if depth == 0:
                         break
                     depth -= 1
@@ -1879,8 +1918,8 @@ class TypeSemanticConstrain(SemanticConstrain):
         (the ident's index within the callback's param list) as an uninstantiated
         TYPE PARAMETER (U/T -- its meaning depends on LATER arguments, e.g.
         reduce's accumulator), the param must be annotated:
-          - the ident is the LAST token -> accept (the ':' may still come);
-          - otherwise the NEXT terminal must be ':' -> anything else REJECTS;
+          - no non-WS terminal follows the ident -> the ':' may still come;
+          - otherwise the NEXT non-WS terminal must be COLON -> anything else REJECTS;
           - once ':' follows the parameter in the current terminal stream, that
             parameter is complete for this gate and needs no further query.
 
@@ -1939,16 +1978,23 @@ class TypeSemanticConstrain(SemanticConstrain):
                 param_owner[p] = param_open_i
 
         positions_to_check = sorted(
-            p for p in (set(param_owner) | (active_expr_starts & bnd_position_set))
-            # ':' completes this gate. A trial ':' excludes the position only
-            # in that branch; once committed it stays out on every later step.
-            if p + 1 >= n or full_tokens[p + 1].value != ":"
+            set(param_owner) | (active_expr_starts & bnd_position_set)
         )
         for p in positions_to_check:
             if p >= n:
                 continue
             tok = full_tokens[p]
             if tok.type not in self._bnd_syms or not self._is_bare_ident(tok.value):
+                continue
+            # WS can be a still-forming trial terminal even though the grammar
+            # ignores it. Only this annotation gate skips it: keep the original
+            # token indices and text for every other semantic/line-break check.
+            next_i = p + 1
+            while next_i < n and full_tokens[next_i].type == "WS":
+                next_i += 1
+            # A trial ':' completes only this branch; after commit it keeps
+            # proving completion. Its value may include leading whitespace.
+            if next_i < n and full_tokens[next_i].type == "COLON":
                 continue
             # REDUCED value wins (kind-matched; the active entry keeps prediction
             # FOSSILS -- a body value-ref `a` in `(a: T) => a + ...` still shows a
@@ -1991,23 +2037,14 @@ class TypeSemanticConstrain(SemanticConstrain):
                 param_index = 0
             # A committed bare arrow has left its parameter region. Parenthesized
             # forms are handled by the committed-close check above.
-            if (p + 1 < committed_n
-                    and (full_tokens[p + 1].type == "ARROW"
-                         or full_tokens[p + 1].value == "=>")):
+            if (next_i < committed_n
+                    and (full_tokens[next_i].type == "ARROW"
+                         or full_tokens[next_i].value == "=>")):
                 continue
-            # A bare potential arrow parameter that is not a DIRECT call
-            # argument cannot have call-site signature help. Asking anyway was
-            # rebuilding the growing TypeScript program at nearly every plain
-            # active identifier, only to receive an empty result. Parenthesized
-            # and `function (...)` parameter regions keep the old probe because
-            # their owner/context can sit outside the parameter opener.
-            direct_call_i = self._arg_start_call_open_index(full_tokens, arg_start)
-            skip_signature = param_open_i is None and direct_call_i is None
-            if skip_signature:
-                sig = None
-            else:
-                sig = self._signature_help_for_reduced(
-                    full_text[:cum[arg_start]], cum[arg_start])
+            # A skipped lookup is not evidence that no signature exists.
+            # Nested callback bodies can still resolve an enclosing signature.
+            sig = self._signature_help_for_reduced(
+                full_text[:cum[arg_start]], cum[arg_start])
             forced = False
             if sig:
                 for cand in (sig.get("candidates") or ()):
@@ -2026,9 +2063,9 @@ class TypeSemanticConstrain(SemanticConstrain):
                 # `const a: any = <hole>` is not a call at all. An ANY-expected
                 # slot cannot type an arrow param from context either, so force
                 # the annotation exactly like an uninstantiated generic (user
-                # design: "when expected is any, require ':' on arrow parameters; a bare
-                # parameter cannot be annotated without '(', so reject it to
-                # require the (x: T) => form"). A signature whose param is CONCRETE `any` (`(x: any)
+                # design: "expected가 any면 arrow param의 ':'를 강제 -- bare면
+                # '('가 없어 어노테이션이 불가능하니 거부해서 (x: T) => 형태로
+                # 유도"). A signature whose param is CONCRETE `any` (`(x: any)
                 # => void` in lib) still contextually types the param and does
                 # NOT force (the sig branch above).
                 expected_at_arg = self._expected_type_for(
@@ -2037,7 +2074,7 @@ class TypeSemanticConstrain(SemanticConstrain):
             if not forced:
                 continue
             bare = param_open_i is None
-            if p == n - 1:
+            if next_i == n:
                 # A PARENTHESIZED param can still be annotated (the ':' may come);
                 # a BARE param (no cover '(') CANNOT -- annotating needs '('. So a
                 # bare generic param is only viable as a value/function REFERENCE
@@ -2091,7 +2128,7 @@ class TypeSemanticConstrain(SemanticConstrain):
                     # SUPPRESSED ambient globals (not in the allowlist -- `eval`,
                     # `setTimeout`, ...) are hidden from the suggestion fill, so
                     # they must not make a prefix viable here either (user rule:
-                    # "reject global candidates" -- suppression is a BAN, not just hiding).
+                    # "글로벌은 거부" -- suppression is a BAN, not just hiding).
                     # Observed live: `every(e =>` rejected by the ':' forcing grew
                     # e->ev->eval instead, riding this raw-completion check into
                     # a junk `every(eval(...))` escape (mbpp/222 s3).
@@ -2299,7 +2336,7 @@ class TypeSemanticConstrain(SemanticConstrain):
             if toks[0].type == "IDENT":
                 if len(toks) == 1:
                     return              # bare ident -> both
-                if toks[1].value == ":":
+                if toks[1].type == "COLON":
                     has_param_only = True   # typed param -> grouped dead
                     return
                 has_value_only = True       # ident + operator/call/... -> param dead
@@ -2313,7 +2350,7 @@ class TypeSemanticConstrain(SemanticConstrain):
                         return
                 if len(toks) <= 5:
                     return              # tuple pattern (or prefix) -> both
-                if toks[5].value == ":":
+                if toks[5].type == "COLON":
                     has_param_only = True
                     return
                 has_value_only = True
@@ -2568,33 +2605,27 @@ class TypeSemanticConstrain(SemanticConstrain):
                 and (spos == 0 or full_tokens[spos - 1].type in _BLOCK_BRACE_PRECEDERS)):
             return None
         if kind == KIND_EXPR_ACTIVE:
-            # An ACTIVE Exp starting at `{` never gets an outer-frontier reachability
-            # check: a STATEMENT block (see _BLOCK_BRACE_PRECEDERS) is not an
-            # expression at all, and an OBJECT LITERAL (spec 7.5) is checked by its
-            # value sub-exprs + its own REDUCE assignability, NOT by probing the
-            # incomplete `{ key...` (whose reachability treats the property KEY as an
-            # undefined value-ref -> false-reject `{ zero: 0 }` etc.). So we never
-            # probe an active `{`-led occurrence.
-            #
-            # But the OPEN itself is gated (spec 7.5 + refinement): an object literal
-            # `{` is viable ONLY when the expected type ADMITS an object (a record /
-            # object type) or there is NO expected type. Against a concrete non-object
-            # expected (number, string[], (x)=>y, ...) no object literal can ever be
-            # assignable, so the `{` is a dead end -> reject it now (avoid derailing
-            # the model into an unclosable literal). Otherwise drop the item (accept
-            # the open; the completed literal is type-checked at REDUCE -- e.g.
-            # `let o: {a: number} = {a: "x"}` still rejects there).
+            # Defer the object literal itself: its values have their own Exp
+            # checks and the completed literal is checked at REDUCE. Probing an
+            # unfinished `{ key...` here mistakes its key for a value reference.
+            # Once its matching `}` has a continuation (`{}.member`, calls,
+            # operators, ...), the surrounding expression needs normal frontier
+            # checks even though its first token is still `{`.
             if full_tokens[spos].type == "LBRACE":
-                expected = (self._expected_type_for(full_text[:spos_char])
-                            if (True in xt_values) else None)
-                if expected is None or self._expected_admits_object(expected):
-                    return None
-                return TypeCheckItem(
-                    kind=KIND_EXPR_ACTIVE, spos=spos, epos=epos,
-                    code_before_expr=full_text[:spos_char], expr_text=expr_text,
-                    terminals=(), xt_values=frozenset(xt_values),
-                    expected_type=expected, objlit_dead=True,
-                )
+                literal_end = self._object_literal_end_index(full_tokens, spos, end_idx)
+                if literal_end is None or literal_end == end_idx:
+                    # Preserve the existing gate on the literal's opening: a
+                    # concrete non-object expected type cannot admit it.
+                    expected = (self._expected_type_for(full_text[:spos_char])
+                                if (True in xt_values) else None)
+                    if expected is None or self._expected_admits_object(expected):
+                        return None
+                    return TypeCheckItem(
+                        kind=KIND_EXPR_ACTIVE, spos=spos, epos=epos,
+                        code_before_expr=full_text[:spos_char], expr_text=expr_text,
+                        terminals=(), xt_values=frozenset(xt_values),
+                        expected_type=expected, objlit_dead=True,
+                    )
             # An active span led by an ident that may still be a PARAM (bnd has a
             # live False lineage) is judged by the two-path rule -- dropped only
             # while the lambda reading covers it (see _cover_value_ref_drop);
@@ -2618,7 +2649,7 @@ class TypeSemanticConstrain(SemanticConstrain):
             generic_fin = None
             if lt_i is not None:
                 # TYPE-ARGUMENT GATE (the lambda/function _param_gate's analogue,
-                # user design "as with function-call/lambda argument checks"): while the type-argument
+                # user design "함수콜/람다 인자 검사하듯이"): while the type-argument
                 # list of `new IDENT<` is being built, synthetically complete the
                 # construct EVERY step and check the diagnostics in _analyze_active:
                 # count EXCESS rejects on any step; a type-argument TYPE error (2344)
@@ -2752,12 +2783,14 @@ class TypeSemanticConstrain(SemanticConstrain):
                 full_tokens[i].type, full_text[cs:ce], cs - spos_char, ce - spos_char))
         return tuple(out)
 
-    def _build_tbound_items(self, view, terminal_seq, full_text, cum, full_tokens, cum_end):
+    def _build_tbound_items(self, view, terminal_seq, full_text, cum, full_tokens,
+                            cum_end, last_forming=True):
         """TBOUND items (spec 7.6). TWO cases:
 
-        (a) ACTIVE -- the LAST terminal is a type-position IDENT (tbnd=True): the type
-            name is still being GENERATED, so a PREFIX of a valid type is enough
-            (`numb` on the way to `number` must be accepted).
+        (a) The last non-ignored terminal is a type-position IDENT (tbnd=True).
+            Only a still-forming final terminal may use PREFIX matching (`numb`
+            on the way to `number`). A completed-prefix check or following ignored
+            terminal such as whitespace seals the name and requires an EXACT type.
         (b) EXACT -- the SECOND-to-last terminal is a type-position IDENT and the
             candidate now FOLLOWS it: the type name is COMPLETE (a type name is a
             single IDENT, so any following token finalises it), so it must be an
@@ -2777,10 +2810,17 @@ class TypeSemanticConstrain(SemanticConstrain):
             idx = len(self.terminals) + last
             if term.type in self._tbnd_syms and True in view.nth_last(0, "tbnd") and idx < len(cum):
                 spos_char = cum[idx]
+                # In `(P : number) => number`, P may still be a function-type
+                # parameter declaration (bnd=False), rather than a grouped type
+                # reference. Whitespace must preserve that declaration reading.
+                parameter_reading = False in view.nth_last(0, "bnd")
                 items.append(TypeCheckItem(
                     kind=KIND_TBOUND, spos=idx, epos=idx,
                     code_before_expr=full_text[:spos_char], expr_text=term.value,
                     terminals=(), xt_values=frozenset(), target_prefix=term.value.strip(),
+                    tbound_exact=(not parameter_reading and (
+                        not last_forming or last < len(terminal_seq) - 1
+                    )),
                 ))
         # (b) EXACT: type name completed by the just-added following token.
         n = len(full_tokens)
@@ -2916,7 +2956,7 @@ class TypeSemanticConstrain(SemanticConstrain):
     @staticmethod
     def _line_col(code, offset):
         before = code[:offset]
-        return before.count("\n"), offset - (before.rfind("\n") + 1)
+        return before.count("\n") + 1, offset - (before.rfind("\n") + 1)
 
     def _add_stat(self, key, value=1):
         self.statics[key] = self.statics.get(key, 0) + value

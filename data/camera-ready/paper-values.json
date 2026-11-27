@@ -1,0 +1,370 @@
+{
+  "ablation/python/codellama-34b": {
+    "freeze_off_timeouts": 39,
+    "gencor_errors": 63,
+    "gencor_timeouts": 16,
+    "policyB_errors": 136
+  },
+  "ablation/python/codellama-7b": {
+    "freeze_off_timeouts": 18,
+    "gencor_errors": 45,
+    "gencor_timeouts": 11,
+    "policyB_errors": 154
+  },
+  "ablation/python/deepseek-6.7b": {
+    "freeze_off_timeouts": 11,
+    "gencor_errors": 9,
+    "gencor_timeouts": 4,
+    "policyB_errors": 158
+  },
+  "ablation/python/qwen2.5-coder-7b": {
+    "freeze_off_timeouts": 8,
+    "gencor_errors": 13,
+    "gencor_timeouts": 2,
+    "policyB_errors": 157
+  },
+  "chopchop/typescript/codellama-34b/chopchop": {
+    "analysis_ms_per_token": 25.4,
+    "errors": 46,
+    "ms_per_token": 169.4,
+    "pass_pct": 36.7
+  },
+  "chopchop/typescript/codellama-34b/gencor": {
+    "analysis_ms_per_token": 12.3,
+    "analysis_ms_per_token_change_pct": -51.6,
+    "errors": 11,
+    "errors_change_pct": -76.1,
+    "ms_per_token": 70.8,
+    "ms_per_token_change_pct": -58.2,
+    "pass_pct": 42.5,
+    "pass_pct_change_pct": 15.9
+  },
+  "chopchop/typescript/codellama-7b/chopchop": {
+    "analysis_ms_per_token": 26.3,
+    "errors": 33,
+    "ms_per_token": 156.8,
+    "pass_pct": 34.7
+  },
+  "chopchop/typescript/codellama-7b/gencor": {
+    "analysis_ms_per_token": 12.6,
+    "analysis_ms_per_token_change_pct": -52.1,
+    "errors": 16,
+    "errors_change_pct": -51.5,
+    "ms_per_token": 42.3,
+    "ms_per_token_change_pct": -73.0,
+    "pass_pct": 38.3,
+    "pass_pct_change_pct": 10.4
+  },
+  "chopchop/typescript/deepseek-6.7b/chopchop": {
+    "analysis_ms_per_token": 24.5,
+    "errors": 15,
+    "ms_per_token": 170.9,
+    "pass_pct": 59.7
+  },
+  "chopchop/typescript/deepseek-6.7b/gencor": {
+    "analysis_ms_per_token": 13.7,
+    "analysis_ms_per_token_change_pct": -44.1,
+    "errors": 7,
+    "errors_change_pct": -53.3,
+    "ms_per_token": 44.2,
+    "ms_per_token_change_pct": -74.1,
+    "pass_pct": 63.6,
+    "pass_pct_change_pct": 6.5
+  },
+  "chopchop/typescript/qwen2.5-coder-7b/chopchop": {
+    "analysis_ms_per_token": 29.5,
+    "errors": 24,
+    "ms_per_token": 180.2,
+    "pass_pct": 67.2
+  },
+  "chopchop/typescript/qwen2.5-coder-7b/gencor": {
+    "analysis_ms_per_token": 17.7,
+    "analysis_ms_per_token_change_pct": -40.0,
+    "errors": 4,
+    "errors_change_pct": -83.3,
+    "ms_per_token": 52.9,
+    "ms_per_token_change_pct": -70.6,
+    "pass_pct": 72.5,
+    "pass_pct_change_pct": 7.9
+  },
+  "completeness/ocaml/gencor": {
+    "false_rejection_pct": 9.8,
+    "false_rejections": 792,
+    "population": 8044,
+    "preserved": 7899,
+    "preserved_pct": 98.2
+  },
+  "completeness/python/gencor": {
+    "false_rejection_pct": 2.1,
+    "false_rejections": 54,
+    "population": 2555,
+    "preserved": 2532,
+    "preserved_pct": 99.1
+  },
+  "completeness/typescript/gencor": {
+    "false_rejection_pct": 16.5,
+    "false_rejections": 1558,
+    "population": 9462,
+    "preserved": 9202,
+    "preserved_pct": 97.3
+  },
+  "completeness/typescript/tcg": {
+    "false_rejection_pct": 27.8,
+    "false_rejections": 2633,
+    "population": 9462,
+    "preserved": 8916,
+    "preserved_pct": 94.2
+  },
+  "main/ocaml/codellama-34b/gencor": {
+    "errors": 150,
+    "errors_change_pct": -77.7,
+    "ms_per_token": 62.8,
+    "ms_per_token_change_pct": 14.4,
+    "pass_pct": 16.2,
+    "pass_pct_change_pct": 7.0
+  },
+  "main/ocaml/codellama-34b/repair": {
+    "errors": 197,
+    "errors_change_pct": -70.8,
+    "ms_per_token": 158.7,
+    "ms_per_token_change_pct": 189.1,
+    "pass_pct": 16.5,
+    "pass_pct_change_pct": 9.1
+  },
+  "main/ocaml/codellama-34b/vanilla": {
+    "errors": 674,
+    "ms_per_token": 54.9,
+    "pass_pct": 15.1
+  },
+  "main/ocaml/codellama-7b/gencor": {
+    "errors": 139,
+    "errors_change_pct": -79.3,
+    "ms_per_token": 34.1,
+    "ms_per_token_change_pct": 31.2,
+    "pass_pct": 14.3,
+    "pass_pct_change_pct": 7.7
+  },
+  "main/ocaml/codellama-7b/repair": {
+    "errors": 263,
+    "errors_change_pct": -60.9,
+    "ms_per_token": 87.4,
+    "ms_per_token_change_pct": 236.2,
+    "pass_pct": 13.9,
+    "pass_pct_change_pct": 5.0
+  },
+  "main/ocaml/codellama-7b/vanilla": {
+    "errors": 672,
+    "ms_per_token": 26.0,
+    "pass_pct": 13.3
+  },
+  "main/ocaml/deepseek-6.7b/gencor": {
+    "errors": 60,
+    "errors_change_pct": -82.8,
+    "ms_per_token": 33.9,
+    "ms_per_token_change_pct": 27.4,
+    "pass_pct": 31.5,
+    "pass_pct_change_pct": 3.4
+  },
+  "main/ocaml/deepseek-6.7b/repair": {
+    "errors": 123,
+    "errors_change_pct": -64.8,
+    "ms_per_token": 70.5,
+    "ms_per_token_change_pct": 165.0,
+    "pass_pct": 31.4,
+    "pass_pct_change_pct": 3.1
+  },
+  "main/ocaml/deepseek-6.7b/vanilla": {
+    "errors": 349,
+    "ms_per_token": 26.6,
+    "pass_pct": 30.4
+  },
+  "main/ocaml/qwen2.5-coder-7b/gencor": {
+    "errors": 69,
+    "errors_change_pct": -85.0,
+    "ms_per_token": 42.0,
+    "ms_per_token_change_pct": 53.8,
+    "pass_pct": 40.2,
+    "pass_pct_change_pct": 5.9
+  },
+  "main/ocaml/qwen2.5-coder-7b/repair": {
+    "errors": 134,
+    "errors_change_pct": -70.9,
+    "ms_per_token": 68.1,
+    "ms_per_token_change_pct": 149.5,
+    "pass_pct": 41.2,
+    "pass_pct_change_pct": 8.6
+  },
+  "main/ocaml/qwen2.5-coder-7b/vanilla": {
+    "errors": 461,
+    "ms_per_token": 27.3,
+    "pass_pct": 38.0
+  },
+  "main/python/codellama-34b/gencor": {
+    "errors": 56,
+    "errors_change_pct": -73.3,
+    "ms_per_token": 65.8,
+    "ms_per_token_change_pct": 17.9,
+    "pass_pct": 2.2,
+    "pass_pct_change_pct": 6.7
+  },
+  "main/python/codellama-34b/repair": {
+    "errors": 40,
+    "errors_change_pct": -81.0,
+    "ms_per_token": 154.6,
+    "ms_per_token_change_pct": 177.1,
+    "pass_pct": 2.2,
+    "pass_pct_change_pct": 6.7
+  },
+  "main/python/codellama-34b/vanilla": {
+    "errors": 210,
+    "ms_per_token": 55.8,
+    "pass_pct": 2.0
+  },
+  "main/python/codellama-7b/gencor": {
+    "errors": 38,
+    "errors_change_pct": -63.8,
+    "ms_per_token": 37.0,
+    "ms_per_token_change_pct": 41.2,
+    "pass_pct": 2.7,
+    "pass_pct_change_pct": 5.3
+  },
+  "main/python/codellama-7b/repair": {
+    "errors": 51,
+    "errors_change_pct": -51.4,
+    "ms_per_token": 70.7,
+    "ms_per_token_change_pct": 169.8,
+    "pass_pct": 2.7,
+    "pass_pct_change_pct": 5.3
+  },
+  "main/python/codellama-7b/vanilla": {
+    "errors": 105,
+    "ms_per_token": 26.2,
+    "pass_pct": 2.6
+  },
+  "main/python/deepseek-6.7b/gencor": {
+    "errors": 5,
+    "errors_change_pct": -83.3,
+    "ms_per_token": 39.8,
+    "ms_per_token_change_pct": 50.8,
+    "pass_pct": 7.7,
+    "pass_pct_change_pct": 1.8
+  },
+  "main/python/deepseek-6.7b/repair": {
+    "errors": 8,
+    "errors_change_pct": -73.3,
+    "ms_per_token": 66.3,
+    "ms_per_token_change_pct": 151.1,
+    "pass_pct": 7.7,
+    "pass_pct_change_pct": 1.8
+  },
+  "main/python/deepseek-6.7b/vanilla": {
+    "errors": 30,
+    "ms_per_token": 26.4,
+    "pass_pct": 7.6
+  },
+  "main/python/qwen2.5-coder-7b/gencor": {
+    "errors": 8,
+    "errors_change_pct": -86.7,
+    "ms_per_token": 44.1,
+    "ms_per_token_change_pct": 59.8,
+    "pass_pct": 13.5,
+    "pass_pct_change_pct": 2.0
+  },
+  "main/python/qwen2.5-coder-7b/repair": {
+    "errors": 2,
+    "errors_change_pct": -96.7,
+    "ms_per_token": 66.8,
+    "ms_per_token_change_pct": 142.0,
+    "pass_pct": 13.4,
+    "pass_pct_change_pct": 1.0
+  },
+  "main/python/qwen2.5-coder-7b/vanilla": {
+    "errors": 60,
+    "ms_per_token": 27.6,
+    "pass_pct": 13.2
+  },
+  "main/typescript/codellama-34b/gencor": {
+    "errors": 257,
+    "errors_change_pct": -48.8,
+    "ms_per_token": 72.0,
+    "ms_per_token_change_pct": 33.1,
+    "pass_pct": 45.0,
+    "pass_pct_change_pct": 6.9
+  },
+  "main/typescript/codellama-34b/tcg": {
+    "errors": 224,
+    "errors_change_pct": -55.4,
+    "ms_per_token": 70.0,
+    "ms_per_token_change_pct": 29.4,
+    "pass_pct": 45.1,
+    "pass_pct_change_pct": 7.3
+  },
+  "main/typescript/codellama-34b/vanilla": {
+    "errors": 502,
+    "ms_per_token": 54.1,
+    "pass_pct": 42.0
+  },
+  "main/typescript/codellama-7b/gencor": {
+    "errors": 181,
+    "errors_change_pct": -49.6,
+    "ms_per_token": 43.9,
+    "ms_per_token_change_pct": 72.8,
+    "pass_pct": 43.4,
+    "pass_pct_change_pct": 4.3
+  },
+  "main/typescript/codellama-7b/tcg": {
+    "errors": 174,
+    "errors_change_pct": -51.5,
+    "ms_per_token": 40.7,
+    "ms_per_token_change_pct": 60.2,
+    "pass_pct": 43.4,
+    "pass_pct_change_pct": 4.1
+  },
+  "main/typescript/codellama-7b/vanilla": {
+    "errors": 359,
+    "ms_per_token": 25.4,
+    "pass_pct": 41.6
+  },
+  "main/typescript/deepseek-6.7b/gencor": {
+    "errors": 58,
+    "errors_change_pct": -66.7,
+    "ms_per_token": 44.7,
+    "ms_per_token_change_pct": 78.1,
+    "pass_pct": 66.5,
+    "pass_pct_change_pct": 2.9
+  },
+  "main/typescript/deepseek-6.7b/tcg": {
+    "errors": 71,
+    "errors_change_pct": -59.2,
+    "ms_per_token": 39.2,
+    "ms_per_token_change_pct": 56.2,
+    "pass_pct": 66.3,
+    "pass_pct_change_pct": 2.5
+  },
+  "main/typescript/deepseek-6.7b/vanilla": {
+    "errors": 174,
+    "ms_per_token": 25.1,
+    "pass_pct": 64.6
+  },
+  "main/typescript/qwen2.5-coder-7b/gencor": {
+    "errors": 59,
+    "errors_change_pct": -87.8,
+    "ms_per_token": 53.4,
+    "ms_per_token_change_pct": 92.8,
+    "pass_pct": 73.1,
+    "pass_pct_change_pct": 17.0
+  },
+  "main/typescript/qwen2.5-coder-7b/tcg": {
+    "errors": 72,
+    "errors_change_pct": -85.1,
+    "ms_per_token": 49.3,
+    "ms_per_token_change_pct": 78.0,
+    "pass_pct": 72.1,
+    "pass_pct_change_pct": 15.4
+  },
+  "main/typescript/qwen2.5-coder-7b/vanilla": {
+    "errors": 483,
+    "ms_per_token": 27.7,
+    "pass_pct": 62.4
+  }
+}

@@ -325,9 +325,16 @@ class TypeScriptCompilerAPI(LSP):
         try:
             worker.stdin.write(json.dumps({"resetSession": True}) + "\n")
             worker.stdin.flush()
-            worker.stdout.readline()   # consume the {ok:true} ack, keep pipe in sync
-        except (BrokenPipeError, OSError):
+            ack = json.loads(worker.stdout.readline())
+            if ack != {"ok": True}:
+                # A late inspection reply cannot acknowledge this reset. Drop
+                # the pipe; the next inspect will build a fresh worker/session.
+                self.close()
+        except (OSError, ValueError):
             self.close()
+        except BaseException:
+            self.close()
+            raise
 
     def hint_update(self, hint):
         if hint:
@@ -344,20 +351,23 @@ class TypeScriptCompilerAPI(LSP):
 
         worker = self._worker
         self._worker = None
-        if worker.poll() is not None:
-            return None
-
         try:
-            if worker.stdin:
-                worker.stdin.close()
-        except OSError:
-            pass
-        try:
-            worker.terminate()
-            worker.wait(timeout=1)
-        except subprocess.TimeoutExpired:
-            worker.kill()
-            worker.wait(timeout=1)
+            if worker.poll() is None:
+                worker.terminate()
+                try:
+                    worker.wait(timeout=1)
+                except subprocess.TimeoutExpired:
+                    worker.kill()
+                    worker.wait(timeout=1)
+        finally:
+            # Terminate before closing buffered stdin: flushing an interrupted
+            # write into a busy worker could otherwise block cleanup itself.
+            for pipe in (worker.stdin, worker.stdout, worker.stderr):
+                if pipe is not None:
+                    try:
+                        pipe.close()
+                    except OSError:
+                        pass
         return None
 
     def lsp_end(self):
@@ -466,6 +476,11 @@ class TypeScriptCompilerAPI(LSP):
         t0 = time.perf_counter()
         try:
             return self._inspect_with_worker_inner(payload)
+        except BaseException:
+            # An interrupted exchange may still produce a reply. Never let a
+            # later task mistake that reply for the answer to its own request.
+            self.close()
+            raise
         finally:
             _dt = time.perf_counter() - t0
             self.api_call_time += _dt

@@ -3,7 +3,7 @@ import time
 from utils import utils, model
 from parsers.incremental_parser import IncrementalParser
 from constrainers.grammar_constrainer import GrammarConstrainer
-from constrainers.tag_open_constrainer_v2 import EfficientTagOpenConstrainer, PolicyBConstrainer, UVEveryConstrainer
+from constrainers.tag_open_constrainer_v2 import EfficientTagOpenConstrainer, PolicyBConstrainer, UVEveryConstrainer, UVOpenNoFreezeConstrainer
 from constrainers.no_constrainer import NoConstrainer
 from utils.model import ModelConnector
 from utils.utils import code_analysis
@@ -100,12 +100,13 @@ class Gencor:
             # loaded parse table and routes its check/commit through the
             # postlex hooks (see constrainers/indent_grammar_constrainer.py).
             self.constrainer = GrammarConstrainer
-        elif self.mode in ('uv_open', 'policyB', 'uv_every'):
+        elif self.mode in ('uv_open', 'uv_open_no_freeze', 'policyB', 'uv_every'):
             # Composed from flags (ummac/kind/fg/ai); legacy joined names were
             # normalized into mode_flags above.
             import functools
             self.constrainer = functools.partial(
                 {'uv_open': EfficientTagOpenConstrainer,
+                 'uv_open_no_freeze': UVOpenNoFreezeConstrainer,
                  'policyB': PolicyBConstrainer,
                  'uv_every': UVEveryConstrainer}[self.mode],
                 uv_flags=self.mode_flags,

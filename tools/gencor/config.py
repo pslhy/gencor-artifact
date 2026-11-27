@@ -16,7 +16,7 @@ def bin_path(name):
     os.makedirs(BIN_DIR, exist_ok=True)
     return os.path.join(BIN_DIR, name)
 supported_language = ['python', 'ocaml', 'typescript']
-supported_mode = ['syntax', 'none', 'uv_open', 'policyB', 'uv_every', 'uv_open_ummac', 'uv_open_ummac_kind', 'sem_type', 'sem_type_diag']
+supported_mode = ['syntax', 'none', 'uv_open', 'uv_open_no_freeze', 'policyB', 'uv_every', 'uv_open_ummac', 'uv_open_ummac_kind', 'sem_type', 'sem_type_diag']
 # -c accepts "base + flags" (e.g. -c uv_open ummac fg ai); flags compose the
 # uv_open/policyB/uv_every semantic constrain. Legacy joined names normalize via legacy_mode_map.
 supported_uv_flags = ['ummac', 'kind', 'fg', 'ai']

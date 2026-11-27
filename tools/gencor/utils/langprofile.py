@@ -67,7 +67,10 @@ def _py_module_member_errors(code: str, filename: str) -> List[str]:
     global _PY_MEMBER_LSP
     if _PY_MEMBER_LSP is None:
         _PY_MEMBER_LSP = _py_scope_lsp()
-    diags = _PY_MEMBER_LSP.undefined_module_members(code)
+    try:
+        diags = _PY_MEMBER_LSP.undefined_module_members(code)
+    except Exception:
+        return []
     return [
         "%s:%d:%d: undefined module member '%s'"
         % (filename, d["line"], d["character"], d["name"])

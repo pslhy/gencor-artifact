@@ -1,3 +1,7 @@
+import hashlib
+from pathlib import Path
+
+import config
 from constrain.auto_import_constrain import AutoImportConstrain
 from constrain.forward_callee_constrain import ForwardCalleeConstrain
 from constrain.multiple_constrain import MultipleConstrain
@@ -6,6 +10,7 @@ from constrain.symbol_kind_constrain import SymbolKindConstrain
 from constrain.undefined_module_member_access_constrain import UndefinedModuleMemberAccessConstrain
 from constrain.undefined_variable_constrain import UndefinedVariableConstrain
 from constrain.uv_every_constrain import UVEveryConstrain
+from constrain.uv_open_no_freeze_constrain import UVOpenNoFreezeConstrain
 from constrainers.semantic_constrainer import SemanticGrammarConstrainer
 from parsers.incremental_parser import IncrementalParser
 from utils.langprofile import get_language_profile
@@ -40,6 +45,42 @@ class UVEveryAutoImportConstrain(AutoImportConstrain, UVEveryConstrain):
 
 class UVEveryForwardAutoImportConstrain(ForwardAutoImportConstrain, UVEveryConstrain):
     pass
+
+
+class AutoImportNoFreezeConstrain(AutoImportConstrain, UVOpenNoFreezeConstrain):
+    pass
+
+
+class ForwardNoFreezeConstrain(ForwardCalleeConstrain, UVOpenNoFreezeConstrain):
+    pass
+
+
+class ForwardAutoImportNoFreezeConstrain(
+    ForwardCalleeConstrain, AutoImportConstrain, UVOpenNoFreezeConstrain
+):
+    pass
+
+
+def build_uv_open_no_freeze(incremental_parser, lsp_factory, flags=()):
+    flags = set(flags)
+    unknown = flags - {'ummac', 'ai', 'fg', 'kind'}
+    if unknown:
+        raise ValueError(f'Unsupported flags: {sorted(unknown)}')
+    head_class = {
+        (False, False): UVOpenNoFreezeConstrain,
+        (False, True): AutoImportNoFreezeConstrain,
+        (True, False): ForwardNoFreezeConstrain,
+        (True, True): ForwardAutoImportNoFreezeConstrain,
+    }['fg' in flags, 'ai' in flags]
+    head = head_class(incremental_parser, lsp_factory=lsp_factory)
+    shared_lsp = (lambda: head.prefixed_lsp) if 'ai' in flags else (lambda: head.lsp)
+    constraints = [head]
+    if 'ummac' in flags:
+        constraints.append(UndefinedModuleMemberAccessConstrain(
+            incremental_parser, lsp_factory=shared_lsp))
+    if 'kind' in flags:
+        constraints.append(SymbolKindConstrain(incremental_parser, lsp_factory=shared_lsp))
+    return (head if len(constraints) == 1 else MultipleConstrain(constraints)), head
 
 
 def build_uv_constrain(incremental_parser, lsp_factory, flags=(), policy_b=False, uv_every=False):
@@ -155,3 +196,24 @@ class EfficientSymbolKindConstrainer(EfficientTagOpenConstrainer):
     (9=Module / 4=Constructor / 8=module-type) instead of kind 12 (value)."""
 
     uv_flags = ("ummac", "kind")
+
+
+class UVOpenNoFreezeConstrainer(EfficientTagOpenConstrainer):
+    def __init__(self, *args, **kwargs):
+        # main.py will serialize these fields into the run's config.json.
+        config.args.constrain_extension = 'constrain.uv_open_no_freeze_constrain.UVOpenNoFreezeConstrain'
+        config.args.name_freeze = False
+        config.args.constrain_extension_sha256 = hashlib.sha256(
+            (Path(__file__).resolve().parents[1] / 'constrain' /
+             'uv_open_no_freeze_constrain.py').read_bytes()).hexdigest()
+        super().__init__(*args, **kwargs)
+        self.statics['freeze_off_enabled'] = 1
+
+    def reset(self):
+        super().reset()
+        self.statics['freeze_off_enabled'] = 1
+
+    def make_semantic_constrain(self):
+        constrain, self.uv_head = build_uv_open_no_freeze(
+            self.incremental_parser, self.scope_lsp_factory(), self.uv_flags)
+        return constrain

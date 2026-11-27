@@ -1,5 +1,6 @@
 import os
 import json
+from pathlib import Path
 import argparse
 import config
 import datetime
@@ -40,7 +41,7 @@ if __name__ == "__main__":
                         help="Correctness checker: 'name' selects uv_open ummac ai for Python or "
                              "uv_open ummac kind for OCaml; 'type' selects sem_type. "
                              "Base mode + flags are also accepted, e.g. '-c uv_open ummac ai'. "
-                             f"Bases: {config.supported_mode}; flags (uv_open/policyB/uv_every): {config.supported_uv_flags}. "
+                             f"Bases: {config.supported_mode}; flags (uv_open/uv_open_no_freeze/policyB/uv_every): {config.supported_uv_flags}. "
                              "Legacy joined names (uv_open_ummac_kind) still accepted.")
     benchmarks = parser.add_mutually_exclusive_group()
     benchmarks.add_argument("-b", "--benchmark", type=str, choices=config.supported_benchmark, default="",
@@ -126,8 +127,8 @@ if __name__ == "__main__":
     _bad = [f for f in _flags if f not in config.supported_uv_flags]
     if _bad:
         parser.error(f"unknown checker flags {_bad} (choose from {config.supported_uv_flags})")
-    if _flags and _base not in ("uv_open", "policyB", "uv_every"):
-        parser.error("checker flags are only supported with the 'uv_open', 'policyB' or 'uv_every' base")
+    if _flags and _base not in ("uv_open", "uv_open_no_freeze", "policyB", "uv_every"):
+        parser.error("checker flags are only supported with the 'uv_open', 'uv_open_no_freeze', 'policyB' or 'uv_every' base")
     config.args.checker = "_".join([_base] + _flags)
     config.args.checker_base = _base
     config.args.checker_flags = tuple(_flags)
@@ -219,8 +220,11 @@ if __name__ == "__main__":
         if config.args.file is not None
         else (0, -1)  # no -i/-f -> whole benchmark (was -s/-e start/end_idx)
     )
+    benchmark = Path(config.args.benchmark_json or f"{config.args.benchmark}.json")
+    if not benchmark.is_file() and config.args.benchmark_json is None:
+        benchmark = Path(__file__).resolve().parent / benchmark
     gencor.run_benchmark(
-        config.args.benchmark_json if config.args.benchmark_json is not None else f"{config.args.benchmark}.json",
+        str(benchmark),
         config.args.timeout,
         prefix=config.args.prefix,
         postfix=config.args.postfix,

@@ -16,6 +16,7 @@ supported transition for a candidate type, that branch is treated as a type
 error and is pruned.
 """
 
+from collections import Counter
 from dataclasses import dataclass, field
 from functools import lru_cache
 import re
@@ -33,6 +34,7 @@ from constrainers.ts_expr_frontier import (
 )
 from lsp.ts_reachability import (
     ArrayPType,
+    BaseTsObject,
     BigIntPType,
     BooleanPType,
     FunctionPType,
@@ -61,6 +63,7 @@ from lsp.ts_types_base import AnyPType, PType
 
 
 FATAL_DIAGNOSTIC_CODES = {
+    7053,  # Invalid indexed access; do not hide it as implicit-any lint.
     2304,  # Cannot find name
     2322,  # Type is not assignable (e.g. compound `+=` whose concat RESULT is not
            # assignable back to the target; only counted when it STARTS inside the
@@ -107,6 +110,7 @@ _AS_BUILTIN_TYPE_NAMES = (
 )
 
 ARITHMETIC_OPERATORS = {"+", "-", "*", "**", "/", "%", "<<", ">>", ">>>", "&", "|", "^"}
+ARITHMETIC_ASSIGNMENT_OPERATORS = {op + "=": op for op in ARITHMETIC_OPERATORS}
 RELATIONAL_OPERATORS = {"<", "<=", ">", ">="}
 EQUALITY_OPERATORS = {"==", "!=", "===", "!=="}
 LOGICAL_OPERATORS = {"&&", "||", "??"}
@@ -208,6 +212,7 @@ class IndexAccessOption:
     key_types: Tuple[str, ...]
     result_type: str
     source: str = "index_access"
+    property_name: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -259,6 +264,13 @@ class TypeGoal:
             return False   # `as` requires OVERLAP with the fixed lhs (2352 semantics)
         if self.accepts_any:
             return _ptype(type_text) is not None
+        # The lattice does not model never as bottom. Reuse the existing
+        # assignment rule for an empty array's type, including tuple exclusions.
+        if (type_text or "").strip() == "never[]" and any(
+            FrontierTypeOracle().assignable(type_text, target)
+            for target in self.target_types
+        ):
+            return True
         # `never` TARGET is the bottom type: only `never` is assignable to it.
         # `_ptype('never')` mis-parses to `any`, so `_goal_accepts_type` would
         # accept EVERY source -- the same FALSE-ACCEPT fixed in _goal_reachable_deep
@@ -312,6 +324,20 @@ class FrontierTypeOracle:
 
     def completed_type_of_expr(self, expr_text: str) -> TypeLookup:
         return self.type_of_expr(expr_text)
+
+    def compound_assignment_type(
+        self, lhs_text: str, op: str, rhs_type: str,
+    ) -> TypeLookup:
+        lhs = self.actual_type_of_expr(lhs_text)
+        if not lhs.ok:
+            return lhs
+        results = tuple(
+            result for result in binary_result_types(
+                lhs.type_text, ARITHMETIC_ASSIGNMENT_OPERATORS[op], rhs_type,
+            )
+            if self.assignable(result, lhs.type_text)
+        )
+        return TypeLookup(" | ".join(results) if results else None)
 
     def candidates_for_frontier(
         self,
@@ -767,6 +793,16 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
             return TypeLookup(None, tuple(hard_diagnostics), reason=reason)
         return TypeLookup(lookup.type_text, (), reason=reason)
 
+    def compound_assignment_type(
+        self, lhs_text: str, op: str, rhs_type: str,
+    ) -> TypeLookup:
+        # A concrete typed RHS checks both the operator and the actual write
+        # target, including flow-sensitive unions and property writes.
+        # Mask only outer-context errors, as for other fixed frontier operands.
+        return self.actual_type_of_expr(
+            "(%s) %s (null as any as %s)" % (lhs_text, op, rhs_type)
+        )
+
     def candidates_for_frontier(
         self,
         frontier: Frontier,
@@ -841,8 +877,8 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
                 if tail and not tail.strip():
                     # The ident is FINALIZED by trailing whitespace -- it can no
                     # longer grow, so do NOT fill completions; its own completed
-                    # type decides (user design: "if the last terminal is WS, query
-                    # the current type without filling"). A name-resolution error (2304/2552/2593/
+                    # type decides (user design: "마지막 터미널이 WS면 채우지 않고
+                    # 현재 타입 조회"). A name-resolution error (2304/2552/2593/
                     # 2448) makes the lookup not-ok -> zero candidates -> reject,
                     # which also steers the model back to growing the ident
                     # instead of committing a dead `test ` prefix.
@@ -856,8 +892,8 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
             if keyword_literal is not None:
                 literal_text, literal_type = keyword_literal
                 yield TypedCandidate(literal_text, literal_type, "literal_prefix")
-            # SELF-REFERENCE candidate filter (user design "when filling and checking candidates,
-            # exclude self-references"): the const/let being DECLARED shows up in
+            # SELF-REFERENCE candidate filter (user design "후보 채워서 검사하는데
+            # self-ref면 그 후보 빼고"): the const/let being DECLARED shows up in
             # its own initializer's completions looking perfectly normal --
             # completion metadata cannot reveal it. So EVERY filled candidate is
             # probed once (completed type + diagnostics) and dropped when the
@@ -1061,7 +1097,7 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
         text = frontier.text
         # TS rule: member access on an `any` base is legal for ANY member name
         # and yields `any` (no diagnostic) -- same policy as the any-callee call
-        # path (user rule: "always accept when the base type is any"). Completions on `any` are
+        # path (user rule: "base가 any이면 항상 accept"). Completions on `any` are
         # EMPTY, so the fill below can never validate a member name; without this
         # every member growth on an any chain (`test_tuple.valueOf`) had zero
         # candidates and was false-rejected.
@@ -1071,8 +1107,8 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
             return
         # TS rule: a NULLABLE base (union with null/undefined) admits member
         # access only through `?.` -- a plain `.` is 18047/18048 for EVERY
-        # member until narrowed (user check: "'.' is also invalid on
-        # a string|null union"). The LS completion list is LENIENT (it offers the string
+        # member until narrowed (user check: "(string|null) union일 때도 . 안
+        # 된다"). The LS completion list is LENIENT (it offers the string
         # members on `string | null`), so the fill below false-accepted
         # `sn.length`. Flow-narrowed accesses are unaffected (the base lookup
         # returns the narrowed type); the ternary-true case the lookup does NOT
@@ -1101,6 +1137,7 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
             text = wrapped
         member_code = oracle.code_before_expr + text[:prefix_start]
         yielded = set()
+        member_names = set()
         for item in oracle.ts.iter_typed_variable_suggestions(member_code, prefix=prefix):
             name = item.get("name")
             typ = item.get("type")
@@ -1111,7 +1148,17 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
             if key in yielded:
                 continue
             yielded.add(key)
+            member_names.add(name)
             yield TypedCandidate(member_expr, typ, item.get("kind") or "member")
+
+        # TS omits inherited Object members from object-literal completions:
+        # `{}.` offers nothing even though `{}.toString()` is well typed. Fill
+        # those names from the installed lib, then query the ORIGINAL receiver
+        # so an own property overriding a built-in keeps its actual type.
+        for name, typ in self._object_literal_prototype_members(
+            oracle, frontier.base_text or "", prefix, member_names,
+        ):
+            yield TypedCandidate(text[:prefix_start] + name, typ, "object_member")
 
         if prefix:
             with oracle.ts.probe_tag("memberfill"):
@@ -1134,6 +1181,19 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
                             "member_call_return",
                         )
 
+    def _object_literal_prototype_members(
+        self, oracle, base_text, prefix="", exclude=(),
+    ) -> Iterable[Tuple[str, str]]:
+        if not base_text.lstrip().startswith("{"):
+            return
+        for item in oracle.ts.get_variable_suggestions("Object.prototype."):
+            name = item.get("name")
+            if not name or name in exclude or not name.startswith(prefix):
+                continue
+            lookup = oracle.actual_type_of_expr(base_text + "." + name)
+            if lookup.ok:
+                yield name, lookup.type_text
+
     def _index_base_candidates(
         self,
         frontier: Frontier,
@@ -1147,8 +1207,8 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
         # TS rule: `unknown` supports NO operation before narrowing -- indexing
         # errors 18046 for EVERY key (member/call bases already reject through
         # their own paths). But _ptype('unknown') is an AnyPType, so the
-        # any_index option below wrongly opened `u[` (user check: "also reject
-        # `[` on unknown"). Distinguish by the type TEXT, same as the
+        # any_index option below wrongly opened `u[` (user check: "unknown도
+        # `[` 안 되는 거 반영?"). Distinguish by the type TEXT, same as the
         # any-vs-unknown split in _expected_allows_function.
         if (base_type_text or "").strip() == "unknown":
             return
@@ -1167,6 +1227,27 @@ class TypeScriptFrontierTypeOracle(FrontierTypeOracle):
             return
         index_prefix, index_prefix_start = _index_prefix_info(frontier.text)
         options = _index_access_options(base)
+        # A closed object literal can also be indexed by a named property.
+        # Keep `{}[` / `{}["t` viable on the way to `{}["toString"]`, without
+        # pretending that the object has an arbitrary string index signature.
+        if not options and (frontier.base_text or "").lstrip().startswith("{"):
+            key = _bare_string_literal_key_prefix(index_prefix)
+            prefix, closed = key if key is not None else ("", False)
+            members = {
+                item["name"]: item["type"]
+                for item in oracle.ts.iter_typed_variable_suggestions(
+                    oracle.code_before_expr + frontier.base_text + ".", prefix=prefix,
+                )
+                if item.get("name") and item.get("type")
+            }
+            members.update(self._object_literal_prototype_members(
+                oracle, frontier.base_text, prefix, members,
+            ))
+            options = tuple(
+                IndexAccessOption(("string",), typ, "object_property_index")
+                for name, typ in members.items()
+                if not closed or name == prefix
+            )
         options = _index_options_allowed_by_prefix(
             self,
             base,
@@ -1224,6 +1305,17 @@ def _index_access_options(base: Optional[PType]) -> Tuple[IndexAccessOption, ...
             return ()
         return (
             IndexAccessOption(key_types, str(base.value_type), "index_signature"),
+        )
+
+    if type(base) is BaseTsObject:
+        return tuple(
+            IndexAccessOption(
+                ("number", "string") if re.fullmatch(r"\d+(?:\.\d+)?", name) else ("string",),
+                value_type,
+                "object_property_index",
+                name,
+            )
+            for name, value_type in base.index_properties
         )
 
     if isinstance(base, UnionPType):
@@ -1290,13 +1382,21 @@ def _index_options_allowed_by_prefix(
     key_start = frontier.start + index_prefix_start
     code_before_key = oracle.code_before_expr + expr_prefix[:key_start]
     allowed = []
+    literal_key = _bare_string_literal_key_prefix(index_prefix)
+    key_type_reachability = {}
     for option in options:
-        if _index_prefix_reaches_key_types(
-            oracle.ts,
-            code_before_key,
-            index_prefix,
-            option.key_types,
-        ):
+        # Finite property names were already matched above.  Do not turn a
+        # failed literal-key match into an unrestricted string index signature.
+        if option.property_name is not None and literal_key is not None:
+            continue
+        if option.key_types not in key_type_reachability:
+            key_type_reachability[option.key_types] = _index_prefix_reaches_key_types(
+                oracle.ts,
+                code_before_key,
+                index_prefix,
+                option.key_types,
+            )
+        if key_type_reachability[option.key_types]:
             allowed.append(option)
     return tuple(_dedupe_index_options(allowed))
 
@@ -1344,7 +1444,11 @@ def _string_literal_property_index_options(
     options = []
 
     for option in index_options:
-        if "string" in option.key_types:
+        if option.property_name is not None:
+            if (option.property_name == key_prefix if closed
+                    else option.property_name.startswith(key_prefix)):
+                options.append(option)
+        elif "string" in option.key_types:
             options.append(option)
         elif "number" in option.key_types and _numeric_string_key_possible(key_prefix, closed):
             options.append(option)
@@ -1603,7 +1707,7 @@ def _dedupe_index_options(
     seen = set()
     result = []
     for option in options:
-        key = (option.key_types, option.result_type, option.source)
+        key = (option.key_types, option.result_type, option.source, option.property_name)
         if key in seen:
             continue
         seen.add(key)
@@ -1892,6 +1996,10 @@ class PartialExprTypeReachability:
                         frame=frame,
                     ),
                 )
+            if frame.op in ARITHMETIC_ASSIGNMENT_OPERATORS:
+                return self._compound_assignment_rhs_goal(
+                    frame, lookup.type_text, parent_goal,
+                )
             if not parent_goal.accepts(lookup.type_text):
                 return None, (
                     ReachabilityError(
@@ -1927,7 +2035,10 @@ class PartialExprTypeReachability:
             # When split by a NON-`as` operator instead, the whole cast becomes
             # that operator's lhs_text and is typed there
             # (`_binary_lhs_type('5 as number')` -> number).
-            lookup = self._fixed_type(frame.lhs_text)
+            # The asserted type is still forming. A closure probe without the
+            # cast can blame this LHS for a parent call's argument mismatch;
+            # use its actual type while retaining the LHS's own diagnostics.
+            lookup = self._actual_type(frame.lhs_text)
             if not lookup.ok:
                 return None, (
                     ReachabilityError(
@@ -2072,6 +2183,40 @@ class PartialExprTypeReachability:
 
         return None, (ReachabilityError("unsupported-frame", frame.kind, frame=frame),)
 
+    def _compound_assignment_rhs_goal(
+        self, frame: FrontierFrame, lhs_type: str, parent_goal: TypeGoal,
+    ) -> Tuple[Optional[TypeGoal], Tuple[ReachabilityError, ...]]:
+        # Generate RHS families using the existing binary operator rules. Do not
+        # allow postfix/infix extensions of the *operator result* to repair a
+        # compound assignment: that result must itself fit the write target.
+        rhs_goal = inverse_binary_rhs_type_goal(
+            lhs_type, ARITHMETIC_ASSIGNMENT_OPERATORS[frame.op],
+            _any_valid_goal(parent_goal.postfix_steps),
+        )
+        rhs_types = () if rhs_goal is None else rhs_goal.target_types
+        if rhs_goal is not None and rhs_goal.accepts_any:
+            rhs_types = ("any",)
+        live_types = []
+        for rhs_type in rhs_types:
+            result = self.oracle.compound_assignment_type(
+                frame.lhs_text, frame.op, rhs_type,
+            )
+            if result.ok and parent_goal.accepts(result.type_text):
+                live_types.append(rhs_type)
+        if not live_types:
+            return None, (
+                ReachabilityError(
+                    "no-compound-assignment-branches",
+                    "%s %s" % (lhs_type, frame.op), frame=frame,
+                ),
+            )
+        # The RHS can still grow through member/call/index suffixes or a ternary.
+        # Preserve that escape only AFTER finding a valid compound signature;
+        # it cannot rescue an impossible fixed LHS such as `string %=`.
+        return _goal_with_conditional_escape(
+            _derived_goal(_unique_sorted(live_types), parent_goal)
+        ), ()
+
     def _binary_lhs_type(self, expr_text: Optional[str]) -> TypeLookup:
         lookup = self._actual_type(expr_text, missing_reason="missing-binary-lhs")
         if lookup.ok:
@@ -2079,7 +2224,7 @@ class PartialExprTypeReachability:
         # A NAME-RESOLUTION failure (2304/2552, the 2593 test-runner variant, or
         # a 2448 TDZ self-reference) on the fixed LHS is the ident's OWN,
         # context-independent error -- the operand can never resolve, so the
-        # chain must FAIL here (user rule: "if querying the LHS type reports an error
+        # chain must FAIL here (user rule: "LHS 타입을 물었는데 오류가 있으면
         # reject"). The old blanket 'unknown' fallback revived an undefined
         # bare-ident LHS as a typable operand (`isFinit && ...` passed the value
         # path via `unknown && X`, hiding the 2552 until the R53 name check).
@@ -3655,7 +3800,7 @@ def _diag_start_before(item: dict, offset: int) -> bool:
 # completed_type_of_expr, which is untouched.
 _PROBE_POSITION_LINT_CODES = {2871, 2872}
 
-# Implicit-any lint codes (noImplicitAny family) -- policy-allowed ("allow
+# Selected implicit-any lint codes -- policy-allowed ("allow
 # implicit any"), so they must NEVER make a fixed-expression type lookup
 # hard-fail. Without this an evolving empty array `let fg = []` (7005 "Variable
 # implicitly has an 'any[]' type") made `_actual_type('fg')` return None, so
@@ -3663,19 +3808,28 @@ _PROBE_POSITION_LINT_CODES = {2871, 2872}
 # valid `fg[0] = []` (grid init). This was long masked by the param_fallback
 # fossil rescue; removing that mask (HE/113) exposed it. 7006 (param) is also
 # dropped earlier in TypeLookup.ok; listing it here keeps the set complete.
-_IMPLICIT_ANY_LINT_CODES = {7005, 7006, 7034, 7053}
+# 7053 remains an error: a missing indexed property is not a valid access.
+_IMPLICIT_ANY_LINT_CODES = {7005, 7006, 7034}
 
 
 def _partial_actual_hard_diagnostics(
     diagnostics: Sequence[dict],
     masked_diagnostics: Sequence[dict],
 ) -> Tuple[dict, ...]:
-    masked_signatures = {
+    """Keep diagnostic kinds whose counts survive the as-any probe.
+
+    Nested calls can emit identical code/message pairs at different positions.
+    A lower count means the mask removed an occurrence even if outer calls
+    still report the same error. Argument type checks remain independent.
+    """
+    errors = tuple(_diagnostic_errors(diagnostics))
+    original_counts = Counter(_diagnostic_signature(item) for item in errors)
+    masked_counts = Counter(
         _diagnostic_signature(item)
         for item in _diagnostic_errors(masked_diagnostics)
-    }
+    )
     hard = []
-    for item in _diagnostic_errors(diagnostics):
+    for item in errors:
         if (item.get("code") in _PROBE_POSITION_LINT_CODES
                 or item.get("code") in _IMPLICIT_ANY_LINT_CODES):
             continue
@@ -3683,7 +3837,8 @@ def _partial_actual_hard_diagnostics(
             if _argument_count_got_exceeds_expected(str(item.get("message") or "")):
                 hard.append(item)
             continue
-        if _diagnostic_signature(item) in masked_signatures:
+        signature = _diagnostic_signature(item)
+        if masked_counts[signature] >= original_counts[signature]:
             hard.append(item)
     return tuple(hard)
 

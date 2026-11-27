@@ -16,7 +16,7 @@ try:
     if "--help" in sys.argv or "-h" in sys.argv or args.language is None:
         python = sys.executable
     elif args.language == "python":
-        python = str(ROOT / ".gencor/eval-python/bin/python")
+        python = os.environ.get("GENCOR_EVAL_PYTHON", str(ROOT / ".gencor/eval-python/bin/python"))
         if not os.access(python, os.X_OK):
             raise RuntimeError("Python evaluation environment is missing. Run ./setup.sh --evaluation-only.")
     else:

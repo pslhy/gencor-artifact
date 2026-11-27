@@ -7,6 +7,7 @@ can TypeScript syntax still extend that expression into a value assignable to
 TypeScript type checker.
 """
 
+import ast
 from collections import defaultdict
 from dataclasses import field
 import re
@@ -28,6 +29,12 @@ class BaseTsObject(PType):
     """
     Base class for all TypeScript objects, synonymous for "any"
     """
+
+    # Preserve finite own properties for computed indexing only.  Keep them out
+    # of the upstream model's equality/hash and common assignability rules.
+    index_properties: Tuple[Tuple[str, str], ...] = field(
+        default=(), kw_only=True, compare=False, hash=False,
+    )
 
     @property
     def _attributes(self) -> Dict[str, Self]:
@@ -4138,6 +4145,30 @@ def _parse_object_call_signatures(body):
     return FunctionPType([], return_type or AnyPType())
 
 
+def _parse_object_index_properties(body):
+    properties = []
+    for member in _split_top_level(body, ";"):
+        match = re.fullmatch(
+            r'''(?:readonly\s+)?(?P<name>[A-Za-z_$][\w$]*|\d+(?:\.\d+)?|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')'''
+            r"(?P<optional>\?)?\s*:\s*(?P<type>.+)",
+            member.strip(),
+            re.DOTALL,
+        )
+        if match is None:
+            continue
+        name = match.group("name")
+        if name.startswith(("'", '"')):
+            try:
+                name = ast.literal_eval(name)
+            except (SyntaxError, ValueError):
+                continue
+        value_type = match.group("type").strip()
+        if match.group("optional"):
+            value_type = f"({value_type}) | undefined"
+        properties.append((name, value_type))
+    return tuple(properties)
+
+
 def ptype_from_ts_type(type_text) -> Optional[PType]:
     """
     Best-effort adapter from TypeScript compiler type strings to this PType model.
@@ -4216,7 +4247,13 @@ def ptype_from_ts_type(type_text) -> Optional[PType]:
     if len(union_parts) > 1:
         parsed = [ptype_from_ts_type(part) for part in union_parts]
         parsed = [typ for typ in parsed if typ is not None]
-        return merge_typs(*parsed) if parsed else BaseTsObject()
+        merged = merge_typs(*parsed) if parsed else BaseTsObject()
+        # The upstream approximation may collapse distinct objects (or an
+        # object and null) to one BaseTsObject.  Its first member's properties
+        # are not evidence that the entire union supports those keys.
+        if type(merged) is BaseTsObject and merged.index_properties:
+            return BaseTsObject()
+        return merged
 
     if text.endswith("[]"):
         return ArrayPType(ptype_from_ts_type(text[:-2]) or AnyPType())
@@ -4268,7 +4305,7 @@ def ptype_from_ts_type(type_text) -> Optional[PType]:
                 ptype_from_ts_type(match.group(1)) or StringPType(),
                 ptype_from_ts_type(match.group(2)) or AnyPType(),
             )
-        return BaseTsObject()
+        return BaseTsObject(index_properties=_parse_object_index_properties(body))
 
     if len(text) == 1 and text.isupper():
         return TypeParameterPType(text)
