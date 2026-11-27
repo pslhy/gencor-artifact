@@ -22,7 +22,7 @@ The first command independently calculates 264 values, including the percentage-
 | 5 | `completeness` | Preservation and false rejection on vanilla successes | Of 9,462 TypeScript samples, GenCor preserves 9,202 and TCG preserves 8,916 |
 | 6 | `ablation` | Python Policy B over seeds 0–4 and Freeze OFF on seed 0 | CodeLlama 7B timeouts rise from 11 to 18 with freezing disabled |
 
-For TypeScript with CodeLlama 7B, TCG passes 1,190 of 2,745 samples and GenCor passes 1,192. Both display as 43.4% in Table 3.
+For TypeScript with CodeLlama 7B, Table 3 reports pass@1 to two decimal places. Of the 2,745 samples, Vanilla passes 1,143 (41.64%), TCG passes 1,190 (43.35%), and GenCor passes 1,192 (43.42%).
 
 ### Evidence and aggregation
 

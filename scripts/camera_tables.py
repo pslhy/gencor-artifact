@@ -50,10 +50,14 @@ def comparison(rows, vanilla=None):
     if vanilla is not None:
         replaced = {(r["seed"], r["task_id"]) for r in rows}
         errors += sum(int(r["target_error"]) for r in vanilla if (r["seed"], r["task_id"]) not in replaced)
+    # Table 3 prints this row to two places to distinguish TCG and GenCor.
+    first = rows[0]
+    table_row = (first["experiment"], first["language"], first["model"])
+    pass_digits = 2 if table_row == ("main", "typescript", "codellama-7b") else 1
     result = {"errors": errors,
               "ms_per_token": round(1000 * math.fsum(float(r["timed_seconds"]) for r in timed) / tokens, 1) if tokens else None,
-              "pass_pct": round(100 * sum(counts.values()) / len(counts), 1)}
-    if rows[0]["experiment"] == "chopchop":
+              "pass_pct": round(100 * sum(counts.values()) / len(counts), pass_digits)}
+    if first["experiment"] == "chopchop":
         result["analysis_ms_per_token"] = (round(1000 * math.fsum(float(r["analysis_seconds"]) for r in timed) / tokens, 1) if tokens else None)
     return result, sum(counts.values())
 
