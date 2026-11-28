@@ -1,26 +1,23 @@
 # Artifact for "When to Analyze: Attribute-Guided Semantic Filtering for Constrained Decoding"
 
-This package contains the GenCor implementation and the experimental data for the camera-ready paper.
-
 ## Setup
 
-Reproducing Tables 3–6 from the saved results requires only Python 3.8 or later.
+Tested on Ubuntu 22.04 (x86_64). Reproducing the tables from the recorded results requires only Python 3.8+.
 
 ```bash
 git clone https://github.com/pslhy/gencor-artifact.git
 cd gencor-artifact
 ```
 
-For code generation and functional testing from source, run the following commands on Linux x86-64. Generation also requires a CUDA-capable GPU with enough memory for the selected model.
+For code generation and functional testing, install the experiment environment with Bash.
 
 ```bash
 ./setup.sh
-./setup.sh --check
 ```
 
 ### Using the supplied Docker image
 
-Requires NVIDIA Container Toolkit for GPU access.
+GPU access requires NVIDIA Container Toolkit.
 
 ```bash
 docker load --input gencor-artifact.tar.gz
@@ -31,59 +28,81 @@ docker run --rm -it --gpus device=0 \
   gencor-artifact:latest bash
 ```
 
-Run the commands below inside the container if you are using Docker.
+If using Docker, run the commands below inside the container.
 
-## Effectiveness and Overhead of GenCor (Table 3 in the paper)
+## Reproduce Tables 3–6 from the recorded results
 
-Generate Tables 3–6 from the saved results on CPU with one command.
+From the repository root, run the following command on CPU.
 
 ```bash
 python3 artifact.py --recorded --output output/paper
 ```
 
-The command writes `output/paper/paper-values.json` and checks all 264 values against the paper.
+It checks the values in Tables 3–6 and writes them to `output/paper/paper-values.json`. The profiling measurements are in `output/paper/profile.json`.
 
-The original selector `table1` corresponds to Table 3 in the final paper. After setup, use the first command to grade saved programs on CPU or the second to regenerate and grade all four models and five seeds on a GPU.
+The commands below use `table1` for Table 3 and `table2` for Table 4. Use a new output directory for each GPU run.
 
-```bash
-python3 artifact.py --tables table1 --output output/table3
-python3 artifact.py run --tables table1 --output output/full-table3
-```
+## Effectiveness and Overhead of GenCor (Table 3 in the paper)
 
-For one model and seed, use the following command.
+- Regrade the saved programs for Table 3 on CPU.
 
-```bash
-python3 artifact.py run --tables table1 --models codellama-7b --seeds 0 --output output/rerun-table3
-```
+  ```bash
+  python3 artifact.py --tables table1 --output output/table1
+  ```
+
+  Result: `output/table1/table1.txt`.
+
+- Full experiment (4 models, 5 seeds, GPU).
+
+  ```bash
+  python3 artifact.py run --tables table1 --output output/full-table1
+  ```
+
+  Result: `output/full-table1/tables/table1.txt`.
+
+- One model and seed (CodeLlama 7B, seed 0, GPU).
+
+  ```bash
+  python3 artifact.py run --tables table1 --models codellama-7b --seeds 0 --output output/rerun-table1
+  ```
+
+  Result: `output/rerun-table1/tables/table1.txt`.
 
 ## Comparison with ChopChop (Table 4 in the paper)
 
-The same CPU command includes Table 4. The reviewed workflow uses `table2` for this 72-task TypeScript comparison. To generate, grade, and tabulate both methods for all four models and five seeds, run this command on a GPU.
+- Regrade the saved programs for Table 4 on CPU.
 
-```bash
-python3 artifact.py run --tables table2 --output output/full-table4
-```
+  ```bash
+  python3 artifact.py --tables table2 --output output/table2
+  ```
 
-For one model and seed, use the following command.
+  Result: `output/table2/table2.txt`.
 
-```bash
-python3 artifact.py run --tables table2 --models codellama-7b --seeds 0 --output output/rerun-table4
-```
+- Full experiment (4 models, 5 seeds, GPU).
 
-The example writes `output/rerun-table4/tables/table2.txt`, with CSV, LaTeX, and case records in the same directory.
+  ```bash
+  python3 artifact.py run --tables table2 --output output/full-table2
+  ```
+
+  Result: `output/full-table2/tables/table2.txt`.
+
+- One model and seed (CodeLlama 7B, seed 0, GPU).
+
+  ```bash
+  python3 artifact.py run --tables table2 --models codellama-7b --seeds 0 --output output/rerun-table2
+  ```
+
+  Result: `output/rerun-table2/tables/table2.txt`.
 
 ## Completeness and Ablation (Tables 5 and 6 in the paper)
 
-Use the same table selectors for the preservation and false rejection experiment (Table 5) and the Python Policy B and Freeze OFF ablations (Table 6).
+Table 5 measures preservation and false rejections. Table 6 compares GenCor with Policy B and Freeze OFF on Python. To rerun both experiments for CodeLlama 7B and seed 0 on a GPU, use the following command.
 
 ```bash
-python3 artifact.py --recorded --tables table5 table6 --output output/additional
-python3 artifact.py run --tables table5 table6 --models codellama-7b --seeds 0 --output output/rerun-additional
+python3 artifact.py run --tables table5 table6 --models codellama-7b --seeds 0 --output output/additional
 ```
 
-The second command runs the selected experiments on a GPU and writes `output/rerun-additional/tables/paper-values.json`.
-
-The [reproduction guide](REPRODUCTION.md) gives the commands to grade generated programs, rebuild the tables from a full rerun, and reproduce the profiling measurements. The saved results are in `data/camera-ready/` and the benchmark tasks and unit tests are in `data/paper/datasets/`. The [reviewed revision](https://github.com/pslhy/gencor-artifact/tree/86bf580d0fde3e57b35994c6ddc3ff05c4064ce5) contains the original evaluation instructions.
+The results are in `output/additional/tables/paper-values.json`. Omit `--models` and `--seeds` to run the full configuration. Freeze OFF uses seed 0.
 
 ## Running GenCor on Other Tasks
 
