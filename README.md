@@ -19,7 +19,7 @@ For generation or regrading:
 
 ### Using the supplied Docker image
 
-The Docker archive is 5.35 GB; the loaded image is 13.31 GB. Model downloads need additional disk space.
+The Docker archive is 5.35 GB; the loaded image is 13.31 GB. Model downloads need additional disk space (about 13 GB for CodeLlama 7B).
 GPU access requires NVIDIA Container Toolkit; omit `--gpus device=0` for CPU-only use.
 
 ```bash
@@ -48,7 +48,7 @@ Use a new output directory for each GPU run.
 
 ## Table 3: Effectiveness and Overhead of GenCor
 
-GPU runs regenerate only the cases where vanilla had target errors in the original experiments; other cases reuse the saved vanilla programs.
+Table 3 reruns the original vanilla target-error cases; saved vanilla programs are reused elsewhere.
 
 - Regrade saved programs (CPU).
 
@@ -101,6 +101,8 @@ GPU runs regenerate only the cases where vanilla had target errors in the origin
   Result: `output/rerun-table4/tables/table4.txt`.
 
 ## Table 5: Completeness
+
+Table 5 covers the remaining cases, completing benchmark coverage for GenCor and Type-Constrained Code Generation (TypeScript).
 
 - Aggregate saved results (CPU).
 
