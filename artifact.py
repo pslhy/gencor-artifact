@@ -83,16 +83,6 @@ def generation_command(table, language, model, seed, method, config, selected, s
     return command, directory
 
 
-def pinned_environment(tag, model, pins, env):
-    if tag not in pins:
-        sys.path.insert(0, str(ROOT / "tools/gencor"))
-        from lsp.runtime import backend_path
-        pins[tag] = subprocess.check_output(
-            [backend_path("python"), str(ROOT / "scripts/pin_model.py"), model["id"], model["revision"]],
-            text=True, env=env).strip()
-    return dict(env, HF_HUB_CACHE=pins[tag], TRANSFORMERS_CACHE=pins[tag], HF_HUB_OFFLINE="1")
-
-
 def rerun(args, data, output):
     """Rerun historical failure cases; inherit untouched vanilla cases for pass@1."""
     original_runs = load_runs(data)
@@ -117,7 +107,6 @@ def rerun(args, data, output):
     if args.device is not None:
         env["CUDA_VISIBLE_DEVICES"] = str(args.device)
     run_records = []
-    pins = {}
     for table, language in selected_groups(args.tables, args.languages):
         dataset = read_json(data / "datasets" / f"{DATASETS[language]}.json")
         for tag in args.models:
@@ -151,10 +140,7 @@ def rerun(args, data, output):
                                                             config, selected, stage, benchmark)
                     log = logs / f"{table}-{language}-{tag}-{folder}-seed-{seed}.log"
                     print(f"Running {table} {language} {tag} {folder} seed {seed}: {len(tasks)} cases; log: {log}", flush=True)
-                    driver_env = env
-                    if config.get("revision"):
-                        driver_env = pinned_environment(tag, {"id": model, "revision": config["revision"]}, pins, env)
-                    invoke(command, driver_env, log)
+                    invoke(command, env, log)
                     for task in tasks:
                         code = generated / (task + EXTENSIONS[language])
                         if not code.is_file() and recorded_exception(code, case_metadata(code)):
