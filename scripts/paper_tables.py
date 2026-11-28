@@ -376,7 +376,7 @@ def display(value, places=None):
     return "NA" if value is None else (f"{value:.{places}f}" if places is not None else str(value))
 
 
-def write_additional_table(output, table, title, columns, rows):
+def write_formatted_table(output, table, title, columns, rows):
     if not rows:
         for suffix in ("csv", "txt", "tex"):
             (output / f"{table}.{suffix}").unlink(missing_ok=True)
@@ -400,7 +400,32 @@ def write_additional_table(output, table, title, columns, rows):
     for row in cells:
         tex.append(" & ".join(value.replace("%", r"\%") for value in row) + r" \\")
     tex.extend([r"\hline", r"\end{tabular}"])
+    if table in ("table3", "table4"):
+        tex = [r"{\setlength{\tabcolsep}{3pt}", *tex, "}"]
     (output / f"{table}.tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
+
+
+def write_recorded_comparison(output, table, values):
+    experiment = paper_results.EXPERIMENTS[table]
+    fields = [("errors", "Errors"), ("errors_change_pct", "Errors change (%)"),
+              ("ms_per_token", "ms/token"), ("ms_per_token_change_pct", "Time change (%)")]
+    if table == "table4":
+        fields.extend([("analysis_ms_per_token", "Analysis ms/token"),
+                       ("analysis_ms_per_token_change_pct", "Analysis change (%)")])
+    fields.extend([("pass_pct", "pass@1 (%)"), ("pass_pct_change_pct", "pass@1 change (%)")])
+
+    rows = []
+    for language in DATASETS:
+        for model, tag in MODELS.values():
+            for method in ("vanilla", "repair", "tcg", "chopchop", "gencor"):
+                metrics = values.get(f"{experiment}/{language}/{tag}/{method}")
+                if metrics is not None:
+                    label = "TCG" if method == "tcg" else METHODS[method]
+                    rows.append([language, model, label] + [metrics.get(key) for key, _ in fields])
+    title = ("Effectiveness and overhead (changes relative to Vanilla)" if table == "table3"
+             else "Comparison with ChopChop (changes relative to ChopChop)")
+    columns = ["Language", "Model", "Method"] + [label for _, label in fields]
+    write_formatted_table(output, table, title, columns, rows)
 
 
 def write_additional_tables(output, values):
@@ -412,9 +437,9 @@ def write_additional_tables(output, values):
                 completeness.append([language, label, metrics["population"], metrics["preserved"],
                                      metrics["preserved_pct"], metrics["false_rejections"],
                                      metrics["false_rejection_pct"]])
-    write_additional_table(output, "table5", "Preservation and false rejections",
-                           ["Language", "Method", "Samples", "Preserved", "Preserved (%)",
-                            "False rejections", "False rejections (%)"], completeness)
+    write_formatted_table(output, "table5", "Preservation and false rejections",
+                          ["Language", "Method", "Samples", "Preserved", "Preserved (%)",
+                           "False rejections", "False rejections (%)"], completeness)
 
     ablation = []
     for model, tag in MODELS.values():
@@ -422,9 +447,9 @@ def write_additional_tables(output, values):
         if metrics is not None:
             ablation.append([model, metrics["gencor_errors"], metrics["policyB_errors"],
                              metrics.get("gencor_timeouts"), metrics.get("freeze_off_timeouts")])
-    write_additional_table(output, "table6", "Python ablation (timeouts use seed 0)",
-                           ["Model", "GenCor errors", "Policy B errors", "GenCor timeouts",
-                            "Freeze OFF timeouts"], ablation)
+    write_formatted_table(output, "table6", "Python ablation (timeouts use seed 0)",
+                          ["Model", "GenCor errors", "Policy B errors", "GenCor timeouts",
+                           "Freeze OFF timeouts"], ablation)
 
 
 def write_tables(output, rows, case_rows):
@@ -509,6 +534,8 @@ def recorded_tables(output, tables, languages, models, seeds):
     if full:
         paper_results.check(rows, values)
     output.mkdir(parents=True, exist_ok=True)
+    for table in ("table3", "table4"):
+        write_recorded_comparison(output, table, values)
     write_additional_tables(output, values)
     (output / "paper-values.json").write_text(json.dumps(values, indent=2) + "\n")
     if full:

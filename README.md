@@ -40,7 +40,7 @@ From the repository root, run the following command on CPU.
 python3 artifact.py --recorded --output output/paper
 ```
 
-It checks the values in Tables 3–6 and writes them to `output/paper/paper-values.json`. It also prints Tables 5 and 6 and saves them as `output/paper/table5.txt` and `output/paper/table6.txt`, with CSV and LaTeX versions alongside them. The profiling measurements are in `output/paper/profile.json`.
+The command checks and prints Tables 3–6 and saves them as `table3.txt`, `table4.txt`, `table5.txt`, and `table6.txt` in `output/paper/`. The same directory contains CSV and LaTeX versions of each table, the combined values in `paper-values.json`, and the profiling measurements in `profile.json`.
 
 Use a new output directory for each GPU run.
 
@@ -98,7 +98,16 @@ Use a new output directory for each GPU run.
 
 ## Completeness and Ablation (Tables 5 and 6 in the paper)
 
-Table 5 measures preservation and false rejections. Table 6 compares GenCor with Policy B and Freeze OFF on Python. To rerun both experiments for CodeLlama 7B and seed 0 on a GPU, use the following command.
+Table 5 measures preservation and false rejections. Table 6 compares GenCor with Policy B and Freeze OFF on Python. Run the following commands to generate the two tables from the saved measurements on CPU.
+
+```bash
+python3 artifact.py --tables table5 --output output/table5
+python3 artifact.py --tables table6 --output output/table6
+```
+
+Each command prints its table and saves it to `output/table5/table5.txt` or `output/table6/table6.txt`, respectively.
+
+To rerun both experiments for CodeLlama 7B and seed 0 on a GPU, use the following command.
 
 ```bash
 python3 artifact.py run --tables table5 table6 --models codellama-7b --seeds 0 --output output/additional
