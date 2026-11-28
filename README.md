@@ -2,14 +2,16 @@
 
 ## Setup
 
-Tested on Ubuntu 22.04 (x86_64). Reproducing the tables from the recorded results requires only Python 3.8+.
+Tested on Ubuntu 22.04 (x86_64), with an NVIDIA RTX A6000 (48 GB VRAM) for 7B models.
+CodeLlama 34B needs about 68 GB for weights alone, plus runtime GPU memory.
+Requires Bash and Python 3.8+.
 
 ```bash
 git clone https://github.com/pslhy/gencor-artifact.git
 cd gencor-artifact
 ```
 
-For code generation and functional testing, install the experiment environment with Bash.
+For generation or regrading:
 
 ```bash
 ./setup.sh
@@ -17,7 +19,8 @@ For code generation and functional testing, install the experiment environment w
 
 ### Using the supplied Docker image
 
-GPU access requires NVIDIA Container Toolkit.
+The Docker archive is 5.35 GB; the loaded image is 13.31 GB. Model downloads need additional disk space.
+GPU access requires NVIDIA Container Toolkit; omit `--gpus device=0` for CPU-only use.
 
 ```bash
 docker load --input gencor-artifact.tar.gz
@@ -28,25 +31,26 @@ docker run --rm -it --gpus device=0 \
   gencor-artifact:latest bash
 ```
 
-If using Docker, run the commands below inside the container.
+Run the commands below inside the container.
 
 ## Reproduce Tables 3–6 from the recorded results
 
-The [saved results](data/paper/results/) are organized by table, language, model, method, and seed. Open a task’s source file and the JSON file beside it to inspect its generated program and execution log. The `observations.csv` files contain the per-task measurements used in the paper, including outcomes for tasks with no saved program. For Python configurations with both `vanilla/` and `vanilla-full/`, the former shows the target-error subset of the full run.
-
-From the repository root, run the following command on CPU.
+Tabulate the [recorded results](data/paper/results/) on CPU using only Python 3.8+:
 
 ```bash
 python3 artifact.py --recorded --output output/paper
 ```
 
-The command checks and prints Tables 3–6 and saves them as `table3.txt`, `table4.txt`, `table5.txt`, and `table6.txt` in `output/paper/`. The same directory contains CSV and LaTeX versions of each table, the combined values in `paper-values.json`, and the profiling measurements in `profile.json`.
+Checks and prints Tables 3–6, saving `table3.txt` through `table6.txt` in `output/paper/`.
+CSV, LaTeX, `paper-values.json`, and `profile.json` are also saved there.
 
 Use a new output directory for each GPU run.
 
-## Effectiveness and Overhead of GenCor (Table 3 in the paper)
+## Table 3: Effectiveness and Overhead of GenCor
 
-- Regrade the saved programs for Table 3 on CPU.
+GPU runs regenerate only the cases where vanilla had target errors in the original experiments; other cases reuse the saved vanilla programs.
+
+- Regrade saved programs (CPU).
 
   ```bash
   python3 artifact.py --tables table3 --output output/table3
@@ -54,7 +58,7 @@ Use a new output directory for each GPU run.
 
   Result: `output/table3/table3.txt`.
 
-- Full experiment (4 models, 5 seeds, GPU).
+- All 4 models and 5 seeds (GPU).
 
   ```bash
   python3 artifact.py run --tables table3 --output output/full-table3
@@ -62,7 +66,7 @@ Use a new output directory for each GPU run.
 
   Result: `output/full-table3/tables/table3.txt`.
 
-- One model and seed (CodeLlama 7B, seed 0, GPU).
+- CodeLlama 7B, seed 0 (GPU).
 
   ```bash
   python3 artifact.py run --tables table3 --models codellama-7b --seeds 0 --output output/rerun-table3
@@ -70,9 +74,9 @@ Use a new output directory for each GPU run.
 
   Result: `output/rerun-table3/tables/table3.txt`.
 
-## Comparison with ChopChop (Table 4 in the paper)
+## Table 4: Comparison with ChopChop
 
-- Regrade the saved programs for Table 4 on CPU.
+- Regrade saved programs (CPU).
 
   ```bash
   python3 artifact.py --tables table4 --output output/table4
@@ -80,7 +84,7 @@ Use a new output directory for each GPU run.
 
   Result: `output/table4/table4.txt`.
 
-- Full experiment (4 models, 5 seeds, GPU).
+- All 4 models and 5 seeds (GPU).
 
   ```bash
   python3 artifact.py run --tables table4 --output output/full-table4
@@ -88,7 +92,7 @@ Use a new output directory for each GPU run.
 
   Result: `output/full-table4/tables/table4.txt`.
 
-- One model and seed (CodeLlama 7B, seed 0, GPU).
+- CodeLlama 7B, seed 0 (GPU).
 
   ```bash
   python3 artifact.py run --tables table4 --models codellama-7b --seeds 0 --output output/rerun-table4
@@ -96,24 +100,59 @@ Use a new output directory for each GPU run.
 
   Result: `output/rerun-table4/tables/table4.txt`.
 
-## Completeness and Ablation (Tables 5 and 6 in the paper)
+## Table 5: Completeness
 
-Table 5 measures preservation and false rejections. Table 6 compares GenCor with Policy B and Freeze OFF on Python. Run the following commands to generate the two tables from the saved measurements on CPU.
+- Aggregate saved results (CPU).
 
-```bash
-python3 artifact.py --tables table5 --output output/table5
-python3 artifact.py --tables table6 --output output/table6
-```
+  ```bash
+  python3 artifact.py --tables table5 --output output/table5
+  ```
 
-Each command prints its table and saves it to `output/table5/table5.txt` or `output/table6/table6.txt`, respectively.
+  Result: `output/table5/table5.txt`.
 
-To rerun both experiments for CodeLlama 7B and seed 0 on a GPU, use the following command.
+- All 4 models and 5 seeds (GPU).
 
-```bash
-python3 artifact.py run --tables table5 table6 --models codellama-7b --seeds 0 --output output/additional
-```
+  ```bash
+  python3 artifact.py run --tables table5 --output output/full-table5
+  ```
 
-The command prints both tables and writes `table5.txt`, `table6.txt`, and `paper-values.json` under `output/additional/tables/`. Select just `--tables table5` or `--tables table6` to produce either table separately. Omit `--models` and `--seeds` to run the full configuration. Freeze OFF uses seed 0.
+  Result: `output/full-table5/tables/table5.txt`.
+
+- CodeLlama 7B, seed 0 (GPU).
+
+  ```bash
+  python3 artifact.py run --tables table5 --models codellama-7b --seeds 0 --output output/rerun-table5
+  ```
+
+  Result: `output/rerun-table5/tables/table5.txt`.
+
+## Table 6: Ablation
+
+Python only. Freeze OFF uses seed 0 only.
+
+- Aggregate saved results (CPU).
+
+  ```bash
+  python3 artifact.py --tables table6 --output output/table6
+  ```
+
+  Result: `output/table6/table6.txt`.
+
+- All 4 models and 5 seeds (GPU).
+
+  ```bash
+  python3 artifact.py run --tables table6 --output output/full-table6
+  ```
+
+  Result: `output/full-table6/tables/table6.txt`.
+
+- CodeLlama 7B, seed 0 (GPU).
+
+  ```bash
+  python3 artifact.py run --tables table6 --models codellama-7b --seeds 0 --output output/rerun-table6
+  ```
+
+  Result: `output/rerun-table6/tables/table6.txt`.
 
 ## Running GenCor on Other Tasks
 
@@ -126,7 +165,7 @@ python3 gencor-run --benchmark-json examples/python.json \
   -s 0 -d 0 -t 90 -o output/custom -x demo
 ```
 
-On its first run, GenCor may exit with status 42 while constructing the parser. If this happens, rerun the same command. The experiment driver (`artifact.py run`) retries this step automatically.
+Exit status 42: rerun the command (`artifact.py run` retries automatically).
 
 For OCaml or TypeScript, change the JSON path and use `-l ocaml -c name` or
 `-l typescript -c type`, respectively. Results are saved under `output/custom/`.
