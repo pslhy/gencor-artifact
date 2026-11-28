@@ -9,8 +9,6 @@ ROOT = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(add_help=False)
 parser.add_argument("--language", choices=("python", "ocaml", "typescript"))
 args, _ = parser.parse_known_args()
-from artifact import reviewed_workflow
-driver = "paper_grades.py" if reviewed_workflow(sys.argv[1:], "grade") else "verify_paper_pass.py"
 env = os.environ.copy()
 for key in ("PYTHONHOME", "PYTHONPATH"):
     env.pop(key, None)
@@ -28,7 +26,7 @@ try:
         runtime_config(required=True)
         python = backend_path("python")
         env = backend_environment()
-    os.execve(python, [python, str(ROOT / "scripts" / driver), *sys.argv[1:]], env)
+    os.execve(python, [python, str(ROOT / "scripts/verify_paper_pass.py"), *sys.argv[1:]], env)
 except (OSError, RuntimeError) as exc:
     print(str(exc), file=sys.stderr)
     sys.exit(1)

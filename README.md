@@ -38,14 +38,15 @@ Run the commands below inside the container if you are using Docker.
 Generate Tables 3–6 from the saved results on CPU with one command.
 
 ```bash
-python3 artifact.py tables --check --output tables.json
+python3 artifact.py --recorded --output output/paper
 ```
 
-The command writes `tables.json` and checks all 264 values. Inside the container, use `--output output/tables.json` to keep the file in the mounted directory.
+The command writes `output/paper/paper-values.json` and checks all 264 values against the paper.
 
-After setup, the reviewed workflow generates programs, runs the unit tests, and writes the table. Its original selector `table1` corresponds to Table 3 in the final paper. Run all four models and five seeds on a GPU.
+The original selector `table1` corresponds to Table 3 in the final paper. After setup, use the first command to grade saved programs on CPU or the second to regenerate and grade all four models and five seeds on a GPU.
 
 ```bash
+python3 artifact.py --tables table1 --output output/table3
 python3 artifact.py run --tables table1 --output output/full-table3
 ```
 
@@ -73,7 +74,14 @@ The example writes `output/rerun-table4/tables/table2.txt`, with CSV, LaTeX, and
 
 ## Completeness and Ablation (Tables 5 and 6 in the paper)
 
-The CPU command above also reproduces preservation and false rejection on Vanilla outputs with no target error (Table 5), and the Python Policy B and Freeze OFF experiments (Table 6).
+Use the same table selectors for the preservation and false rejection experiment (Table 5) and the Python Policy B and Freeze OFF ablations (Table 6).
+
+```bash
+python3 artifact.py --recorded --tables table5 table6 --output output/additional
+python3 artifact.py run --tables table5 table6 --models codellama-7b --seeds 0 --output output/rerun-additional
+```
+
+The second command runs the selected experiments on a GPU and writes `output/rerun-additional/tables/paper-values.json`.
 
 The [reproduction guide](REPRODUCTION.md) gives the commands to grade generated programs, rebuild the tables from a full rerun, and reproduce the profiling measurements. The saved results are in `data/camera-ready/` and the benchmark tasks and unit tests are in `data/paper/datasets/`. The [reviewed revision](https://github.com/pslhy/gencor-artifact/tree/86bf580d0fde3e57b35994c6ddc3ff05c4064ce5) contains the original evaluation instructions.
 

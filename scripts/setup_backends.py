@@ -401,7 +401,7 @@ def main():
         check_system_dependencies(not args.minimal, args.evaluation_only)
         if args.evaluation_only:
             install_evaluation_python(bootstrap_uv(env), env)
-            say("Done. Evaluate with ./paper-pass --language python --output <results.jsonl>.")
+            say("Done. Evaluate with ./paper-pass --language python --output <new-output-directory>.")
             return
         say("Checking bundled GenCor / sem-lark sources")
         if not (GENCOR / "lark/__init__.py").is_file():

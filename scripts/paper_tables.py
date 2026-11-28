@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Recompute Tables 1 and 2 from the preserved data/paper snapshot, without generation."""
+"""Produce the paper tables from archived observations or native experiment outputs."""
 import argparse
 import csv
+from collections import defaultdict
 import hashlib
 import json
 import math
@@ -10,6 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import paper_results
 from paper_snapshot import paper_data
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,18 +29,21 @@ METHODS = {"vanilla": "Vanilla", "repair": "ReSample", "mundler": "TCG",
 MODEL_IDS = {values[1]: model for model, values in MODELS.items()}
 
 
-def add_selection_arguments(parser):
+def add_selection_arguments(parser, published=False):
     parser.add_argument("--models", nargs="+", choices=list(MODEL_IDS), default=list(MODEL_IDS),
                         help="Models to include (default: all four paper models)")
     parser.add_argument("--seeds", nargs="+", type=int, choices=range(5), default=list(range(5)),
                         help="Generation seeds to include (default: 0 1 2 3 4)")
-    parser.add_argument("--tables", nargs="+", choices=("table1", "table2"), default=["table1", "table2"])
+    choices = list(paper_results.EXPERIMENTS) if published else ["table1", "table2"]
+    parser.add_argument("--tables", nargs="+", choices=choices, default=None if published else choices,
+                        help="table1 and table2 refer to final Tables 3 and 4")
 
 
 def selected_groups(tables, languages):
     return [(table, language) for table in dict.fromkeys(tables)
             for language in dict.fromkeys(languages)
-            if table == "table1" or language == "typescript"]
+            if table in ("table1", "table5") or (table == "table2" and language == "typescript")
+            or (table == "table6" and language == "python")]
 
 
 def read_json(path):
@@ -56,6 +61,25 @@ def case_ids(path):
 def failure_list(data, language, model, seed):
     tag = MODELS[model][1]
     return data / "case-lists/table1" / language / tag / f"seed-{seed}.txt"
+
+
+def task_list(data, table, language, model, seed, method):
+    if table == "table2":
+        return data / "case-lists/table2/tasks.txt"
+    folder = data / "case-lists" / table / language / MODELS[model][1]
+    if table in ("table5", "table6"):
+        folder = folder / method
+    return folder / f"seed-{seed}.txt"
+
+
+def experiment_methods(table, language, seed):
+    if table == "table5":
+        return ["gencor", "mundler"] if language == "typescript" else ["gencor"]
+    if table == "table6":
+        return ["gencor", "policyB", "freeze-off"] if seed == 0 else ["gencor", "policyB"]
+    if table == "table2":
+        return ["chopchop", "gencor_type"]
+    return ["vanilla", "mundler" if language == "typescript" else "repair", "gencor"]
 
 
 def load_runs(data):
@@ -242,6 +266,14 @@ def aggregate(data, compiler, pass_results=None, models=None, seeds=None, langua
                             tokens = token_count(token_meta, code, signature, model, tokenizers,
                                                  repair=method == "repair")
                             seconds = meta["total_time"]
+                        analysis = None
+                        if timing and table == "table2":
+                            if archived is not None:
+                                analysis = float(archived["analysis_seconds"])
+                            elif method == "chopchop" and "total_realizability_time" in meta and "parsing_time" in meta:
+                                analysis = meta["total_realizability_time"] - meta["parsing_time"]
+                            elif method == "gencor_type" and "check_after_gen_time" in meta:
+                                analysis = meta["check_after_gen_time"] - meta.get("check_after_gen_feed_time", 0)
                         if timing:
                             if not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or seconds < 0:
                                 raise ValueError(f"Invalid total_time: {path}")
@@ -256,7 +288,7 @@ def aggregate(data, compiler, pass_results=None, models=None, seeds=None, langua
                                           "target_error": bool(error),
                                           "timed": timing and (bool(tokens) or language == "typescript"),
                                           "tokens": tokens,
-                                          "total_time": seconds})
+                                          "total_time": seconds, "analysis_seconds": analysis})
                 population = len(dataset) * len(seeds) if table == "table1" else counts["selected"]
                 key = (table, language, model, method)
                 if pass_results and key in pass_results:
@@ -329,6 +361,92 @@ def write_tables(output, rows, case_rows):
         print("\n".join(lines))
 
 
+def published_comparisons(rows, cases):
+    timed = defaultdict(list)
+    for case in cases:
+        if case["timed"]:
+            timed[case["table"], case["language"], case["model"], case["method"]].append(case)
+    result, references = {}, {}
+    for row in rows:
+        table, lang, model, method = (row[k] for k in ("table", "language", "model", "method"))
+        tag = MODELS[model][1]
+        group = timed[table, lang, model, method]
+        analysis = [r["analysis_seconds"] for r in group]
+        analysis_s = math.fsum(analysis) if table == "table2" and None not in analysis else None
+        experiment = paper_results.EXPERIMENTS[table]
+        passed = row["pass_at_1"]
+        values = paper_results.comparison_values(experiment, lang, tag, row["errors"], passed, row["population"],
+                                                 row["tokens"], math.fsum(r["total_time"] for r in group), analysis_s)
+        key = (table, lang, model)
+        if method in ("vanilla", "chopchop"):
+            references[key] = (values, passed)
+        else:
+            baseline, base_pass = references[key]
+            paper_results.relative(values, baseline, passed, base_pass)
+        name = {"gencor_type": "gencor", "mundler": "tcg"}.get(method, method)
+        result["/".join((experiment, lang, tag, name))] = values
+    return result
+
+
+def recorded_tables(output, tables, languages, models, seeds):
+    experiments = {paper_results.EXPERIMENTS[t] for t in tables}
+    seeds = set(map(str, seeds))
+    rows = [r for r in paper_results.cases() if r["experiment"] in experiments and
+            r["language"] in languages and r["model"] in models and r["seed"] in seeds]
+    if not rows:
+        raise ValueError("No archived observations match this selection.")
+    values = paper_results.aggregate(rows)
+    full = (experiments == set(paper_results.EXPERIMENTS.values()) and set(languages) == set(DATASETS)
+            and set(models) == set(MODEL_IDS) and seeds == set(map(str, range(5))))
+    if full:
+        paper_results.check(rows, values)
+        tasks = defaultdict(set)
+        for row in rows:
+            tasks["/".join(row[k] for k in paper_results.KEY[:5])].add(row["task_id"])
+        order = paper_results.orders()
+        if tasks.keys() != order.keys() or any(len(ids) != len(tasks[k]) or set(ids) != tasks[k] for k, ids in order.items()):
+            raise ValueError("Rerun task lists differ from saved observations")
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "paper-values.json").write_text(json.dumps(values, indent=2) + "\n")
+    if full:
+        (output / "profile.json").write_text(json.dumps(paper_results.profile_results(), indent=2) + "\n")
+    print(f"Wrote {sum(map(len, values.values()))} values from {len(rows)} observations to {output / 'paper-values.json'}")
+
+
+def additional_results(data, tables, languages, models, seeds, compiler):
+    runs = load_runs(data)
+    rows = []
+    for table, language in selected_groups(tables, languages):
+        for tag in models:
+            model = MODEL_IDS[tag]
+            for seed in seeds:
+                for method in experiment_methods(table, language, seed):
+                    tasks = case_ids(task_list(data, table, language, model, seed, method))
+                    root = runs[table, language, model, seed, method]
+                    for task in tasks:
+                        code = root / (task + EXTENSIONS[language])
+                        meta = case_metadata(code)
+                        if "archived_observation" in meta:
+                            rows.append(meta["archived_observation"])
+                            continue
+                        missing = recorded_exception(code, meta)
+                        crashed = missing or bool(meta.get("crashed"))
+                        error = crashed or target_error(meta, code.read_text().split("\n\n// <System Prompt>", 1)[0],
+                                                        language, compiler)
+                        row = dict(experiment=paper_results.EXPERIMENTS[table], language=language, model=tag,
+                                   method="tcg" if method == "mundler" else method, seed=str(seed),
+                                   target_error=int(error), timeout=str(int(bool(meta.get("is_timeout")))))
+                        if table == "table5":
+                            if method == "mundler" and not missing:
+                                rejected = meta["n_resamples"] > 0
+                            else:
+                                rejected = (missing or meta.get("semantic_reject") or meta.get("tagcor_reject")
+                                            or any(int(k) > 1 and n > 0 for k, n in meta.get("frequency", {}).items()))
+                            row["false_rejection"] = int(bool(rejected))
+                        rows.append(row)
+    return paper_results.aggregate(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data/paper")
@@ -336,16 +454,17 @@ def main():
     parser.add_argument("--pass-results", type=Path, nargs="+", default=[], help="Existing paper-pass summary.json files for the selected data and seeds")
     parser.add_argument("--workers", type=int, default=8, help="Parallel workers for missing functional grading (default: 8)")
     parser.add_argument("--eval-seed", type=int, default=0, help="Python evaluation RNG seed (default: 0)")
-    add_selection_arguments(parser)
+    add_selection_arguments(parser, published=True)
     parser.add_argument("--languages", nargs="+", choices=list(DATASETS), default=list(DATASETS))
     args = parser.parse_args()
+    args.tables = args.tables or ["table1", "table2"]
     for name in ("models", "seeds", "tables", "languages"):
         setattr(args, name, list(dict.fromkeys(getattr(args, name))))
     data, output = args.data.resolve(), args.output.resolve()
     if output == data or data in output.parents:
         parser.error("Output must be outside the preserved paper data directory.")
     if not selected_groups(args.tables, args.languages):
-        parser.error("Table 2 contains only TypeScript; the selection has no rows.")
+        parser.error("The selected tables have no rows for these languages.")
     if args.workers < 1 or not 0 <= args.eval_seed < 2**32:
         parser.error("--workers must be positive and --eval-seed must be in [0, 2**32).")
     data_root = (ROOT / "data").resolve()
@@ -356,6 +475,10 @@ def main():
 
 
 def execute(args, data, output):
+    scored = [table for table in args.tables if table in ("table1", "table2")]
+    additional = [table for table in args.tables if table not in scored]
+    if args.pass_results and not scored:
+        raise ValueError("Tables 5 and 6 use generation measurements and do not take pass results.")
     pass_results = load_pass_results(args.pass_results, data, args.seeds, args.eval_seed)
     sys.path.insert(0, str(ROOT / "tools/gencor"))
     from lsp.TypeScriptCompilerAPI import TypeScriptCompilerAPI
@@ -363,7 +486,9 @@ def execute(args, data, output):
         compiler = TypeScriptCompilerAPI(root=temporary) if "typescript" in args.languages else None
         try:
             rows, case_rows = aggregate(data, compiler, pass_results,
-                                       [MODEL_IDS[tag] for tag in args.models], args.seeds, args.languages, args.tables)
+                                       [MODEL_IDS[tag] for tag in args.models], args.seeds, args.languages, scored)
+            extra_values = (additional_results(data, additional, args.languages, args.models, args.seeds, compiler)
+                            if additional else {})
         finally:
             if compiler is not None:
                 compiler.close()
@@ -392,7 +517,12 @@ def execute(args, data, output):
             if population != row["population"]:
                 raise ValueError(f"Graded population differs from table population: {key}")
             row.update(pass_at_1=passed)
-    write_tables(output, rows, case_rows)
+    output.mkdir(parents=True, exist_ok=True)
+    if rows:
+        write_tables(output, rows, case_rows)
+    published = published_comparisons(rows, case_rows)
+    published.update(extra_values)
+    (output / "paper-values.json").write_text(json.dumps(published, indent=2, sort_keys=True) + "\n")
     print(f"\nSaved to {output}")
 
 

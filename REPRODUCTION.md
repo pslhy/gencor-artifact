@@ -7,15 +7,14 @@ Run commands from the package root, the directory containing `artifact.py`. For 
 From the repository root, run the following with Python 3.8 or later. This reads the saved observations on CPU. Model weights and language toolchains are only needed for the later steps.
 
 ```bash
-python3 artifact.py tables --check --output tables.json
-python3 artifact.py profile --output profile.json
+python3 artifact.py --recorded --output output/paper
 ```
 
 The optional command `sha256sum -c data/camera-ready/SHA256SUMS` checks all benchmark inputs and camera-ready data files.
 
-The first command independently calculates 264 values, including the percentage-change annotations, and compares them with the camera-ready manuscript. It also verifies program hashes, task lists and vanilla populations. The second command calculates the analyzer overhead and paired Freeze OFF measurements reported in the evaluation text.
+The archive reader calculates 264 values, including the percentage-change annotations, and compares them with the camera-ready manuscript. It also verifies program hashes, task lists and vanilla populations. It writes the table values to `output/paper/paper-values.json` and the analyzer overhead and paired Freeze OFF measurements to `output/paper/profile.json`.
 
-| Table | Key in `tables.json` | What it reproduces | One result to check |
+| Table | Key in `paper-values.json` | What it reproduces | One result to check |
 | --- | --- | --- | --- |
 | 3 | `main` | Effectiveness, time per token and pass@1, four models, five seeds | Python, CodeLlama 7B, 105 vanilla errors, 51 with ReSample and 38 with GenCor |
 | 4 | `chopchop` | Both methods on 72 TypeScript tasks per seed | CodeLlama 7B, semantic analysis takes 26.3 ms/token with ChopChop and 12.6 with GenCor |
@@ -63,52 +62,30 @@ The table files include TXT, CSV and LaTeX. The reviewed table reports the numbe
 
 The bundled observations identify the saved program, final outcome and available measurements. The reviewed commands expand the selected cases into a temporary directory. Measurements absent from the archive remain empty.
 
-To select a final table from the saved measurements on CPU, use `tables --experiment` with `main`, `chopchop`, `completeness`, or `ablation`. Optional filters are `--model`, `--language`, and `--seed`. The same filters with `--grades` require all cases in the selected scope. For example, run the following commands.
+## Completeness and ablation
+
+Use `table5` for completeness and `table6` for ablations. The same model, language and seed selectors apply to all tables. The following commands select the recorded observations and rerun the corresponding experiments on GPU.
 
 ```bash
-python3 artifact.py tables --experiment ablation --output ablation.json
-python3 artifact.py tables --experiment chopchop --model codellama-7b --seed 0 --output saved-subset.json
+python3 artifact.py --recorded --tables table5 table6 --models codellama-7b --seeds 0 --output output/additional
+python3 artifact.py run --tables table5 table6 --models codellama-7b --seeds 0 --output output/fresh-additional
 ```
 
-## Regrade saved programs
+Table 5 counts target errors and false rejections. Table 6 counts target errors for GenCor and Policy B and compares timeouts with Freeze OFF on seed 0. The runner reads the ordered task list for each configuration. These tables use the checker outcomes and generation counters. Functional grading applies to Tables 3 and 4.
 
-The following commands run the functional evaluators on three saved programs that passed in the paper. Each emits a JSON record with the saved outcome, new outcome and tests run. The Python evaluator seeds the task process with 0. The time limits are 12 seconds for Python and OCaml and 5 seconds for TypeScript functional tests. Run functional evaluation in an isolated environment intended for executing benchmark programs.
+To rerun all four tables, use a new output directory. The runner uses the model revisions and prompts recorded in the archive. The generation timeout is 90 seconds. Temperature, top-p and the repetition penalty are 1.0.
 
 ```bash
-./paper-pass --experiment main --language python --model codellama-7b --method vanilla --seed 0 --task BigCodeBench/777
-./paper-pass --experiment main --language ocaml --model codellama-7b --method gencor --seed 0 --task MBPP/566
-./paper-pass --experiment main --language typescript --model codellama-7b --method gencor --seed 0 --task mbpp/290
+python3 artifact.py run --tables table1 table2 table5 table6 --output output/full
 ```
 
-For `mbpp/290`, expect `"recorded_pass": true`, `"compile_error": false` and `"status": "passed"`. Omit `--task` to grade the selected cohort. Add `--output grades.jsonl` to save the records to a new file. Task IDs are case-sensitive.
-
-## Generate new programs
-
-Preview the exact commands on CPU, then execute a single task on the first visible GPU.
+The table values are in `output/full/tables/paper-values.json`. The generated programs and native run manifest are in `output/full/data/`. To regrade an earlier run, pass that directory with `--data` and use the same model, seed, language and table selection. For example, the following command reads the TypeScript comparison run from the earlier `fresh-subset` example.
 
 ```bash
-python3 artifact.py run --experiment main --language typescript --model codellama-7b --method gencor --seed 0 --task mbpp/290 --dry-run
-python3 artifact.py run --experiment main --language typescript --model codellama-7b --method gencor --seed 0 --task mbpp/290 --output output/demo
-./paper-pass --run-root output/demo --experiment main --language typescript --model codellama-7b --method gencor --seed 0 --task mbpp/290
+python3 artifact.py --data output/fresh-subset/data --tables table2 --models codellama-7b --seeds 0 --regrade --output output/regraded-subset
 ```
 
-To reproduce the 72-task comparison in Table 4 for one model and seed, run both methods together.
-
-```bash
-python3 artifact.py run --experiment chopchop --model codellama-7b --seed 0 --output output/chopchop
-```
-
-The same filters select `tcg`, `chopchop`, `repair`, `vanilla`, `policyB` and `freeze-off` where applicable. Jobs write their task selections and native driver outputs beneath the chosen directory. Use a new output directory for an independent repeat. The generation timeout is 90 seconds, with temperature 1.0, top-p 1.0 and repetition penalty 1.0. Set `CUDA_VISIBLE_DEVICES` to select a physical GPU.
-
-For the full experiment, the following commands generate each recorded cohort, grade the resulting programs and compute a separate set of tables. Use `--dry-run` on the generation command to list the work first. The three grading commands read native generation metadata and the bundled tests. The final aggregation checks coverage and reports missing or duplicate observations.
-
-```bash
-python3 artifact.py generate --output output/full
-./paper-pass --run-root output/full --language python --output output/full/python.jsonl
-./paper-pass --run-root output/full --language ocaml --output output/full/ocaml.jsonl
-./paper-pass --run-root output/full --language typescript --output output/full/typescript.jsonl
-python3 artifact.py tables --grades output/full/python.jsonl output/full/ocaml.jsonl output/full/typescript.jsonl --output output/full/tables.json
-```
+The Python and OCaml functional tests have a 12-second time limit per program. The TypeScript functional tests use a 5-second limit. The Python evaluator seeds each task process with 0 by default.
 
 ## Run the native tools
 

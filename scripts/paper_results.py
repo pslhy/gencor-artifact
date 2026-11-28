@@ -14,6 +14,14 @@ MODELS = ("codellama-7b", "deepseek-6.7b", "qwen2.5-coder-7b", "codellama-34b")
 KEY = ("experiment", "language", "model", "method", "seed", "task_id")
 
 
+EXPERIMENTS = {"table1": "main", "table2": "chopchop", "table5": "completeness", "table6": "ablation"}
+
+
+def orders():
+    with gzip.open(DATA / "task-order.json.gz", "rt") as stream:
+        return json.load(stream)
+
+
 def cases():
     with gzip.open(DATA / "cases.csv.gz", "rt", encoding="utf-8", newline="") as stream:
         yield from csv.DictReader(stream)
@@ -50,16 +58,22 @@ def comparison(rows, vanilla=None):
     if vanilla is not None:
         replaced = {(r["seed"], r["task_id"]) for r in rows}
         errors += sum(int(r["target_error"]) for r in vanilla if (r["seed"], r["task_id"]) not in replaced)
-    # Table 3 prints this row to two places to distinguish TCG and GenCor.
     first = rows[0]
-    table_row = (first["experiment"], first["language"], first["model"])
-    pass_digits = 2 if table_row == ("main", "typescript", "codellama-7b") else 1
-    result = {"errors": errors,
-              "ms_per_token": round(1000 * math.fsum(float(r["timed_seconds"]) for r in timed) / tokens, 1) if tokens else None,
-              "pass_pct": round(100 * sum(counts.values()) / len(counts), pass_digits)}
-    if first["experiment"] == "chopchop":
-        result["analysis_ms_per_token"] = (round(1000 * math.fsum(float(r["analysis_seconds"]) for r in timed) / tokens, 1) if tokens else None)
-    return result, sum(counts.values())
+    analysis = math.fsum(float(r["analysis_seconds"]) for r in timed) if first["experiment"] == "chopchop" else None
+    passed = sum(counts.values())
+    values = comparison_values(first["experiment"], first["language"], first["model"], errors, passed,
+                               len(counts), tokens, math.fsum(float(r["timed_seconds"]) for r in timed), analysis)
+    return values, passed
+
+
+def comparison_values(experiment, language, model, errors, passed, population, tokens, seconds, analysis):
+    # Table 3 prints this row to two places to distinguish TCG and GenCor.
+    digits = 2 if (experiment, language, model) == ("main", "typescript", "codellama-7b") else 1
+    values = dict(errors=errors, ms_per_token=round(1000 * seconds / tokens, 1) if tokens else None,
+                  pass_pct=round(100 * passed / population, digits))
+    if experiment == "chopchop":
+        values["analysis_ms_per_token"] = round(1000 * analysis / tokens, 1) if tokens and analysis is not None else None
+    return values
 
 
 def relative(values, baseline, count, base_count):

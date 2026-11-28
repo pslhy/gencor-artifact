@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""Rebuild the camera-ready tables from the saved results."""
+"""Aggregate saved paper results using the environment installed by setup."""
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 
-from artifact import main, reviewed_workflow
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools/gencor"))
+os.environ.setdefault("GENCOR_RUNTIME_CONFIG", str(ROOT / ".gencor/runtime.json"))
+from lsp.runtime import backend_environment, backend_path, runtime_config
 
-if __name__ == "__main__":
-    argv = sys.argv[1:]
-    if reviewed_workflow(argv, "tables"):
-        root = Path(__file__).resolve().parent
-        sys.path.insert(0, str(root / "tools/gencor"))
-        from lsp.runtime import backend_environment, backend_path, runtime_config
-        os.environ.setdefault("GENCOR_RUNTIME_CONFIG", str(root / ".gencor/runtime.json"))
-        runtime_config(required=True)
-        python = backend_path("python")
-        os.execve(python, [python, str(root / "scripts/paper_tables.py"), *argv], backend_environment())
-    sys.argv[1:] = ["tables", *(sys.argv[1:] or ["--check", "--output", "tables.json"])]
-    main()
+try:
+    runtime_config(required=True)
+    python = backend_path("python")
+    os.execve(python, [python, str(ROOT / "scripts/paper_tables.py"), *sys.argv[1:]],
+              backend_environment())
+except RuntimeError as exc:
+    print(str(exc), file=sys.stderr)
+    sys.exit(1)
