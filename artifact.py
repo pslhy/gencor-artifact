@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from paper_results import EXPERIMENTS, observations
-from paper_tables import (DATASETS, EXTENSIONS, MODEL_IDS, MODELS, add_selection_arguments, case_ids,
+from paper_tables import (DATASETS, EXTENSIONS, MODEL_IDS, MODELS, PREVIOUS_TABLE_IDS, add_selection_arguments, case_ids,
                           case_metadata, experiment_methods, load_runs, read_json, recorded_exception,
                           recorded_tables, selected_groups, task_list)
 
@@ -106,6 +106,10 @@ def rerun(args, data, output):
     result_data = output / "data"
     for name in ("datasets", "case-lists"):
         shutil.copytree(data / name, result_data / name)
+    for old, current in PREVIOUS_TABLE_IDS.items():
+        old_cases = result_data / "case-lists" / old
+        if old_cases.is_dir():
+            old_cases.rename(old_cases.with_name(current))
     stage = output / "generation"
     logs = output / "logs"
     logs.mkdir()
@@ -125,7 +129,7 @@ def rerun(args, data, output):
                     selected = task_list(result_data, table, language, model, seed, method)
                     ordered = case_ids(selected)
                     tasks = set(ordered)
-                    if index == 0 and table in ("table1", "table2"):
+                    if index == 0 and table in ("table3", "table4"):
                         subset.parent.mkdir(parents=True, exist_ok=True)
                         subset.write_text(json.dumps([item for item in dataset if item["task_id"] in tasks],
                                                      ensure_ascii=False, indent=2) + "\n")
@@ -193,7 +197,7 @@ def rerun(args, data, output):
     manifest = dict(source_mode="rerun", source_manifest_sha256=hashlib.sha256((data / "manifest.json").read_bytes()).hexdigest(),
                     generation_timeout_seconds=timeouts[0] if len(timeouts) == 1 else None,
                     selection=dict(models=args.models, seeds=args.seeds, tables=args.tables, languages=args.languages),
-                    policy="Table 1 reruns the historical failure lists. Vanilla cases outside those lists are inherited from the paper data for full-population pass@1. Table 2 reruns all 72 tasks.",
+                    policy="Table 3 reruns the historical failure lists. Vanilla cases outside those lists are inherited from the paper data for full-population pass@1. Table 4 reruns all 72 tasks.",
                     runs=run_records)
     (result_data / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return result_data
@@ -215,7 +219,7 @@ def main():
     parser.add_argument("--device", type=int, help="GPU index for run; otherwise respect CUDA_VISIBLE_DEVICES")
     args = parser.parse_args()
     if args.tables is None:
-        args.tables = list(EXPERIMENTS) if args.recorded else ["table1", "table2"]
+        args.tables = list(EXPERIMENTS) if args.recorded else ["table3", "table4"]
     for name in ("models", "seeds", "tables", "languages"):
         setattr(args, name, list(dict.fromkeys(getattr(args, name))))
     if not selected_groups(args.tables, args.languages):
@@ -250,7 +254,7 @@ def execute(args, data, output):
     pass_results = args.pass_results
     if args.regrade or args.command == "run":
         pass_results = []
-        graded_tables = [t for t in args.tables if t in ("table1", "table2")]
+        graded_tables = [t for t in args.tables if t in ("table3", "table4")]
         for language in dict.fromkeys(language for _, language in selected_groups(graded_tables, args.languages)):
             grade_output = output / "pass" / language
             invoke([sys.executable, str(ROOT / "paper-pass"), "--language", language,

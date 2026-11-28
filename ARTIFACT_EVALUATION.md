@@ -9,8 +9,8 @@ python3 artifact.py --recorded --output output/paper
 To regrade saved programs for Table 4 and reuse the grading summary, run the following commands after setup. Use a new output directory for the grading run.
 
 ```bash
-./paper-pass --language typescript --tables table2 --models codellama-7b --seeds 0 --output output/grades-ts
-./paper-tables --languages typescript --tables table2 --models codellama-7b --seeds 0 --pass-results output/grades-ts/summary.json --output output/graded-subset
+./paper-pass --language typescript --tables table4 --models codellama-7b --seeds 0 --output output/grades-ts
+./paper-tables --languages typescript --tables table4 --models codellama-7b --seeds 0 --pass-results output/grades-ts/summary.json --output output/graded-subset
 ```
 
 The Python and OCaml GenCor experiments used revision `7267cc41`, and the TypeScript GenCor experiments used `2046aa05`. Revision `2bccf515` integrated these implementations and the Freeze OFF checker.

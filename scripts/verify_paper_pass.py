@@ -16,8 +16,8 @@ import time
 from paper_results import observations
 from paper_tables import (
     DATASETS, EXTENSIONS, METHODS, MODELS, MODEL_IDS, ROOT,
-    add_selection_arguments, case_ids, case_metadata, failure_list, generation_timed_out, load_runs,
-    offline_typescript_compiler, read_json, recorded_exception, selected_groups, target_error,
+    add_selection_arguments, case_ids, case_metadata, generation_timed_out, load_runs,
+    offline_typescript_compiler, read_json, recorded_exception, selected_groups, target_error, task_list,
 )
 sys.path.insert(0, str(ROOT / "tools/evaluation"))
 import eval_bcb
@@ -103,13 +103,12 @@ def jobs_for(data, language, ocaml, node=None, typescript=None, models=None, see
     dataset = {x["task_id"]: x for x in read_json(data / "datasets" / f"{DATASETS[language]}.json")
                if x.get("language", language) == language}
     jobs = []
-    for table, _ in selected_groups(["table1", "table2"] if tables is None else tables, [language]):
-        methods = (["chopchop", "gencor_type"] if table == "table2" else
+    for table, _ in selected_groups(["table3", "table4"] if tables is None else tables, [language]):
+        methods = (["chopchop", "gencor_type"] if table == "table4" else
                    ["vanilla", "mundler" if language == "typescript" else "repair", "gencor"])
         for model in (MODELS if models is None else dict.fromkeys(models)):
             for seed in (range(5) if seeds is None else dict.fromkeys(seeds)):
-                selected = set(case_ids(data / "case-lists/table2/tasks.txt" if table == "table2"
-                                        else failure_list(data, language, model, seed)))
+                selected = set(case_ids(task_list(data, table, language, model, seed)))
                 for method in methods:
                     key = (table, language, model, seed, method)
                     full_key = (table, language, model, seed, "vanilla-full")
@@ -179,7 +178,7 @@ def summarize(records):
     for model in MODELS:
         if not any(x["model"] == model for x in records):
             continue
-        group = [x for x in records if x["model"] == model and x["table"] == "table1"]
+        group = [x for x in records if x["model"] == model and x["table"] == "table3"]
         vanilla = [x for x in group if x["method"] == "vanilla"]
         subset = [x for x in vanilla if x["in_failure_subset"]]
         vanilla_pass = sum(x["status"] == "passed" for x in vanilla)
@@ -190,17 +189,17 @@ def summarize(records):
             part = [x for x in group if x["method"] == method]
             passed = sum(x["status"] == "passed" for x in part)
             total = passed if method == "vanilla" else vanilla_pass - subset_pass + passed
-            row = dict(table="table1", language=language, model=model, method=method, evaluated=len(part),
+            row = dict(table="table3", language=language, model=model, method=method, evaluated=len(part),
                        passed=passed, failed=sum(x["status"] == "failed" for x in part),
                        timeout=sum(x["status"] == "timeout" for x in part),
                        full_vanilla_pass=vanilla_pass, replaced_vanilla_pass=subset_pass,
                        full_population=len(vanilla), pass_at_1=total)
             rows.append(row)
             print(json.dumps(row, ensure_ascii=False), flush=True)
-        if language == "typescript" and any(x["table"] == "table2" and x["model"] == model for x in records):
+        if language == "typescript" and any(x["table"] == "table4" and x["model"] == model for x in records):
             for method in ("chopchop", "gencor_type"):
-                part = [x for x in records if x["table"] == "table2" and x["model"] == model and x["method"] == method]
-                row = dict(table="table2", language=language, model=model, method=method, evaluated=len(part),
+                part = [x for x in records if x["table"] == "table4" and x["model"] == model and x["method"] == method]
+                row = dict(table="table4", language=language, model=model, method=method, evaluated=len(part),
                            pass_at_1=sum(x["status"] == "passed" for x in part),
                            failed=sum(x["status"] == "failed" for x in part),
                            timeout=sum(x["status"] == "timeout" for x in part))
@@ -237,7 +236,7 @@ def main():
     args.seeds = list(dict.fromkeys(args.seeds))
     args.tables = list(dict.fromkeys(args.tables))
     if not selected_groups(args.tables, [args.language]):
-        parser.error("Table 2 contains only TypeScript; the selection has no cases.")
+        parser.error("Table 4 contains only TypeScript; the selection has no cases.")
     if args.language == "python":
         if not 0 <= args.eval_seed < 2**32:
             parser.error("--eval-seed must be in [0, 2**32).")

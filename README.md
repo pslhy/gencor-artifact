@@ -42,59 +42,59 @@ python3 artifact.py --recorded --output output/paper
 
 It checks the values in Tables 3–6 and writes them to `output/paper/paper-values.json`. The profiling measurements are in `output/paper/profile.json`.
 
-The commands below use `table1` for Table 3 and `table2` for Table 4. Use a new output directory for each GPU run.
+Use a new output directory for each GPU run.
 
 ## Effectiveness and Overhead of GenCor (Table 3 in the paper)
 
 - Regrade the saved programs for Table 3 on CPU.
 
   ```bash
-  python3 artifact.py --tables table1 --output output/table1
+  python3 artifact.py --tables table3 --output output/table3
   ```
 
-  Result: `output/table1/table1.txt`.
+  Result: `output/table3/table3.txt`.
 
 - Full experiment (4 models, 5 seeds, GPU).
 
   ```bash
-  python3 artifact.py run --tables table1 --output output/full-table1
+  python3 artifact.py run --tables table3 --output output/full-table3
   ```
 
-  Result: `output/full-table1/tables/table1.txt`.
+  Result: `output/full-table3/tables/table3.txt`.
 
 - One model and seed (CodeLlama 7B, seed 0, GPU).
 
   ```bash
-  python3 artifact.py run --tables table1 --models codellama-7b --seeds 0 --output output/rerun-table1
+  python3 artifact.py run --tables table3 --models codellama-7b --seeds 0 --output output/rerun-table3
   ```
 
-  Result: `output/rerun-table1/tables/table1.txt`.
+  Result: `output/rerun-table3/tables/table3.txt`.
 
 ## Comparison with ChopChop (Table 4 in the paper)
 
 - Regrade the saved programs for Table 4 on CPU.
 
   ```bash
-  python3 artifact.py --tables table2 --output output/table2
+  python3 artifact.py --tables table4 --output output/table4
   ```
 
-  Result: `output/table2/table2.txt`.
+  Result: `output/table4/table4.txt`.
 
 - Full experiment (4 models, 5 seeds, GPU).
 
   ```bash
-  python3 artifact.py run --tables table2 --output output/full-table2
+  python3 artifact.py run --tables table4 --output output/full-table4
   ```
 
-  Result: `output/full-table2/tables/table2.txt`.
+  Result: `output/full-table4/tables/table4.txt`.
 
 - One model and seed (CodeLlama 7B, seed 0, GPU).
 
   ```bash
-  python3 artifact.py run --tables table2 --models codellama-7b --seeds 0 --output output/rerun-table2
+  python3 artifact.py run --tables table4 --models codellama-7b --seeds 0 --output output/rerun-table4
   ```
 
-  Result: `output/rerun-table2/tables/table2.txt`.
+  Result: `output/rerun-table4/tables/table4.txt`.
 
 ## Completeness and Ablation (Tables 5 and 6 in the paper)
 

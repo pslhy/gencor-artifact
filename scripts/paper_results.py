@@ -14,7 +14,7 @@ MODELS = ("codellama-7b", "deepseek-6.7b", "qwen2.5-coder-7b", "codellama-34b")
 KEY = ("experiment", "language", "model", "method", "seed", "task_id")
 
 
-EXPERIMENTS = {"table1": "main", "table2": "chopchop", "table5": "completeness", "table6": "ablation"}
+EXPERIMENTS = {"table3": "main", "table4": "chopchop", "table5": "completeness", "table6": "ablation"}
 
 
 @lru_cache(maxsize=1)
@@ -162,7 +162,7 @@ def profile_results():
     groups = defaultdict(dict)
     manifest = json.loads((DATA / "manifest.json").read_text())
     for run in manifest["runs"]:
-        if run["table"] not in ("table1", "table6") or run["method"] not in ("gencor", "freeze-off"):
+        if run["table"] not in ("table3", "table6") or run["method"] not in ("gencor", "freeze-off"):
             continue
         directory = DATA / run["destination"]
         for row in observations(directory).values():

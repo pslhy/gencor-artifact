@@ -1,6 +1,6 @@
 {
   "source_mode": "recorded",
-  "checksums_sha256": "c085c32062c9f08e8b9d3e7cb090429fa9ccaa7b20551007ddadbcb1555135e6",
+  "checksums_sha256": "76f33a89729ee7ca6d80550eb26cf3797c1e8f42294cdf42106368819243f49e",
   "runs": [
     {
       "destination": "results/table6/python/codellama-34b/freeze-off/seed-0",
@@ -399,364 +399,364 @@
       "case_list": "case-lists/table6/python/qwen2.5-coder-7b/policyB/seed-4.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/chopchop/seed-0",
+      "destination": "results/table4/typescript/codellama-34b/chopchop/seed-0",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/chopchop/seed-1",
+      "destination": "results/table4/typescript/codellama-34b/chopchop/seed-1",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/chopchop/seed-2",
+      "destination": "results/table4/typescript/codellama-34b/chopchop/seed-2",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/chopchop/seed-3",
+      "destination": "results/table4/typescript/codellama-34b/chopchop/seed-3",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/chopchop/seed-4",
+      "destination": "results/table4/typescript/codellama-34b/chopchop/seed-4",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/gencor/seed-0",
+      "destination": "results/table4/typescript/codellama-34b/gencor/seed-0",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/gencor/seed-1",
+      "destination": "results/table4/typescript/codellama-34b/gencor/seed-1",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/gencor/seed-2",
+      "destination": "results/table4/typescript/codellama-34b/gencor/seed-2",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/gencor/seed-3",
+      "destination": "results/table4/typescript/codellama-34b/gencor/seed-3",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-34b/gencor/seed-4",
+      "destination": "results/table4/typescript/codellama-34b/gencor/seed-4",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/chopchop/seed-0",
+      "destination": "results/table4/typescript/codellama-7b/chopchop/seed-0",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/chopchop/seed-1",
+      "destination": "results/table4/typescript/codellama-7b/chopchop/seed-1",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/chopchop/seed-2",
+      "destination": "results/table4/typescript/codellama-7b/chopchop/seed-2",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/chopchop/seed-3",
+      "destination": "results/table4/typescript/codellama-7b/chopchop/seed-3",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/chopchop/seed-4",
+      "destination": "results/table4/typescript/codellama-7b/chopchop/seed-4",
       "language": "typescript",
       "method": "chopchop",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/gencor/seed-0",
+      "destination": "results/table4/typescript/codellama-7b/gencor/seed-0",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/gencor/seed-1",
+      "destination": "results/table4/typescript/codellama-7b/gencor/seed-1",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/gencor/seed-2",
+      "destination": "results/table4/typescript/codellama-7b/gencor/seed-2",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/gencor/seed-3",
+      "destination": "results/table4/typescript/codellama-7b/gencor/seed-3",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/codellama-7b/gencor/seed-4",
+      "destination": "results/table4/typescript/codellama-7b/gencor/seed-4",
       "language": "typescript",
       "method": "gencor_type",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/chopchop/seed-0",
+      "destination": "results/table4/typescript/deepseek-6.7b/chopchop/seed-0",
       "language": "typescript",
       "method": "chopchop",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/chopchop/seed-1",
+      "destination": "results/table4/typescript/deepseek-6.7b/chopchop/seed-1",
       "language": "typescript",
       "method": "chopchop",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/chopchop/seed-2",
+      "destination": "results/table4/typescript/deepseek-6.7b/chopchop/seed-2",
       "language": "typescript",
       "method": "chopchop",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/chopchop/seed-3",
+      "destination": "results/table4/typescript/deepseek-6.7b/chopchop/seed-3",
       "language": "typescript",
       "method": "chopchop",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/chopchop/seed-4",
+      "destination": "results/table4/typescript/deepseek-6.7b/chopchop/seed-4",
       "language": "typescript",
       "method": "chopchop",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/gencor/seed-0",
+      "destination": "results/table4/typescript/deepseek-6.7b/gencor/seed-0",
       "language": "typescript",
       "method": "gencor_type",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/gencor/seed-1",
+      "destination": "results/table4/typescript/deepseek-6.7b/gencor/seed-1",
       "language": "typescript",
       "method": "gencor_type",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/gencor/seed-2",
+      "destination": "results/table4/typescript/deepseek-6.7b/gencor/seed-2",
       "language": "typescript",
       "method": "gencor_type",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/gencor/seed-3",
+      "destination": "results/table4/typescript/deepseek-6.7b/gencor/seed-3",
       "language": "typescript",
       "method": "gencor_type",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/deepseek-6.7b/gencor/seed-4",
+      "destination": "results/table4/typescript/deepseek-6.7b/gencor/seed-4",
       "language": "typescript",
       "method": "gencor_type",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/chopchop/seed-0",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/chopchop/seed-0",
       "language": "typescript",
       "method": "chopchop",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/chopchop/seed-1",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/chopchop/seed-1",
       "language": "typescript",
       "method": "chopchop",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/chopchop/seed-2",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/chopchop/seed-2",
       "language": "typescript",
       "method": "chopchop",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/chopchop/seed-3",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/chopchop/seed-3",
       "language": "typescript",
       "method": "chopchop",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/chopchop/seed-4",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/chopchop/seed-4",
       "language": "typescript",
       "method": "chopchop",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/gencor/seed-0",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/gencor/seed-0",
       "language": "typescript",
       "method": "gencor_type",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/gencor/seed-1",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/gencor/seed-1",
       "language": "typescript",
       "method": "gencor_type",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/gencor/seed-2",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/gencor/seed-2",
       "language": "typescript",
       "method": "gencor_type",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/gencor/seed-3",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/gencor/seed-3",
       "language": "typescript",
       "method": "gencor_type",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
-      "destination": "results/table2/typescript/qwen2.5-coder-7b/gencor/seed-4",
+      "destination": "results/table4/typescript/qwen2.5-coder-7b/gencor/seed-4",
       "language": "typescript",
       "method": "gencor_type",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table2",
-      "case_list": "case-lists/table2/tasks.txt"
+      "table": "table4",
+      "case_list": "case-lists/table4/tasks.txt"
     },
     {
       "destination": "results/table5/ocaml/codellama-34b/gencor/seed-0",
@@ -1479,1564 +1479,1564 @@
       "case_list": "case-lists/table5/typescript/qwen2.5-coder-7b/mundler/seed-4.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/gencor/seed-0",
+      "destination": "results/table3/ocaml/codellama-34b/gencor/seed-0",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-0.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/gencor/seed-1",
+      "destination": "results/table3/ocaml/codellama-34b/gencor/seed-1",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-1.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/gencor/seed-2",
+      "destination": "results/table3/ocaml/codellama-34b/gencor/seed-2",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-2.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/gencor/seed-3",
+      "destination": "results/table3/ocaml/codellama-34b/gencor/seed-3",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-3.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/gencor/seed-4",
+      "destination": "results/table3/ocaml/codellama-34b/gencor/seed-4",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-4.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/resample/seed-0",
+      "destination": "results/table3/ocaml/codellama-34b/resample/seed-0",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-0.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/resample/seed-1",
+      "destination": "results/table3/ocaml/codellama-34b/resample/seed-1",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-1.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/resample/seed-2",
+      "destination": "results/table3/ocaml/codellama-34b/resample/seed-2",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-2.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/resample/seed-3",
+      "destination": "results/table3/ocaml/codellama-34b/resample/seed-3",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-3.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/resample/seed-4",
+      "destination": "results/table3/ocaml/codellama-34b/resample/seed-4",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-34b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-34b/seed-4.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/vanilla/seed-0",
+      "destination": "results/table3/ocaml/codellama-34b/vanilla/seed-0",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/vanilla/seed-1",
+      "destination": "results/table3/ocaml/codellama-34b/vanilla/seed-1",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/vanilla/seed-2",
+      "destination": "results/table3/ocaml/codellama-34b/vanilla/seed-2",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/vanilla/seed-3",
+      "destination": "results/table3/ocaml/codellama-34b/vanilla/seed-3",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/codellama-34b/vanilla/seed-4",
+      "destination": "results/table3/ocaml/codellama-34b/vanilla/seed-4",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/gencor/seed-0",
+      "destination": "results/table3/ocaml/codellama-7b/gencor/seed-0",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/gencor/seed-1",
+      "destination": "results/table3/ocaml/codellama-7b/gencor/seed-1",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/gencor/seed-2",
+      "destination": "results/table3/ocaml/codellama-7b/gencor/seed-2",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/gencor/seed-3",
+      "destination": "results/table3/ocaml/codellama-7b/gencor/seed-3",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/gencor/seed-4",
+      "destination": "results/table3/ocaml/codellama-7b/gencor/seed-4",
       "language": "ocaml",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/resample/seed-0",
+      "destination": "results/table3/ocaml/codellama-7b/resample/seed-0",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/resample/seed-1",
+      "destination": "results/table3/ocaml/codellama-7b/resample/seed-1",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/resample/seed-2",
+      "destination": "results/table3/ocaml/codellama-7b/resample/seed-2",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/resample/seed-3",
+      "destination": "results/table3/ocaml/codellama-7b/resample/seed-3",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/resample/seed-4",
+      "destination": "results/table3/ocaml/codellama-7b/resample/seed-4",
       "language": "ocaml",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/codellama-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/codellama-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/vanilla/seed-0",
+      "destination": "results/table3/ocaml/codellama-7b/vanilla/seed-0",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/vanilla/seed-1",
+      "destination": "results/table3/ocaml/codellama-7b/vanilla/seed-1",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/vanilla/seed-2",
+      "destination": "results/table3/ocaml/codellama-7b/vanilla/seed-2",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/vanilla/seed-3",
+      "destination": "results/table3/ocaml/codellama-7b/vanilla/seed-3",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/codellama-7b/vanilla/seed-4",
+      "destination": "results/table3/ocaml/codellama-7b/vanilla/seed-4",
       "language": "ocaml",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/gencor/seed-0",
+      "destination": "results/table3/ocaml/deepseek-6.7b/gencor/seed-0",
       "language": "ocaml",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/gencor/seed-1",
+      "destination": "results/table3/ocaml/deepseek-6.7b/gencor/seed-1",
       "language": "ocaml",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/gencor/seed-2",
+      "destination": "results/table3/ocaml/deepseek-6.7b/gencor/seed-2",
       "language": "ocaml",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/gencor/seed-3",
+      "destination": "results/table3/ocaml/deepseek-6.7b/gencor/seed-3",
       "language": "ocaml",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/gencor/seed-4",
+      "destination": "results/table3/ocaml/deepseek-6.7b/gencor/seed-4",
       "language": "ocaml",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/resample/seed-0",
+      "destination": "results/table3/ocaml/deepseek-6.7b/resample/seed-0",
       "language": "ocaml",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/resample/seed-1",
+      "destination": "results/table3/ocaml/deepseek-6.7b/resample/seed-1",
       "language": "ocaml",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/resample/seed-2",
+      "destination": "results/table3/ocaml/deepseek-6.7b/resample/seed-2",
       "language": "ocaml",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/resample/seed-3",
+      "destination": "results/table3/ocaml/deepseek-6.7b/resample/seed-3",
       "language": "ocaml",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/resample/seed-4",
+      "destination": "results/table3/ocaml/deepseek-6.7b/resample/seed-4",
       "language": "ocaml",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/deepseek-6.7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/deepseek-6.7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/vanilla/seed-0",
+      "destination": "results/table3/ocaml/deepseek-6.7b/vanilla/seed-0",
       "language": "ocaml",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/vanilla/seed-1",
+      "destination": "results/table3/ocaml/deepseek-6.7b/vanilla/seed-1",
       "language": "ocaml",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/vanilla/seed-2",
+      "destination": "results/table3/ocaml/deepseek-6.7b/vanilla/seed-2",
       "language": "ocaml",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/vanilla/seed-3",
+      "destination": "results/table3/ocaml/deepseek-6.7b/vanilla/seed-3",
       "language": "ocaml",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/deepseek-6.7b/vanilla/seed-4",
+      "destination": "results/table3/ocaml/deepseek-6.7b/vanilla/seed-4",
       "language": "ocaml",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/gencor/seed-0",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/gencor/seed-0",
       "language": "ocaml",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/gencor/seed-1",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/gencor/seed-1",
       "language": "ocaml",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/gencor/seed-2",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/gencor/seed-2",
       "language": "ocaml",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/gencor/seed-3",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/gencor/seed-3",
       "language": "ocaml",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/gencor/seed-4",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/gencor/seed-4",
       "language": "ocaml",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/resample/seed-0",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/resample/seed-0",
       "language": "ocaml",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/resample/seed-1",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/resample/seed-1",
       "language": "ocaml",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/resample/seed-2",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/resample/seed-2",
       "language": "ocaml",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/resample/seed-3",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/resample/seed-3",
       "language": "ocaml",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/resample/seed-4",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/resample/seed-4",
       "language": "ocaml",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/ocaml/qwen2.5-coder-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/ocaml/qwen2.5-coder-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/vanilla/seed-0",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/vanilla/seed-0",
       "language": "ocaml",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/vanilla/seed-1",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/vanilla/seed-1",
       "language": "ocaml",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/vanilla/seed-2",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/vanilla/seed-2",
       "language": "ocaml",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/vanilla/seed-3",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/vanilla/seed-3",
       "language": "ocaml",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/ocaml/qwen2.5-coder-7b/vanilla/seed-4",
+      "destination": "results/table3/ocaml/qwen2.5-coder-7b/vanilla/seed-4",
       "language": "ocaml",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-34b/gencor/seed-0",
+      "destination": "results/table3/python/codellama-34b/gencor/seed-0",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-0.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/gencor/seed-1",
+      "destination": "results/table3/python/codellama-34b/gencor/seed-1",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-1.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/gencor/seed-2",
+      "destination": "results/table3/python/codellama-34b/gencor/seed-2",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-2.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/gencor/seed-3",
+      "destination": "results/table3/python/codellama-34b/gencor/seed-3",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-3.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/gencor/seed-4",
+      "destination": "results/table3/python/codellama-34b/gencor/seed-4",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-4.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/resample/seed-0",
+      "destination": "results/table3/python/codellama-34b/resample/seed-0",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-0.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/resample/seed-1",
+      "destination": "results/table3/python/codellama-34b/resample/seed-1",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-1.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/resample/seed-2",
+      "destination": "results/table3/python/codellama-34b/resample/seed-2",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-2.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/resample/seed-3",
+      "destination": "results/table3/python/codellama-34b/resample/seed-3",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-3.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/resample/seed-4",
+      "destination": "results/table3/python/codellama-34b/resample/seed-4",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-34b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-34b/seed-4.txt"
     },
     {
-      "destination": "results/table1/python/codellama-34b/vanilla/seed-0",
+      "destination": "results/table3/python/codellama-34b/vanilla/seed-0",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-34b/vanilla/seed-1",
+      "destination": "results/table3/python/codellama-34b/vanilla/seed-1",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-34b/vanilla/seed-2",
+      "destination": "results/table3/python/codellama-34b/vanilla/seed-2",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-34b/vanilla/seed-3",
+      "destination": "results/table3/python/codellama-34b/vanilla/seed-3",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-34b/vanilla/seed-4",
+      "destination": "results/table3/python/codellama-34b/vanilla/seed-4",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-7b/gencor/seed-0",
+      "destination": "results/table3/python/codellama-7b/gencor/seed-0",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/gencor/seed-1",
+      "destination": "results/table3/python/codellama-7b/gencor/seed-1",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/gencor/seed-2",
+      "destination": "results/table3/python/codellama-7b/gencor/seed-2",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/gencor/seed-3",
+      "destination": "results/table3/python/codellama-7b/gencor/seed-3",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/gencor/seed-4",
+      "destination": "results/table3/python/codellama-7b/gencor/seed-4",
       "language": "python",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/resample/seed-0",
+      "destination": "results/table3/python/codellama-7b/resample/seed-0",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/resample/seed-1",
+      "destination": "results/table3/python/codellama-7b/resample/seed-1",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/resample/seed-2",
+      "destination": "results/table3/python/codellama-7b/resample/seed-2",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/resample/seed-3",
+      "destination": "results/table3/python/codellama-7b/resample/seed-3",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/resample/seed-4",
+      "destination": "results/table3/python/codellama-7b/resample/seed-4",
       "language": "python",
       "method": "repair",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/codellama-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/codellama-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/python/codellama-7b/vanilla-full/seed-0",
+      "destination": "results/table3/python/codellama-7b/vanilla-full/seed-0",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-7b/vanilla-full/seed-1",
+      "destination": "results/table3/python/codellama-7b/vanilla-full/seed-1",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-7b/vanilla-full/seed-2",
+      "destination": "results/table3/python/codellama-7b/vanilla-full/seed-2",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-7b/vanilla-full/seed-3",
+      "destination": "results/table3/python/codellama-7b/vanilla-full/seed-3",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/codellama-7b/vanilla-full/seed-4",
+      "destination": "results/table3/python/codellama-7b/vanilla-full/seed-4",
       "language": "python",
       "method": "vanilla",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/gencor/seed-0",
+      "destination": "results/table3/python/deepseek-6.7b/gencor/seed-0",
       "language": "python",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/gencor/seed-1",
+      "destination": "results/table3/python/deepseek-6.7b/gencor/seed-1",
       "language": "python",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/gencor/seed-2",
+      "destination": "results/table3/python/deepseek-6.7b/gencor/seed-2",
       "language": "python",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/gencor/seed-3",
+      "destination": "results/table3/python/deepseek-6.7b/gencor/seed-3",
       "language": "python",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/gencor/seed-4",
+      "destination": "results/table3/python/deepseek-6.7b/gencor/seed-4",
       "language": "python",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/resample/seed-0",
+      "destination": "results/table3/python/deepseek-6.7b/resample/seed-0",
       "language": "python",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/resample/seed-1",
+      "destination": "results/table3/python/deepseek-6.7b/resample/seed-1",
       "language": "python",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/resample/seed-2",
+      "destination": "results/table3/python/deepseek-6.7b/resample/seed-2",
       "language": "python",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/resample/seed-3",
+      "destination": "results/table3/python/deepseek-6.7b/resample/seed-3",
       "language": "python",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/resample/seed-4",
+      "destination": "results/table3/python/deepseek-6.7b/resample/seed-4",
       "language": "python",
       "method": "repair",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/deepseek-6.7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/deepseek-6.7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/vanilla-full/seed-0",
+      "destination": "results/table3/python/deepseek-6.7b/vanilla-full/seed-0",
       "language": "python",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/vanilla-full/seed-1",
+      "destination": "results/table3/python/deepseek-6.7b/vanilla-full/seed-1",
       "language": "python",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/vanilla-full/seed-2",
+      "destination": "results/table3/python/deepseek-6.7b/vanilla-full/seed-2",
       "language": "python",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/vanilla-full/seed-3",
+      "destination": "results/table3/python/deepseek-6.7b/vanilla-full/seed-3",
       "language": "python",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/deepseek-6.7b/vanilla-full/seed-4",
+      "destination": "results/table3/python/deepseek-6.7b/vanilla-full/seed-4",
       "language": "python",
       "method": "vanilla",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/gencor/seed-0",
+      "destination": "results/table3/python/qwen2.5-coder-7b/gencor/seed-0",
       "language": "python",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/gencor/seed-1",
+      "destination": "results/table3/python/qwen2.5-coder-7b/gencor/seed-1",
       "language": "python",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/gencor/seed-2",
+      "destination": "results/table3/python/qwen2.5-coder-7b/gencor/seed-2",
       "language": "python",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/gencor/seed-3",
+      "destination": "results/table3/python/qwen2.5-coder-7b/gencor/seed-3",
       "language": "python",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/gencor/seed-4",
+      "destination": "results/table3/python/qwen2.5-coder-7b/gencor/seed-4",
       "language": "python",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/resample/seed-0",
+      "destination": "results/table3/python/qwen2.5-coder-7b/resample/seed-0",
       "language": "python",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/resample/seed-1",
+      "destination": "results/table3/python/qwen2.5-coder-7b/resample/seed-1",
       "language": "python",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/resample/seed-2",
+      "destination": "results/table3/python/qwen2.5-coder-7b/resample/seed-2",
       "language": "python",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/resample/seed-3",
+      "destination": "results/table3/python/qwen2.5-coder-7b/resample/seed-3",
       "language": "python",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/resample/seed-4",
+      "destination": "results/table3/python/qwen2.5-coder-7b/resample/seed-4",
       "language": "python",
       "method": "repair",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/python/qwen2.5-coder-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/python/qwen2.5-coder-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/vanilla-full/seed-0",
+      "destination": "results/table3/python/qwen2.5-coder-7b/vanilla-full/seed-0",
       "language": "python",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/vanilla-full/seed-1",
+      "destination": "results/table3/python/qwen2.5-coder-7b/vanilla-full/seed-1",
       "language": "python",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/vanilla-full/seed-2",
+      "destination": "results/table3/python/qwen2.5-coder-7b/vanilla-full/seed-2",
       "language": "python",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/vanilla-full/seed-3",
+      "destination": "results/table3/python/qwen2.5-coder-7b/vanilla-full/seed-3",
       "language": "python",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/python/qwen2.5-coder-7b/vanilla-full/seed-4",
+      "destination": "results/table3/python/qwen2.5-coder-7b/vanilla-full/seed-4",
       "language": "python",
       "method": "vanilla",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/gencor/seed-0",
+      "destination": "results/table3/typescript/codellama-34b/gencor/seed-0",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-0.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/gencor/seed-1",
+      "destination": "results/table3/typescript/codellama-34b/gencor/seed-1",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-1.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/gencor/seed-2",
+      "destination": "results/table3/typescript/codellama-34b/gencor/seed-2",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-2.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/gencor/seed-3",
+      "destination": "results/table3/typescript/codellama-34b/gencor/seed-3",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-3.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/gencor/seed-4",
+      "destination": "results/table3/typescript/codellama-34b/gencor/seed-4",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-4.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/tcg/seed-0",
+      "destination": "results/table3/typescript/codellama-34b/tcg/seed-0",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-0.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/tcg/seed-1",
+      "destination": "results/table3/typescript/codellama-34b/tcg/seed-1",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-1.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/tcg/seed-2",
+      "destination": "results/table3/typescript/codellama-34b/tcg/seed-2",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-2.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/tcg/seed-3",
+      "destination": "results/table3/typescript/codellama-34b/tcg/seed-3",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-3.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/tcg/seed-4",
+      "destination": "results/table3/typescript/codellama-34b/tcg/seed-4",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-34b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-34b/seed-4.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/vanilla-full/seed-0",
+      "destination": "results/table3/typescript/codellama-34b/vanilla-full/seed-0",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/vanilla-full/seed-1",
+      "destination": "results/table3/typescript/codellama-34b/vanilla-full/seed-1",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/vanilla-full/seed-2",
+      "destination": "results/table3/typescript/codellama-34b/vanilla-full/seed-2",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/vanilla-full/seed-3",
+      "destination": "results/table3/typescript/codellama-34b/vanilla-full/seed-3",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-34b/vanilla-full/seed-4",
+      "destination": "results/table3/typescript/codellama-34b/vanilla-full/seed-4",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-34b-Instruct-hf",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/gencor/seed-0",
+      "destination": "results/table3/typescript/codellama-7b/gencor/seed-0",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/gencor/seed-1",
+      "destination": "results/table3/typescript/codellama-7b/gencor/seed-1",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/gencor/seed-2",
+      "destination": "results/table3/typescript/codellama-7b/gencor/seed-2",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/gencor/seed-3",
+      "destination": "results/table3/typescript/codellama-7b/gencor/seed-3",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/gencor/seed-4",
+      "destination": "results/table3/typescript/codellama-7b/gencor/seed-4",
       "language": "typescript",
       "method": "gencor",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/tcg/seed-0",
+      "destination": "results/table3/typescript/codellama-7b/tcg/seed-0",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/tcg/seed-1",
+      "destination": "results/table3/typescript/codellama-7b/tcg/seed-1",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/tcg/seed-2",
+      "destination": "results/table3/typescript/codellama-7b/tcg/seed-2",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/tcg/seed-3",
+      "destination": "results/table3/typescript/codellama-7b/tcg/seed-3",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/tcg/seed-4",
+      "destination": "results/table3/typescript/codellama-7b/tcg/seed-4",
       "language": "typescript",
       "method": "mundler",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/codellama-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/codellama-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/vanilla-full/seed-0",
+      "destination": "results/table3/typescript/codellama-7b/vanilla-full/seed-0",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/vanilla-full/seed-1",
+      "destination": "results/table3/typescript/codellama-7b/vanilla-full/seed-1",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/vanilla-full/seed-2",
+      "destination": "results/table3/typescript/codellama-7b/vanilla-full/seed-2",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/vanilla-full/seed-3",
+      "destination": "results/table3/typescript/codellama-7b/vanilla-full/seed-3",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/codellama-7b/vanilla-full/seed-4",
+      "destination": "results/table3/typescript/codellama-7b/vanilla-full/seed-4",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "codellama/CodeLlama-7b-Instruct-hf",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/gencor/seed-0",
+      "destination": "results/table3/typescript/deepseek-6.7b/gencor/seed-0",
       "language": "typescript",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/gencor/seed-1",
+      "destination": "results/table3/typescript/deepseek-6.7b/gencor/seed-1",
       "language": "typescript",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/gencor/seed-2",
+      "destination": "results/table3/typescript/deepseek-6.7b/gencor/seed-2",
       "language": "typescript",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/gencor/seed-3",
+      "destination": "results/table3/typescript/deepseek-6.7b/gencor/seed-3",
       "language": "typescript",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/gencor/seed-4",
+      "destination": "results/table3/typescript/deepseek-6.7b/gencor/seed-4",
       "language": "typescript",
       "method": "gencor",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/tcg/seed-0",
+      "destination": "results/table3/typescript/deepseek-6.7b/tcg/seed-0",
       "language": "typescript",
       "method": "mundler",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/tcg/seed-1",
+      "destination": "results/table3/typescript/deepseek-6.7b/tcg/seed-1",
       "language": "typescript",
       "method": "mundler",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/tcg/seed-2",
+      "destination": "results/table3/typescript/deepseek-6.7b/tcg/seed-2",
       "language": "typescript",
       "method": "mundler",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/tcg/seed-3",
+      "destination": "results/table3/typescript/deepseek-6.7b/tcg/seed-3",
       "language": "typescript",
       "method": "mundler",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/tcg/seed-4",
+      "destination": "results/table3/typescript/deepseek-6.7b/tcg/seed-4",
       "language": "typescript",
       "method": "mundler",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/deepseek-6.7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/deepseek-6.7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/vanilla-full/seed-0",
+      "destination": "results/table3/typescript/deepseek-6.7b/vanilla-full/seed-0",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/vanilla-full/seed-1",
+      "destination": "results/table3/typescript/deepseek-6.7b/vanilla-full/seed-1",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/vanilla-full/seed-2",
+      "destination": "results/table3/typescript/deepseek-6.7b/vanilla-full/seed-2",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/vanilla-full/seed-3",
+      "destination": "results/table3/typescript/deepseek-6.7b/vanilla-full/seed-3",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/deepseek-6.7b/vanilla-full/seed-4",
+      "destination": "results/table3/typescript/deepseek-6.7b/vanilla-full/seed-4",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/gencor/seed-0",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/gencor/seed-0",
       "language": "typescript",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/gencor/seed-1",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/gencor/seed-1",
       "language": "typescript",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/gencor/seed-2",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/gencor/seed-2",
       "language": "typescript",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/gencor/seed-3",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/gencor/seed-3",
       "language": "typescript",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/gencor/seed-4",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/gencor/seed-4",
       "language": "typescript",
       "method": "gencor",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/tcg/seed-0",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/tcg/seed-0",
       "language": "typescript",
       "method": "mundler",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-0.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-0.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/tcg/seed-1",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/tcg/seed-1",
       "language": "typescript",
       "method": "mundler",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-1.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-1.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/tcg/seed-2",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/tcg/seed-2",
       "language": "typescript",
       "method": "mundler",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-2.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-2.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/tcg/seed-3",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/tcg/seed-3",
       "language": "typescript",
       "method": "mundler",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-3.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-3.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/tcg/seed-4",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/tcg/seed-4",
       "language": "typescript",
       "method": "mundler",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table1",
-      "case_list": "case-lists/table1/typescript/qwen2.5-coder-7b/seed-4.txt"
+      "table": "table3",
+      "case_list": "case-lists/table3/typescript/qwen2.5-coder-7b/seed-4.txt"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/vanilla-full/seed-0",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/vanilla-full/seed-0",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 0,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/vanilla-full/seed-1",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/vanilla-full/seed-1",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 1,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/vanilla-full/seed-2",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/vanilla-full/seed-2",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 2,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/vanilla-full/seed-3",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/vanilla-full/seed-3",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 3,
-      "table": "table1"
+      "table": "table3"
     },
     {
-      "destination": "results/table1/typescript/qwen2.5-coder-7b/vanilla-full/seed-4",
+      "destination": "results/table3/typescript/qwen2.5-coder-7b/vanilla-full/seed-4",
       "language": "typescript",
       "method": "vanilla-full",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "seed": 4,
-      "table": "table1"
+      "table": "table3"
     }
   ]
 }
