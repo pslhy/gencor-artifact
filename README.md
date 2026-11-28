@@ -117,6 +117,8 @@ python3 gencor-run --benchmark-json examples/python.json \
   -s 0 -d 0 -t 90 -o output/custom -x demo
 ```
 
+On its first run, GenCor may exit with status 42 while constructing the parser. If this happens, rerun the same command. The experiment driver (`artifact.py run`) retries this step automatically.
+
 For OCaml or TypeScript, change the JSON path and use `-l ocaml -c name` or
 `-l typescript -c type`, respectively. Results are saved under `output/custom/`.
 

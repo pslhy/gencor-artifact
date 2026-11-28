@@ -3,9 +3,12 @@
 import argparse
 import csv
 from collections import defaultdict
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import math
+import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -99,14 +102,23 @@ def load_runs(data):
 
 
 def case_metadata(code, observation=None):
-    if observation is not None:
-        return {"archived_observation": observation}
     metadata = code.with_suffix(".json")
     if metadata.is_file():
-        return read_json(metadata)
+        result = read_json(metadata)
+        if observation is not None:
+            result["archived_observation"] = observation
+        return result
+    if observation is not None and not observation["program_sha256"]:
+        return {"archived_observation": observation}
     if not code.exists() and code.with_name(code.stem + "_error.txt").is_file():
         return {"crashed": True}
     raise FileNotFoundError(metadata)
+
+
+def generation_timed_out(meta):
+    row = meta.get("archived_observation", {})
+    return bool(meta.get("is_timeout") or row.get("timeout") == "1"
+                or row.get("grade_skip") == "generation_timeout")
 
 
 def recorded_exception(code, meta):
@@ -140,6 +152,31 @@ def token_count(meta, code, signature, model, tokenizers, repair=False):
     if isinstance(count, bool) or not isinstance(count, int) or count < 0:
         raise ValueError(f"Invalid token count: {count}")
     return count
+
+
+@contextmanager
+def offline_typescript_compiler():
+    from lsp.TypeScriptCompilerAPI import TypeScriptCompilerAPI
+    from lsp.runtime import backend_path
+
+    # Some generated casts exceed Node's default stack during offline checking.
+    with tempfile.TemporaryDirectory(prefix="gencor-offline-ts-") as temporary:
+        wrapper = Path(temporary) / "node"
+        wrapper.write_text("#!/bin/sh\nexec " + shlex.quote(backend_path("node")) + ' --stack-size=4096 "$@"\n')
+        wrapper.chmod(0o700)
+        previous = os.environ.get("GENCOR_NODE_PATH")
+        os.environ["GENCOR_NODE_PATH"] = str(wrapper)
+        try:
+            compiler = TypeScriptCompilerAPI(root=temporary)
+            try:
+                yield compiler
+            finally:
+                compiler.close()
+        finally:
+            if previous is None:
+                os.environ.pop("GENCOR_NODE_PATH", None)
+            else:
+                os.environ["GENCOR_NODE_PATH"] = previous
 
 
 def target_error(meta, code, language, compiler):
@@ -251,7 +288,7 @@ def aggregate(data, compiler, pass_results=None, models=None, seeds=None, langua
                             error = bool(int(archived["target_error"]))
                             if (language == "typescript" and archived["program_sha256"]
                                     and archived["grade_skip"] != "generation_exception"
-                                    and archived["timeout"] != "1"):
+                                    and not generation_timed_out(meta)):
                                 code = code_path.read_text().split("\n\n// <System Prompt>", 1)[0]
                                 error = target_error({"is_timeout": False}, code, language, compiler)
                         else:
@@ -487,17 +524,11 @@ def execute(args, data, output):
         raise ValueError("Tables 5 and 6 use generation measurements and do not take pass results.")
     pass_results = load_pass_results(args.pass_results, data, args.seeds, args.eval_seed)
     sys.path.insert(0, str(ROOT / "tools/gencor"))
-    from lsp.TypeScriptCompilerAPI import TypeScriptCompilerAPI
-    with tempfile.TemporaryDirectory(prefix="gencor-paper-tables-") as temporary:
-        compiler = TypeScriptCompilerAPI(root=temporary) if "typescript" in args.languages else None
-        try:
-            rows, case_rows = aggregate(data, compiler, pass_results,
-                                       [MODEL_IDS[tag] for tag in args.models], args.seeds, args.languages, scored)
-            extra_values = (additional_results(data, additional, args.languages, args.models, args.seeds, compiler)
-                            if additional else {})
-        finally:
-            if compiler is not None:
-                compiler.close()
+    with (offline_typescript_compiler() if "typescript" in args.languages else nullcontext()) as compiler:
+        rows, case_rows = aggregate(data, compiler, pass_results,
+                                   [MODEL_IDS[tag] for tag in args.models], args.seeds, args.languages, scored)
+        extra_values = (additional_results(data, additional, args.languages, args.models, args.seeds, compiler)
+                        if additional else {})
     missing = [row for row in rows if row["pass_at_1"] is None]
     for language, model in dict.fromkeys((row["language"], row["model"]) for row in missing):
         pending = [row for row in missing if row["language"] == language and row["model"] == model]

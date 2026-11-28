@@ -8,7 +8,6 @@ import importlib.metadata
 import json
 import os
 from pathlib import Path
-import shlex
 import subprocess
 import sys
 import tempfile
@@ -17,8 +16,8 @@ import time
 from paper_results import observations
 from paper_tables import (
     DATASETS, EXTENSIONS, METHODS, MODELS, MODEL_IDS, ROOT,
-    add_selection_arguments, case_ids, case_metadata, failure_list, load_runs,
-    read_json, recorded_exception, selected_groups, target_error,
+    add_selection_arguments, case_ids, case_metadata, failure_list, generation_timed_out, load_runs,
+    offline_typescript_compiler, read_json, recorded_exception, selected_groups, target_error,
 )
 sys.path.insert(0, str(ROOT / "tools/evaluation"))
 import eval_bcb
@@ -135,49 +134,30 @@ def jobs_for(data, language, ocaml, node=None, typescript=None, models=None, see
 def check_typescript(jobs, output):
     """Keep compile validity separate from whether emitted JS passes tests."""
     sys.path.insert(0, str(ROOT / "tools/gencor"))
-    from lsp.TypeScriptCompilerAPI import TypeScriptCompilerAPI
-    from lsp.runtime import backend_path
     checks = {}
-    with tempfile.TemporaryDirectory(prefix="gencor-grade-ts-") as temporary:
-        # Deeply nested generated casts exceed Node's default V8 stack. Use
-        # the 4096 KiB stack from the earlier offline compiler audit, without
-        # changing GenCor's production worker or treating a crash as a pass.
-        wrapper = Path(temporary) / "node"
-        wrapper.write_text("#!/bin/sh\nexec " + shlex.quote(backend_path("node")) + ' --stack-size=4096 "$@"\n')
-        wrapper.chmod(0o700)
-        old_node = os.environ.get("GENCOR_NODE_PATH")
-        os.environ["GENCOR_NODE_PATH"] = str(wrapper)
-        compiler = TypeScriptCompilerAPI(root=temporary)
-        try:
-            with (output / "compiler.jsonl").open("w") as file:
-                for i, job in enumerate(jobs, 1):
-                    path = Path(job["code_path"])
-                    meta = case_metadata(path, job.get("observation"))
-                    row = meta.get("archived_observation", {})
-                    if recorded_exception(path, meta):
-                        check = dict(code_path=str(path), code_sha256=None, compile_error=None,
-                                     generation_timeout=(row.get("timeout") == "1" if row else meta.get("is_timeout")))
-                        checks[str(path)] = check
-                        file.write(json.dumps(check) + "\n")
-                        continue
-                    raw = path.read_text(encoding="utf-8")
-                    code = raw.split("\n\n// <System Prompt>", 1)[0]
-                    error = target_error({"is_timeout": False}, code, "typescript", compiler)
-                    if error:
-                        job["skip_reason"] = "typescript_compiler_error"
-                    check = dict(code_path=str(path), code_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                                 compile_error=bool(error), generation_timeout=(row["timeout"] == "1" if row else meta["is_timeout"]))
+    with offline_typescript_compiler() as compiler:
+        with (output / "compiler.jsonl").open("w") as file:
+            for i, job in enumerate(jobs, 1):
+                path = Path(job["code_path"])
+                meta = case_metadata(path, job.get("observation"))
+                if recorded_exception(path, meta):
+                    check = dict(code_path=str(path), code_sha256=None, compile_error=None,
+                                 generation_timeout=generation_timed_out(meta))
                     checks[str(path)] = check
                     file.write(json.dumps(check) + "\n")
-                    file.flush()
-                    if i % 1000 == 0:
-                        print(f"Compiled {i}/{len(jobs)}", flush=True)
-        finally:
-            compiler.close()
-            if old_node is None:
-                os.environ.pop("GENCOR_NODE_PATH", None)
-            else:
-                os.environ["GENCOR_NODE_PATH"] = old_node
+                    continue
+                raw = path.read_text(encoding="utf-8")
+                code = raw.split("\n\n// <System Prompt>", 1)[0]
+                error = target_error({"is_timeout": False}, code, "typescript", compiler)
+                if error:
+                    job["skip_reason"] = "typescript_compiler_error"
+                check = dict(code_path=str(path), code_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                             compile_error=bool(error), generation_timeout=generation_timed_out(meta))
+                checks[str(path)] = check
+                file.write(json.dumps(check) + "\n")
+                file.flush()
+                if i % 1000 == 0:
+                    print(f"Compiled {i}/{len(jobs)}", flush=True)
     return checks
 
 
