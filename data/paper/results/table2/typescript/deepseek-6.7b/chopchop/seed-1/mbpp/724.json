@@ -1,0 +1,35 @@
+{
+    "decoded": 237,
+    "llm_time": 8.313701629638672,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 81.91163325309753,
+    "constrainer_time": 0.0,
+    "total_time": 90.2253348827362,
+    "frequency": {
+        "1": 225,
+        "6": 1,
+        "2": 8,
+        "4": 1,
+        "8": 1,
+        "5": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": true,
+    "time_limit": 90,
+    "errors": [
+        "../tmp/tmpd_8bpono.ts(22,71): error TS1005: ')' expected."
+    ],
+    "did_compile": false,
+    "llm_finished": false,
+    "num_tokens_guessed": 264,
+    "num_tokens_generated": 237,
+    "total_realizability_time": 81.91163325309753,
+    "lexing_time": 0.6707577740453416,
+    "parsing_time": 76.41157115975511,
+    "syntax_conversion_time": 1.0633789470011834,
+    "type_constraint_time": 3.658064649105654,
+    "nonempty_time": 0.10560485713358503,
+    "check_without_lex_parse_time": 4.82930431929708
+}

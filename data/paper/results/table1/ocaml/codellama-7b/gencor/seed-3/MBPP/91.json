@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.0009462833404541016,
+    "tagcor_tag_check": 122,
+    "symkind_tag_check": 79,
+    "on_accept_time": 0.0007932186126708984,
+    "call_tagcor": 63,
+    "check_after_gen_feed_time": 0.27760744094848633,
+    "check_after_gen_feed_count": 73,
+    "ummac_tag_check_time": 0.0002491474151611328,
+    "ummac_tag_check": 56,
+    "symbols_to_check_time": 0.0033910274505615234,
+    "analyze_time": 0.15167760848999023,
+    "decoded": 57,
+    "tagcor_lsp_time": 0.14757823944091797,
+    "tagcor_lsp_used": 22,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 2,
+    "tagcor_reject": 2,
+    "llm_time": 1.8303039073944092,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.44676852226257324,
+    "constrainer_time": 0.10114669799804688,
+    "attribute_memo_store_time": 0.0005383491516113281,
+    "attribute_memo_store_calls": 42,
+    "attribute_memo_load_time": 0.0016357898712158203,
+    "attribute_memo_load_calls": 102,
+    "total_time": 2.4001753330230713,
+    "frequency": {
+        "1": 56,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/91.ml:7:15: This expression has type \"string\"\nThis is not a function; it cannot be applied."
+    ]
+}

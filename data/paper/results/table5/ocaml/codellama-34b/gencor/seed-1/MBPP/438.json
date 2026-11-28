@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0013091564178466797,
+    "tagcor_tag_check": 133,
+    "symkind_tag_check": 174,
+    "on_accept_time": 0.005828857421875,
+    "call_tagcor": 73,
+    "check_after_gen_feed_time": 0.8916099071502686,
+    "check_after_gen_feed_count": 80,
+    "ummac_tag_check_time": 0.000423431396484375,
+    "ummac_tag_check": 66,
+    "symbols_to_check_time": 0.005646467208862305,
+    "analyze_time": 0.17406034469604492,
+    "decoded": 72,
+    "tagcor_lsp_time": 0.1510906219482422,
+    "tagcor_lsp_used": 20,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 3.814697265625e-06,
+    "ummac_module_status_check": 1,
+    "ummac_member_names_time": 0.004638671875,
+    "ummac_member_names_check": 1,
+    "llm_time": 3.8498101234436035,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.1005818843841553,
+    "constrainer_time": 0.10186409950256348,
+    "attribute_memo_store_time": 0.0009315013885498047,
+    "attribute_memo_store_calls": 59,
+    "attribute_memo_load_time": 0.002546548843383789,
+    "attribute_memo_load_calls": 129,
+    "total_time": 5.081893444061279,
+    "frequency": {
+        "1": 72
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/438.ml:6:44: This variant expression is expected to have type \"bool\"\nThere is no constructor \"Some\" within type \"bool\""
+    ]
+}

@@ -1,0 +1,36 @@
+{
+    "decoded": 80,
+    "llm_time": 3.2426657676696777,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 11.994852542877197,
+    "constrainer_time": 0.0,
+    "total_time": 15.237518310546875,
+    "frequency": {
+        "2": 4,
+        "1": 71,
+        "6": 1,
+        "3": 1,
+        "5": 2,
+        "4": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "../tmp/tmppuddhfff.ts(2,29): error TS2300: Duplicate identifier 'n'.",
+        "../tmp/tmppuddhfff.ts(7,7): error TS2300: Duplicate identifier 'n'."
+    ],
+    "did_compile": false,
+    "llm_finished": true,
+    "num_tokens_guessed": 102,
+    "num_tokens_generated": 80,
+    "total_realizability_time": 11.994852542877197,
+    "lexing_time": 0.09666230806033127,
+    "parsing_time": 8.851293265033746,
+    "syntax_conversion_time": 0.3747948280069977,
+    "type_constraint_time": 2.6478087870345917,
+    "nonempty_time": 0.023378397134365514,
+    "check_without_lex_parse_time": 3.04689696978312
+}

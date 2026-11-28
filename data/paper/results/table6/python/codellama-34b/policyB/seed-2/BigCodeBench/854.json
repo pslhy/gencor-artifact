@@ -1,0 +1,43 @@
+{
+    "tagcor_tag_check_time": 0.0014748573303222656,
+    "tagcor_tag_check": 197,
+    "on_accept_time": 0.02644801139831543,
+    "call_tagcor": 75,
+    "check_after_gen_feed_time": 0.708076000213623,
+    "check_after_gen_feed_count": 82,
+    "symbols_to_check_time": 0.0022430419921875,
+    "analyze_time": 0.15304088592529297,
+    "decoded": 72,
+    "ummac_tag_check_time": 0.00023651123046875,
+    "ummac_tag_check": 56,
+    "tagcor_lsp_time": 0.17108607292175293,
+    "tagcor_lsp_used": 44,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "tagcor_add_to_be_open": 4,
+    "semantic_reject": 2,
+    "tagcor_reject": 2,
+    "ummac_module_status_time": 0.006155729293823242,
+    "ummac_module_status_check": 2,
+    "llm_time": 3.925746440887451,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.9059145450592041,
+    "constrainer_time": 0.11517763137817383,
+    "attribute_memo_store_time": 0.000881195068359375,
+    "attribute_memo_store_calls": 73,
+    "attribute_memo_load_time": 0.001653909683227539,
+    "attribute_memo_load_calls": 136,
+    "total_time": 4.971494436264038,
+    "frequency": {
+        "1": 71,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "BigCodeBench/854.py:7:20: local variable 'permutations' defined in enclosing scope on line 4 referenced before assignment"
+    ]
+}

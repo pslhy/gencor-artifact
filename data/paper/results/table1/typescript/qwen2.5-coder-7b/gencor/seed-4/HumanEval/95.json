@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 0.0003237724304199219,
+    "check_after_gen_feed_time": 0.8888180255889893,
+    "symbols_to_check_time": 0.07174038887023926,
+    "type_api_time": 1.9127136256429367,
+    "type_api_count": 330,
+    "type_api_cache_hits": 126,
+    "type_frontier_time": 0.028738252236507833,
+    "type_frontier_count": 513,
+    "type_reachability_time": 0.026290692447219044,
+    "type_reachability_count": 513,
+    "analyze_time": 2.538743495941162,
+    "check_after_gen_feed_count": 226,
+    "decoded": 215,
+    "type_inspect_time": 0.44352126121520996,
+    "type_inspect_count": 126,
+    "type_active_time": 1.1502325534820557,
+    "type_active_count": 513,
+    "type_reduced_time": 0.2616267204284668,
+    "type_reduced_count": 42,
+    "type_const_gate_time": 0.010929584503173828,
+    "type_const_gate_count": 8,
+    "llm_time": 5.325089693069458,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 3.544963836669922,
+    "constrainer_time": 0.020892858505249023,
+    "attribute_memo_store_time": 0.0007278919219970703,
+    "attribute_memo_store_calls": 200,
+    "attribute_memo_load_time": 0.002294778823852539,
+    "attribute_memo_load_calls": 544,
+    "total_time": 8.97995400428772,
+    "frequency": {
+        "1": 215
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS1117: An object literal cannot have multiple properties with the same name."
+    ]
+}

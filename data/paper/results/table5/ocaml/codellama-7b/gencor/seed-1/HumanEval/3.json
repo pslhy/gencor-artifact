@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0010228157043457031,
+    "tagcor_tag_check": 136,
+    "symkind_tag_check": 98,
+    "on_accept_time": 0.0010228157043457031,
+    "call_tagcor": 100,
+    "check_after_gen_feed_time": 0.4199662208557129,
+    "check_after_gen_feed_count": 110,
+    "ummac_tag_check_time": 0.0003762245178222656,
+    "ummac_tag_check": 70,
+    "symbols_to_check_time": 0.0040743350982666016,
+    "analyze_time": 0.148573637008667,
+    "decoded": 99,
+    "tagcor_lsp_time": 0.14457440376281738,
+    "tagcor_lsp_used": 21,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 2.4820101261138916,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.5908401012420654,
+    "constrainer_time": 0.08162212371826172,
+    "attribute_memo_store_time": 0.0007641315460205078,
+    "attribute_memo_store_calls": 71,
+    "attribute_memo_load_time": 0.0019752979278564453,
+    "attribute_memo_load_calls": 162,
+    "total_time": 3.1857690811157227,
+    "frequency": {
+        "1": 99
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/3.ml:0:0: The function \"print_endline\" has type string -> unit\nIt is applied to too many arguments"
+    ]
+}

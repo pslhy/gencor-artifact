@@ -1,0 +1,19 @@
+{
+  "prefix": "```python\nfrom datetime import timedelta\n",
+  "postfix": "def",
+  "prompt": "You are an expert in Python programming. Solve the given problem by writing solution code in Python. When answering, insert the solution code in a ```python...``` block.\nDo not include test cases or explanations as comments in the code.",
+  "model": "codellama/CodeLlama-7b-Instruct-hf",
+  "revision": "22cb240e0292b0b5ab4c17ccd97aa3a2f799cbed",
+  "seed": 3,
+  "checker_base": "uv_open",
+  "checker_flags": [
+    "ummac",
+    "ai"
+  ],
+  "timeout": 90,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "repetition_penalty": 1.0,
+  "rejection_sampling": 1
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the paper tables from saved data, or rerun a selected experiment set."""
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -12,8 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from paper_results import EXPERIMENTS
-from paper_snapshot import paper_data
+from paper_results import EXPERIMENTS, observations
 from paper_tables import (DATASETS, EXTENSIONS, MODEL_IDS, MODELS, add_selection_arguments, case_ids,
                           case_metadata, experiment_methods, load_runs, read_json, recorded_exception,
                           recorded_tables, selected_groups, task_list)
@@ -163,16 +163,25 @@ def rerun(args, data, output):
                         # Preserve only the untouched per-case records, not stale
                         # aggregate reports from the original generation run.
                         target.mkdir(parents=True)
+                        inherited = []
+                        saved = observations(source)
                         for item in dataset:
                             task = item["task_id"]
                             if item.get("language", language) != language or task in tasks:
                                 continue
+                            if task in saved:
+                                inherited.append(saved[task])
                             for extension in (".json", EXTENSIONS[language]):
                                 path = target / (task + extension)
                                 path.parent.mkdir(parents=True, exist_ok=True)
                                 shutil.copyfile(source / (task + extension), path)
                         shutil.copytree(generated, target, dirs_exist_ok=True)
                         shutil.rmtree(generated)
+                        if inherited:
+                            with (target / "observations.csv").open("w", newline="") as stream:
+                                writer = csv.DictWriter(stream, fieldnames=inherited[0], lineterminator="\n")
+                                writer.writeheader()
+                                writer.writerows(inherited)
                     else:
                         target.parent.mkdir(parents=True, exist_ok=True)
                         shutil.move(str(generated), target)
@@ -231,8 +240,7 @@ def main():
             parser.error("--recorded uses the bundled observations and their original grading.")
         recorded_tables(output, args.tables, args.languages, args.models, args.seeds)
         return
-    with paper_data(data, args.tables, args.languages, args.models, args.seeds) as snapshot:
-        execute(args, snapshot, output)
+    execute(args, data, output)
 
 
 def execute(args, data, output):

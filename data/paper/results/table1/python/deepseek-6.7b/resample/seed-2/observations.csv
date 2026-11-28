@@ -1,0 +1,9 @@
+experiment,language,model,method,seed,task_id,target_error,passed,timed_seconds,timed_tokens,analysis_seconds,false_rejection,timeout,program_sha256,grade_skip
+main,python,deepseek-6.7b,repair,2,BigCodeBench/89,0,0,41.40216541290283,389,,,,378f38ad495caf4302227817a43df747db66971e18140f381ebe8ba1664838e8,
+main,python,deepseek-6.7b,repair,2,BigCodeBench/302,0,0,18.948110818862915,373,,,,ce5123803f1e5b2b610a8291b3bf28d3fc7230e4fbd76c15a26cbc1593abd932,
+main,python,deepseek-6.7b,repair,2,BigCodeBench/326,0,0,10.180285692214966,187,,,,b9d49ddb7d738ca883f28bc13d852a9ce8ba41a24504577b679db3cc605592e1,
+main,python,deepseek-6.7b,repair,2,BigCodeBench/501,0,0,13.070980072021484,253,,,,ee19fa08b72e44385e27a558de37473ccb196c571a59f814dded7f31274e2164,
+main,python,deepseek-6.7b,repair,2,BigCodeBench/583,0,0,25.76537322998047,297,,,,9610e895629c85d9e10d803f28419f107d43493bbd763eae5472f4c0b23127e0,
+main,python,deepseek-6.7b,repair,2,BigCodeBench/760,1,0,,,,,,0e1eeaaed8507c238f54874c9ed107b7d4209dd979b70dc540e4978d322fafee,generation_failure
+main,python,deepseek-6.7b,repair,2,BigCodeBench/879,0,0,15.465437650680542,292,,,,cd0cc86ff0527a3221b6645ff4c43e321c700ab8e888188219705570e5325200,
+main,python,deepseek-6.7b,repair,2,BigCodeBench/1015,0,0,17.13175106048584,326,,,,d6d0ea81cee819cc4669eda85f936bf4bdf49f16498be0a276e16a67291c9f2f,

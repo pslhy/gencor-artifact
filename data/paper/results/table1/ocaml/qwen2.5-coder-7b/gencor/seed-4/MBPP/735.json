@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.001960277557373047,
+    "tagcor_tag_check": 214,
+    "symkind_tag_check": 182,
+    "on_accept_time": 0.0019960403442382812,
+    "call_tagcor": 178,
+    "check_after_gen_feed_time": 0.5837478637695312,
+    "check_after_gen_feed_count": 185,
+    "ummac_tag_check_time": 0.0008261203765869141,
+    "ummac_tag_check": 127,
+    "symbols_to_check_time": 0.008214950561523438,
+    "analyze_time": 0.2776188850402832,
+    "decoded": 171,
+    "tagcor_lsp_time": 0.2703845500946045,
+    "tagcor_lsp_used": 38,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 5,
+    "tagcor_reject": 5,
+    "llm_time": 4.58933424949646,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.9127511978149414,
+    "constrainer_time": 0.0816495418548584,
+    "attribute_memo_store_time": 0.0013797283172607422,
+    "attribute_memo_store_calls": 113,
+    "attribute_memo_load_time": 0.0038852691650390625,
+    "attribute_memo_load_calls": 268,
+    "total_time": 5.649552345275879,
+    "frequency": {
+        "1": 168,
+        "2": 3
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/735.ml:9:47: The function \"log\" has type float -> float\nIt is applied to too many arguments"
+    ]
+}

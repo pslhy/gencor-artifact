@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0023622512817382812,
+    "tagcor_tag_check": 293,
+    "symkind_tag_check": 255,
+    "on_accept_time": 0.0022881031036376953,
+    "call_tagcor": 170,
+    "check_after_gen_feed_time": 0.6595172882080078,
+    "check_after_gen_feed_count": 183,
+    "ummac_tag_check_time": 0.0012247562408447266,
+    "ummac_tag_check": 179,
+    "symbols_to_check_time": 0.008067607879638672,
+    "analyze_time": 0.25606417655944824,
+    "decoded": 169,
+    "tagcor_lsp_time": 0.24919795989990234,
+    "tagcor_lsp_used": 39,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 4.269525051116943,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.9534733295440674,
+    "constrainer_time": 0.07535290718078613,
+    "attribute_memo_store_time": 0.001497030258178711,
+    "attribute_memo_store_calls": 143,
+    "attribute_memo_load_time": 0.003247976303100586,
+    "attribute_memo_load_calls": 302,
+    "total_time": 5.3565685749053955,
+    "frequency": {
+        "1": 169
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/765.ml:6:18: This expression has type \"int\"\nThis is not a function; it cannot be applied."
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0004363059997558594,
+    "tagcor_tag_check": 70,
+    "symkind_tag_check": 52,
+    "on_accept_time": 0.0005333423614501953,
+    "call_tagcor": 28,
+    "check_after_gen_feed_time": 0.12637805938720703,
+    "check_after_gen_feed_count": 29,
+    "ummac_tag_check_time": 0.00013446807861328125,
+    "ummac_tag_check": 24,
+    "symbols_to_check_time": 0.0011856555938720703,
+    "analyze_time": 0.06180095672607422,
+    "decoded": 27,
+    "tagcor_lsp_time": 0.06057929992675781,
+    "tagcor_lsp_used": 7,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 1.4535346031188965,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.19385766983032227,
+    "constrainer_time": 0.11841869354248047,
+    "attribute_memo_store_time": 0.00021457672119140625,
+    "attribute_memo_store_calls": 20,
+    "attribute_memo_load_time": 0.0005228519439697266,
+    "attribute_memo_load_calls": 44,
+    "total_time": 1.7740042209625244,
+    "frequency": {
+        "1": 27
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/106.ml:4:5: This expression should not be a list literal, the expected type is\n\"int * int * int * int * int\""
+    ]
+}

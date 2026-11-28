@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0018076896667480469,
+    "tagcor_tag_check": 251,
+    "symkind_tag_check": 191,
+    "on_accept_time": 0.009158134460449219,
+    "call_tagcor": 184,
+    "check_after_gen_feed_time": 0.6380882263183594,
+    "check_after_gen_feed_count": 205,
+    "ummac_tag_check_time": 0.0007545948028564453,
+    "ummac_tag_check": 127,
+    "symbols_to_check_time": 0.007153511047363281,
+    "analyze_time": 0.2849140167236328,
+    "decoded": 183,
+    "tagcor_lsp_time": 0.2661426067352295,
+    "tagcor_lsp_used": 41,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 5.686801195144653,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.9732954502105713,
+    "constrainer_time": 0.07959866523742676,
+    "attribute_memo_store_time": 0.001344442367553711,
+    "attribute_memo_store_calls": 121,
+    "attribute_memo_load_time": 0.0038526058197021484,
+    "attribute_memo_load_calls": 302,
+    "total_time": 6.805258750915527,
+    "frequency": {
+        "1": 183
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/40.ml:19:7: This variant pattern is expected to have type\n\"(int list * int list) option\"\nThere is no constructor \"[]\" within type \"option\""
+    ]
+}

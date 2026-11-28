@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.0021800994873046875,
+    "tagcor_tag_check": 306,
+    "symkind_tag_check": 226,
+    "on_accept_time": 0.06597781181335449,
+    "call_tagcor": 131,
+    "check_after_gen_feed_time": 0.5731484889984131,
+    "check_after_gen_feed_count": 146,
+    "ummac_tag_check_time": 0.0007941722869873047,
+    "ummac_tag_check": 148,
+    "symbols_to_check_time": 0.006776571273803711,
+    "analyze_time": 0.31041836738586426,
+    "decoded": 122,
+    "tagcor_lsp_time": 0.29323530197143555,
+    "tagcor_lsp_used": 49,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 8,
+    "tagcor_reject": 8,
+    "llm_time": 3.154707431793213,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.9792907238006592,
+    "constrainer_time": 0.0868537425994873,
+    "attribute_memo_store_time": 0.0012459754943847656,
+    "attribute_memo_store_calls": 114,
+    "attribute_memo_load_time": 0.0028247833251953125,
+    "attribute_memo_load_calls": 230,
+    "total_time": 4.266691446304321,
+    "frequency": {
+        "1": 118,
+        "2": 4
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/90.ml:15:7: This pattern matches values of type \"'a * 'b\"\nbut a pattern was expected which matches values of type\n\"(int * int) option\""
+    ]
+}

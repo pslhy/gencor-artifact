@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0018134117126464844,
+    "tagcor_tag_check": 203,
+    "symkind_tag_check": 261,
+    "on_accept_time": 0.004803180694580078,
+    "call_tagcor": 110,
+    "check_after_gen_feed_time": 0.49530696868896484,
+    "check_after_gen_feed_count": 122,
+    "ummac_tag_check_time": 0.0007312297821044922,
+    "ummac_tag_check": 118,
+    "symbols_to_check_time": 0.00678706169128418,
+    "analyze_time": 0.2482290267944336,
+    "decoded": 109,
+    "tagcor_lsp_time": 0.23203349113464355,
+    "tagcor_lsp_used": 33,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 2.1457672119140625e-06,
+    "ummac_module_status_check": 1,
+    "ummac_member_names_time": 0.0034782886505126953,
+    "ummac_member_names_check": 1,
+    "llm_time": 5.833623647689819,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7783763408660889,
+    "constrainer_time": 0.09981298446655273,
+    "attribute_memo_store_time": 0.001130819320678711,
+    "attribute_memo_store_calls": 92,
+    "attribute_memo_load_time": 0.0027000904083251953,
+    "attribute_memo_load_calls": 192,
+    "total_time": 6.74796986579895,
+    "frequency": {
+        "1": 109
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/763.ml:6:10: This expression has type \"int list\"\nbut an expression was expected of type \"'a array\""
+    ]
+}

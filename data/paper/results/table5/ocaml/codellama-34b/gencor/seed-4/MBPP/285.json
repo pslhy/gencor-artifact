@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0008635520935058594,
+    "tagcor_tag_check": 107,
+    "symkind_tag_check": 90,
+    "on_accept_time": 0.00121307373046875,
+    "call_tagcor": 309,
+    "check_after_gen_feed_time": 0.48908448219299316,
+    "check_after_gen_feed_count": 347,
+    "ummac_tag_check_time": 0.0003821849822998047,
+    "ummac_tag_check": 61,
+    "symbols_to_check_time": 0.008197307586669922,
+    "analyze_time": 0.11968183517456055,
+    "decoded": 308,
+    "tagcor_lsp_time": 0.11553597450256348,
+    "tagcor_lsp_used": 15,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 16.53005290031433,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7715246677398682,
+    "constrainer_time": 0.07811665534973145,
+    "attribute_memo_store_time": 0.00107574462890625,
+    "attribute_memo_store_calls": 89,
+    "attribute_memo_load_time": 0.006216764450073242,
+    "attribute_memo_load_calls": 403,
+    "total_time": 17.48639726638794,
+    "frequency": {
+        "1": 308
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/285.ml:28:6: The function \"recursive_match\" has type char list * int -> bool\nIt is applied to too many arguments"
+    ]
+}

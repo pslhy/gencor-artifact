@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.00054931640625,
+    "tagcor_tag_check": 91,
+    "symkind_tag_check": 64,
+    "on_accept_time": 0.0006127357482910156,
+    "call_tagcor": 47,
+    "check_after_gen_feed_time": 0.2060396671295166,
+    "check_after_gen_feed_count": 52,
+    "ummac_tag_check_time": 0.00016832351684570312,
+    "ummac_tag_check": 39,
+    "symbols_to_check_time": 0.0017783641815185547,
+    "analyze_time": 0.08434128761291504,
+    "decoded": 46,
+    "tagcor_lsp_time": 0.08240342140197754,
+    "tagcor_lsp_used": 11,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 1.145357608795166,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.29982972145080566,
+    "constrainer_time": 0.10015225410461426,
+    "attribute_memo_store_time": 0.0003800392150878906,
+    "attribute_memo_store_calls": 35,
+    "attribute_memo_load_time": 0.0009801387786865234,
+    "attribute_memo_load_calls": 80,
+    "total_time": 1.5589995384216309,
+    "frequency": {
+        "1": 46
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/414.ml:4:28: This expression has type \"int list\"\nbut an expression was expected of type \"int\""
+    ]
+}

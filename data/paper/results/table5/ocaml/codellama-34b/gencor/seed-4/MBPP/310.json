@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0007338523864746094,
+    "tagcor_tag_check": 104,
+    "symkind_tag_check": 79,
+    "on_accept_time": 0.00199127197265625,
+    "call_tagcor": 65,
+    "check_after_gen_feed_time": 0.2794363498687744,
+    "check_after_gen_feed_count": 72,
+    "ummac_tag_check_time": 0.0002677440643310547,
+    "ummac_tag_check": 51,
+    "symbols_to_check_time": 0.0026946067810058594,
+    "analyze_time": 0.6557743549346924,
+    "decoded": 64,
+    "tagcor_lsp_time": 0.6398286819458008,
+    "tagcor_lsp_used": 19,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 3.3927340507507324,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.9518895149230957,
+    "constrainer_time": 0.08371710777282715,
+    "attribute_memo_store_time": 0.0005900859832763672,
+    "attribute_memo_store_calls": 50,
+    "attribute_memo_load_time": 0.001499176025390625,
+    "attribute_memo_load_calls": 108,
+    "total_time": 4.448742628097534,
+    "frequency": {
+        "1": 64
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/310.ml:10:5: This expression has type \"char list\"\nbut an expression was expected of type \"string list\"\nType \"char\" is not compatible with type \"string\""
+    ]
+}

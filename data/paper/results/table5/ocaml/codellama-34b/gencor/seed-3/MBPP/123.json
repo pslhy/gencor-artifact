@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0017278194427490234,
+    "tagcor_tag_check": 194,
+    "symkind_tag_check": 159,
+    "on_accept_time": 0.0014750957489013672,
+    "call_tagcor": 125,
+    "check_after_gen_feed_time": 0.45719003677368164,
+    "check_after_gen_feed_count": 135,
+    "ummac_tag_check_time": 0.0007486343383789062,
+    "ummac_tag_check": 116,
+    "symbols_to_check_time": 0.0062525272369384766,
+    "analyze_time": 0.20017647743225098,
+    "decoded": 124,
+    "tagcor_lsp_time": 0.1944565773010254,
+    "tagcor_lsp_used": 28,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 6.595670938491821,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.688633918762207,
+    "constrainer_time": 0.07846283912658691,
+    "attribute_memo_store_time": 0.0010998249053955078,
+    "attribute_memo_store_calls": 88,
+    "attribute_memo_load_time": 0.0027806758880615234,
+    "attribute_memo_load_calls": 203,
+    "total_time": 7.402239799499512,
+    "frequency": {
+        "1": 124
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/123.ml:14:5: The function \"sum_amicable\" has type int -> int\nIt is applied to too many arguments"
+    ]
+}

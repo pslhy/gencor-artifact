@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 0.00021004676818847656,
+    "check_after_gen_feed_time": 0.4380478858947754,
+    "symbols_to_check_time": 0.044263601303100586,
+    "type_api_time": 1.194742840656545,
+    "type_api_count": 186,
+    "type_api_cache_hits": 118,
+    "type_frontier_time": 0.003974263148847967,
+    "type_frontier_count": 125,
+    "type_reachability_time": 0.014522444282192737,
+    "type_reachability_count": 125,
+    "analyze_time": 1.4347081184387207,
+    "check_after_gen_feed_count": 139,
+    "decoded": 127,
+    "type_inspect_time": 0.23334789276123047,
+    "type_inspect_count": 62,
+    "type_active_time": 0.8517756462097168,
+    "type_active_count": 125,
+    "type_reduced_time": 0.054160118103027344,
+    "type_reduced_count": 16,
+    "type_const_gate_time": 0.014307975769042969,
+    "type_const_gate_count": 14,
+    "llm_time": 3.1824402809143066,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.942927360534668,
+    "constrainer_time": 0.01226353645324707,
+    "attribute_memo_store_time": 0.000335693359375,
+    "attribute_memo_store_calls": 99,
+    "attribute_memo_load_time": 0.0013794898986816406,
+    "attribute_memo_load_calls": 303,
+    "total_time": 5.1819586753845215,
+    "frequency": {
+        "1": 127
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS18047: 'maxWord' is possibly 'null'."
+    ]
+}

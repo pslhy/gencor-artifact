@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0027091503143310547,
+    "tagcor_tag_check": 319,
+    "symkind_tag_check": 234,
+    "on_accept_time": 0.002425670623779297,
+    "call_tagcor": 188,
+    "check_after_gen_feed_time": 0.7002968788146973,
+    "check_after_gen_feed_count": 210,
+    "ummac_tag_check_time": 0.0009944438934326172,
+    "ummac_tag_check": 166,
+    "symbols_to_check_time": 0.009688138961791992,
+    "analyze_time": 0.40400147438049316,
+    "decoded": 187,
+    "tagcor_lsp_time": 0.3927783966064453,
+    "tagcor_lsp_used": 61,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 4.632019519805908,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.15336012840271,
+    "constrainer_time": 0.10976123809814453,
+    "attribute_memo_store_time": 0.0016622543334960938,
+    "attribute_memo_store_calls": 140,
+    "attribute_memo_load_time": 0.004499197006225586,
+    "attribute_memo_load_calls": 315,
+    "total_time": 5.96089768409729,
+    "frequency": {
+        "1": 187
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/127.ml:19:13: This expression has type \"string\" but an expression was expected of type\n\"unit\"\nbecause it is in the result of a conditional with no else branch"
+    ]
+}

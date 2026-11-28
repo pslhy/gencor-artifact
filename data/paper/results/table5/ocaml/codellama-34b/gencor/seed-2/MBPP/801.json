@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0013623237609863281,
+    "tagcor_tag_check": 208,
+    "symkind_tag_check": 151,
+    "on_accept_time": 0.0018830299377441406,
+    "call_tagcor": 116,
+    "check_after_gen_feed_time": 0.411602258682251,
+    "check_after_gen_feed_count": 122,
+    "ummac_tag_check_time": 0.0004093647003173828,
+    "ummac_tag_check": 94,
+    "symbols_to_check_time": 0.004494667053222656,
+    "analyze_time": 0.04656243324279785,
+    "decoded": 115,
+    "tagcor_lsp_time": 0.04514670372009277,
+    "tagcor_lsp_used": 5,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 6.0805158615112305,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.48442935943603516,
+    "constrainer_time": 0.5772082805633545,
+    "attribute_memo_store_time": 0.001127004623413086,
+    "attribute_memo_store_calls": 105,
+    "attribute_memo_load_time": 0.002463817596435547,
+    "attribute_memo_load_calls": 222,
+    "total_time": 7.177980899810791,
+    "frequency": {
+        "1": 115
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/801.ml:4:10: Variable \"a\" is bound several times in this matching"
+    ]
+}

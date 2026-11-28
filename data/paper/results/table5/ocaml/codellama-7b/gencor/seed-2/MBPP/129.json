@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0059587955474853516,
+    "tagcor_tag_check": 552,
+    "symkind_tag_check": 4102,
+    "on_accept_time": 0.05553913116455078,
+    "call_tagcor": 345,
+    "check_after_gen_feed_time": 1.5344388484954834,
+    "check_after_gen_feed_count": 380,
+    "ummac_tag_check_time": 0.0025899410247802734,
+    "ummac_tag_check": 338,
+    "symbols_to_check_time": 0.03302264213562012,
+    "analyze_time": 0.6489391326904297,
+    "decoded": 344,
+    "tagcor_lsp_time": 0.5412886142730713,
+    "tagcor_lsp_used": 77,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 1.5974044799804688e-05,
+    "ummac_module_status_check": 11,
+    "ummac_member_names_time": 0.030750751495361328,
+    "ummac_member_names_check": 11,
+    "llm_time": 8.351006984710693,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 2.331195831298828,
+    "constrainer_time": 0.0820765495300293,
+    "attribute_memo_store_time": 0.002980470657348633,
+    "attribute_memo_store_calls": 270,
+    "attribute_memo_load_time": 0.007266044616699219,
+    "attribute_memo_load_calls": 604,
+    "total_time": 10.87239146232605,
+    "frequency": {
+        "1": 344
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/129.ml:4:35: The function \"List.map\" has type ('a -> 'b) -> 'a list -> 'b list\nIt is applied to too many arguments"
+    ]
+}

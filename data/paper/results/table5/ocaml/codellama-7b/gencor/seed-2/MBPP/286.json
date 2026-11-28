@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.00505375862121582,
+    "tagcor_tag_check": 441,
+    "symkind_tag_check": 410,
+    "on_accept_time": 0.011574268341064453,
+    "call_tagcor": 279,
+    "check_after_gen_feed_time": 1.2304565906524658,
+    "check_after_gen_feed_count": 316,
+    "ummac_tag_check_time": 0.0023317337036132812,
+    "ummac_tag_check": 279,
+    "symbols_to_check_time": 0.01644277572631836,
+    "analyze_time": 0.6293246746063232,
+    "decoded": 278,
+    "tagcor_lsp_time": 0.6035447120666504,
+    "tagcor_lsp_used": 80,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 4.5299530029296875e-06,
+    "ummac_module_status_check": 2,
+    "ummac_member_names_time": 0.0026586055755615234,
+    "ummac_member_names_check": 2,
+    "llm_time": 7.013210296630859,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.948617935180664,
+    "constrainer_time": 0.1133279800415039,
+    "attribute_memo_store_time": 0.003086566925048828,
+    "attribute_memo_store_calls": 250,
+    "attribute_memo_load_time": 0.007306098937988281,
+    "attribute_memo_load_calls": 522,
+    "total_time": 9.170100688934326,
+    "frequency": {
+        "1": 278
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/286.ml:15:13: The function \"loop\" has type unit -> int\nIt is applied to too many arguments"
+    ]
+}

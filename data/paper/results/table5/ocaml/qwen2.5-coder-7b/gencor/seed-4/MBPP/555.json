@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0007772445678710938,
+    "tagcor_tag_check": 102,
+    "symkind_tag_check": 103,
+    "on_accept_time": 0.0009372234344482422,
+    "call_tagcor": 69,
+    "check_after_gen_feed_time": 0.27596020698547363,
+    "check_after_gen_feed_count": 71,
+    "ummac_tag_check_time": 0.0004153251647949219,
+    "ummac_tag_check": 69,
+    "symbols_to_check_time": 0.0030503273010253906,
+    "analyze_time": 0.11600780487060547,
+    "decoded": 68,
+    "tagcor_lsp_time": 0.1132347583770752,
+    "tagcor_lsp_used": 16,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 1.672240972518921,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.407299280166626,
+    "constrainer_time": 0.07621145248413086,
+    "attribute_memo_store_time": 0.0005886554718017578,
+    "attribute_memo_store_calls": 53,
+    "attribute_memo_load_time": 0.0014073848724365234,
+    "attribute_memo_load_calls": 117,
+    "total_time": 2.179278612136841,
+    "frequency": {
+        "1": 68
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/555.ml:4:18: This expression has type \"int\" but an expression was expected of type\n\"float\""
+    ]
+}

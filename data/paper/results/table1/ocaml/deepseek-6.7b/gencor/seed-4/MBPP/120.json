@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.001615762710571289,
+    "tagcor_tag_check": 196,
+    "symkind_tag_check": 187,
+    "on_accept_time": 0.0032472610473632812,
+    "call_tagcor": 3040,
+    "check_after_gen_feed_time": 1.0704379081726074,
+    "check_after_gen_feed_count": 3037,
+    "ummac_tag_check_time": 0.0008502006530761719,
+    "ummac_tag_check": 124,
+    "symbols_to_check_time": 0.0783083438873291,
+    "analyze_time": 0.20955395698547363,
+    "decoded": 3020,
+    "tagcor_lsp_time": 0.1830894947052002,
+    "tagcor_lsp_used": 27,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 8,
+    "tagcor_reject": 20,
+    "llm_time": 75.32880449295044,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 12.956855773925781,
+    "constrainer_time": 0.10542678833007812,
+    "attribute_memo_store_time": 0.0010805130004882812,
+    "attribute_memo_store_calls": 89,
+    "attribute_memo_load_time": 0.06781554222106934,
+    "attribute_memo_load_calls": 3094,
+    "total_time": 90.01784086227417,
+    "frequency": {
+        "1": 3007,
+        "2": 14
+    },
+    "is_uv": false,
+    "is_synerr": true,
+    "is_err": true,
+    "is_timeout": true,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/120.ml:10:1: Comment not terminated"
+    ]
+}

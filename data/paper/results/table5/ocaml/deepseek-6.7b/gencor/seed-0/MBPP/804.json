@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0004112720489501953,
+    "tagcor_tag_check": 60,
+    "symkind_tag_check": 48,
+    "on_accept_time": 0.0004994869232177734,
+    "call_tagcor": 37,
+    "check_after_gen_feed_time": 0.2245011329650879,
+    "check_after_gen_feed_count": 46,
+    "ummac_tag_check_time": 0.00016069412231445312,
+    "ummac_tag_check": 30,
+    "symbols_to_check_time": 0.0017154216766357422,
+    "analyze_time": 0.0766444206237793,
+    "decoded": 36,
+    "tagcor_lsp_time": 0.0751185417175293,
+    "tagcor_lsp_used": 8,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 0.8768393993377686,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.310772180557251,
+    "constrainer_time": 0.08086585998535156,
+    "attribute_memo_store_time": 0.000423431396484375,
+    "attribute_memo_store_calls": 33,
+    "attribute_memo_load_time": 0.0010211467742919922,
+    "attribute_memo_load_calls": 67,
+    "total_time": 1.2804653644561768,
+    "frequency": {
+        "1": 36
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/804.ml:5:20: This expression has type \"bool\" but an expression was expected of type\n\"int\""
+    ]
+}

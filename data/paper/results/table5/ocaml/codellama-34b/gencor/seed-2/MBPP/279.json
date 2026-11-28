@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.001230001449584961,
+    "tagcor_tag_check": 134,
+    "symkind_tag_check": 122,
+    "on_accept_time": 0.00568699836730957,
+    "call_tagcor": 101,
+    "check_after_gen_feed_time": 0.35394287109375,
+    "check_after_gen_feed_count": 111,
+    "ummac_tag_check_time": 0.0005207061767578125,
+    "ummac_tag_check": 78,
+    "symbols_to_check_time": 0.0055468082427978516,
+    "analyze_time": 0.13919329643249512,
+    "decoded": 100,
+    "tagcor_lsp_time": 0.1325368881225586,
+    "tagcor_lsp_used": 17,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 5.2912681102752686,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.5264129638671875,
+    "constrainer_time": 0.07743406295776367,
+    "attribute_memo_store_time": 0.0006990432739257812,
+    "attribute_memo_store_calls": 60,
+    "attribute_memo_load_time": 0.0023217201232910156,
+    "attribute_memo_load_calls": 161,
+    "total_time": 5.92855978012085,
+    "frequency": {
+        "1": 100
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/279.ml:6:18: The constructor \"Invalid_argument\" expects 1 argument(s),\nbut is applied here to 0 argument(s)"
+    ]
+}

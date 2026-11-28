@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0004975795745849609,
+    "tagcor_tag_check": 82,
+    "symkind_tag_check": 47,
+    "on_accept_time": 0.0005869865417480469,
+    "call_tagcor": 33,
+    "check_after_gen_feed_time": 0.19364047050476074,
+    "check_after_gen_feed_count": 37,
+    "ummac_tag_check_time": 0.00010442733764648438,
+    "ummac_tag_check": 26,
+    "symbols_to_check_time": 0.0014579296112060547,
+    "analyze_time": 0.08210468292236328,
+    "decoded": 32,
+    "tagcor_lsp_time": 0.08027911186218262,
+    "tagcor_lsp_used": 10,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 0.813190221786499,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.283510684967041,
+    "constrainer_time": 0.10106015205383301,
+    "attribute_memo_store_time": 0.00034332275390625,
+    "attribute_memo_store_calls": 30,
+    "attribute_memo_load_time": 0.0007371902465820312,
+    "attribute_memo_load_calls": 59,
+    "total_time": 1.207674503326416,
+    "frequency": {
+        "1": 32
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/251.ml:5:40: This expression has type \"string list\"\nThis is not a function; it cannot be applied."
+    ]
+}

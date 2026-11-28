@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0021314620971679688,
+    "tagcor_tag_check": 260,
+    "symkind_tag_check": 227,
+    "on_accept_time": 0.008976459503173828,
+    "call_tagcor": 145,
+    "check_after_gen_feed_time": 0.5896987915039062,
+    "check_after_gen_feed_count": 157,
+    "ummac_tag_check_time": 0.0009500980377197266,
+    "ummac_tag_check": 149,
+    "symbols_to_check_time": 0.007194995880126953,
+    "analyze_time": 0.3958256244659424,
+    "decoded": 144,
+    "tagcor_lsp_time": 0.36844515800476074,
+    "tagcor_lsp_used": 40,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 3.4830989837646484,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.0268146991729736,
+    "constrainer_time": 0.10583829879760742,
+    "attribute_memo_store_time": 0.001317739486694336,
+    "attribute_memo_store_calls": 115,
+    "attribute_memo_load_time": 0.0031766891479492188,
+    "attribute_memo_load_calls": 250,
+    "total_time": 4.659350633621216,
+    "frequency": {
+        "1": 144
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/773.ml:7:23: The function \"index\" has type string -> char -> int\nIt is applied to too many arguments"
+    ]
+}

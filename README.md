@@ -32,7 +32,9 @@ If using Docker, run the commands below inside the container.
 
 ## Reproduce Tables 3–6 from the recorded results
 
-The recorded measurements and generated programs are in [data/results](data/results/). From the repository root, run the following command on CPU.
+The [saved results](data/paper/results/) are organized by table, language, model, method, and seed. Open a task’s source file and the JSON file beside it to inspect its generated program and execution log. The `observations.csv` files contain the per-task measurements used in the paper, including outcomes for tasks with no saved program. For Python configurations with both `vanilla/` and `vanilla-full/`, the former shows the target-error subset of the full run.
+
+From the repository root, run the following command on CPU.
 
 ```bash
 python3 artifact.py --recorded --output output/paper

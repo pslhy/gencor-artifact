@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0065059661865234375,
+    "tagcor_tag_check": 829,
+    "symkind_tag_check": 507,
+    "on_accept_time": 0.0031011104583740234,
+    "call_tagcor": 510,
+    "check_after_gen_feed_time": 0.9269249439239502,
+    "check_after_gen_feed_count": 479,
+    "ummac_tag_check_time": 0.002254486083984375,
+    "ummac_tag_check": 435,
+    "symbols_to_check_time": 0.021441936492919922,
+    "analyze_time": 0.3831014633178711,
+    "decoded": 233,
+    "tagcor_lsp_time": 0.37143731117248535,
+    "tagcor_lsp_used": 55,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 180,
+    "tagcor_reject": 274,
+    "llm_time": 5.708083629608154,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.4032602310180664,
+    "constrainer_time": 0.08399009704589844,
+    "attribute_memo_store_time": 0.0023772716522216797,
+    "attribute_memo_store_calls": 195,
+    "attribute_memo_load_time": 0.008136987686157227,
+    "attribute_memo_load_calls": 610,
+    "total_time": 7.32250189781189,
+    "frequency": {
+        "1": 230,
+        "2": 2,
+        "136": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/25.ml:26:20: The function \"factorize\" has type int -> int list\nIt is applied to too many arguments"
+    ]
+}

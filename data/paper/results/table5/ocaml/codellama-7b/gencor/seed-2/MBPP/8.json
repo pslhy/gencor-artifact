@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0006351470947265625,
+    "tagcor_tag_check": 76,
+    "symkind_tag_check": 46,
+    "on_accept_time": 0.0007214546203613281,
+    "call_tagcor": 68,
+    "check_after_gen_feed_time": 0.25152063369750977,
+    "check_after_gen_feed_count": 72,
+    "ummac_tag_check_time": 0.0001285076141357422,
+    "ummac_tag_check": 29,
+    "symbols_to_check_time": 0.0029828548431396484,
+    "analyze_time": 1.896759271621704,
+    "decoded": 67,
+    "tagcor_lsp_time": 1.8947186470031738,
+    "tagcor_lsp_used": 9,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 2.669682741165161,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 2.1742968559265137,
+    "constrainer_time": 0.0919041633605957,
+    "attribute_memo_store_time": 0.0005793571472167969,
+    "attribute_memo_store_calls": 39,
+    "attribute_memo_load_time": 0.0019495487213134766,
+    "attribute_memo_load_calls": 102,
+    "total_time": 4.960350513458252,
+    "frequency": {
+        "1": 67
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/8.ml:0:0: The function \"square_nums\" has type int list -> int list\nIt is applied to too many arguments"
+    ]
+}

@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 5.793571472167969e-05,
+    "check_after_gen_feed_time": 0.11214017868041992,
+    "symbols_to_check_time": 0.006884336471557617,
+    "type_api_time": 0.21318211214384064,
+    "type_api_count": 31,
+    "type_api_cache_hits": 18,
+    "type_frontier_time": 0.00040955806616693735,
+    "type_frontier_count": 15,
+    "type_reachability_time": 0.00017113599460572004,
+    "type_reachability_count": 15,
+    "analyze_time": 0.27623677253723145,
+    "check_after_gen_feed_count": 65,
+    "decoded": 42,
+    "type_inspect_time": 0.09811806678771973,
+    "type_inspect_count": 19,
+    "type_active_time": 0.10308837890625,
+    "type_active_count": 15,
+    "semantic_reject": 8,
+    "type_reduced_time": 0.00016498565673828125,
+    "type_reduced_count": 6,
+    "llm_time": 1.0729467868804932,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.4024193286895752,
+    "constrainer_time": 0.050202369689941406,
+    "attribute_memo_store_time": 0.00010204315185546875,
+    "attribute_memo_store_calls": 28,
+    "attribute_memo_load_time": 0.0003962516784667969,
+    "attribute_memo_load_calls": 109,
+    "total_time": 1.5399394035339355,
+    "frequency": {
+        "1": 40,
+        "3": 2
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS2322: Type '{ d1: { [key: string]: string; }; d2: { [key: string]: string; }; d3: { [key: string]: string; }; }' is not assignable to type '{ [key: string]: string; }'.\n  Property 'd1' is incompatible with index signature.\n    Type '{ [key: string]: string; }' is not assignable to type 'string'."
+    ]
+}

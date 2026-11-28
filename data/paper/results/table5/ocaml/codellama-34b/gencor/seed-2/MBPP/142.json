@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0011289119720458984,
+    "tagcor_tag_check": 130,
+    "symkind_tag_check": 99,
+    "on_accept_time": 0.0010952949523925781,
+    "call_tagcor": 76,
+    "check_after_gen_feed_time": 0.3349878787994385,
+    "check_after_gen_feed_count": 82,
+    "ummac_tag_check_time": 0.0003476142883300781,
+    "ummac_tag_check": 61,
+    "symbols_to_check_time": 0.003603696823120117,
+    "analyze_time": 0.12122130393981934,
+    "decoded": 75,
+    "tagcor_lsp_time": 0.11837291717529297,
+    "tagcor_lsp_used": 15,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 4.001562833786011,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.47612714767456055,
+    "constrainer_time": 0.1196744441986084,
+    "attribute_memo_store_time": 0.0007753372192382812,
+    "attribute_memo_store_calls": 71,
+    "attribute_memo_load_time": 0.001867055892944336,
+    "attribute_memo_load_calls": 136,
+    "total_time": 4.622112989425659,
+    "frequency": {
+        "1": 75
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/142.ml:6:7: This pattern should not be a list literal, the expected type is\n\"int list * int list * int list\""
+    ]
+}

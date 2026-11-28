@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 0.0026292800903320312,
+    "check_after_gen_feed_time": 5.001012325286865,
+    "symbols_to_check_time": 0.6906821727752686,
+    "type_api_time": 23.94445613527205,
+    "type_api_count": 2684,
+    "type_api_cache_hits": 1104,
+    "type_frontier_time": 3.7272127403412014,
+    "type_frontier_count": 2508,
+    "type_reachability_time": 0.08291872084373608,
+    "type_reachability_count": 2507,
+    "analyze_time": 44.24622201919556,
+    "check_after_gen_feed_count": 1566,
+    "decoded": 1550,
+    "type_inspect_time": 0.06537032127380371,
+    "type_inspect_count": 5,
+    "type_active_time": 28.31646966934204,
+    "type_active_count": 2507,
+    "type_reduced_time": 0.03330230712890625,
+    "type_reduced_count": 14,
+    "semantic_reject": 14,
+    "llm_time": 38.96677565574646,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 50.24609160423279,
+    "constrainer_time": 0.013345718383789062,
+    "attribute_memo_store_time": 0.0031654834747314453,
+    "attribute_memo_store_calls": 957,
+    "attribute_memo_load_time": 0.01535940170288086,
+    "attribute_memo_load_calls": 3473,
+    "total_time": 90.06425905227661,
+    "frequency": {
+        "1": 1544,
+        "2": 7
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": true,
+    "time_limit": 90,
+    "errors": [
+        "TS2322: Type 'number | false' is not assignable to type 'number'.\n  Type 'boolean' is not assignable to type 'number'."
+    ]
+}

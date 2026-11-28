@@ -1,0 +1,32 @@
+{
+    "decoded": 54,
+    "llm_time": 1.8033807277679443,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 3.377790689468384,
+    "constrainer_time": 0.0,
+    "total_time": 5.181171417236328,
+    "frequency": {
+        "1": 48,
+        "2": 6
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "../../../../extracted-gencor/gencor-typescript-105f088/runtime/typescript/node_modules/typescript/lib/lib.dom.d.ts(43443,13): error TS2451: Cannot redeclare block-scoped variable 'length'.",
+        "../tmp/tmp8fncoloe.ts(7,5): error TS2451: Cannot redeclare block-scoped variable 'length'."
+    ],
+    "did_compile": false,
+    "llm_finished": true,
+    "num_tokens_guessed": 60,
+    "num_tokens_generated": 54,
+    "total_realizability_time": 3.377790689468384,
+    "lexing_time": 0.04302915606240276,
+    "parsing_time": 2.424730788974557,
+    "syntax_conversion_time": 0.18210632196860388,
+    "type_constraint_time": 0.7142605558765354,
+    "nonempty_time": 0.013286031011375599,
+    "check_without_lex_parse_time": 0.910030744431424
+}

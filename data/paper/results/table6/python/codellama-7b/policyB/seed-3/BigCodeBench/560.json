@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.001865386962890625,
+    "tagcor_tag_check": 227,
+    "on_accept_time": 0.03695559501647949,
+    "call_tagcor": 186,
+    "check_after_gen_feed_time": 1.8240230083465576,
+    "check_after_gen_feed_count": 186,
+    "symbols_to_check_time": 0.0040264129638671875,
+    "analyze_time": 0.2298882007598877,
+    "decoded": 185,
+    "ummac_tag_check_time": 0.00035953521728515625,
+    "ummac_tag_check": 79,
+    "tagcor_lsp_time": 0.22057580947875977,
+    "tagcor_lsp_used": 45,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "tagcor_add_to_be_open": 5,
+    "ummac_module_status_time": 0.026515722274780273,
+    "ummac_module_status_check": 7,
+    "ummac_member_names_time": 0.016428470611572266,
+    "ummac_member_names_check": 2,
+    "llm_time": 4.535668849945068,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 2.131192207336426,
+    "constrainer_time": 0.1103208065032959,
+    "attribute_memo_store_time": 0.0015406608581542969,
+    "attribute_memo_store_calls": 134,
+    "attribute_memo_load_time": 0.0035152435302734375,
+    "attribute_memo_load_calls": 296,
+    "total_time": 6.835116386413574,
+    "frequency": {
+        "1": 185
+    },
+    "is_uv": true,
+    "is_synerr": false,
+    "is_err": false,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "BigCodeBench/560.py:23:38: undefined name 'year'"
+    ]
+}

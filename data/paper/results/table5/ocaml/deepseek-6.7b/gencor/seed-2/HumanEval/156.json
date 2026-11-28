@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0011610984802246094,
+    "tagcor_tag_check": 174,
+    "symkind_tag_check": 114,
+    "on_accept_time": 0.0013360977172851562,
+    "call_tagcor": 134,
+    "check_after_gen_feed_time": 0.5030608177185059,
+    "check_after_gen_feed_count": 145,
+    "ummac_tag_check_time": 0.0003571510314941406,
+    "ummac_tag_check": 80,
+    "symbols_to_check_time": 0.004313230514526367,
+    "analyze_time": 0.14965510368347168,
+    "decoded": 133,
+    "tagcor_lsp_time": 0.14592504501342773,
+    "tagcor_lsp_used": 21,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 3.292330741882324,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.6794376373291016,
+    "constrainer_time": 0.07729911804199219,
+    "attribute_memo_store_time": 0.0010256767272949219,
+    "attribute_memo_store_calls": 97,
+    "attribute_memo_load_time": 0.0026788711547851562,
+    "attribute_memo_load_calls": 226,
+    "total_time": 4.089740514755249,
+    "frequency": {
+        "1": 133
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/156.ml:7:16: The function \"int_to_mini_roman\" has type int -> string\nIt is applied to too many arguments"
+    ]
+}

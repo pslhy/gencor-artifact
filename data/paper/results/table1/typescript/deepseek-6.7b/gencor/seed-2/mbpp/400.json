@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 7.891654968261719e-05,
+    "check_after_gen_feed_time": 0.466827392578125,
+    "symbols_to_check_time": 0.009804964065551758,
+    "type_api_time": 0.5257508200011216,
+    "type_api_count": 65,
+    "type_api_cache_hits": 35,
+    "type_frontier_time": 0.0021815551444888115,
+    "type_frontier_count": 63,
+    "type_reachability_time": 0.0009555849828757346,
+    "type_reachability_count": 63,
+    "analyze_time": 0.6286935806274414,
+    "check_after_gen_feed_count": 53,
+    "decoded": 44,
+    "type_inspect_time": 0.1527695655822754,
+    "type_inspect_count": 28,
+    "type_active_time": 0.2955210208892822,
+    "type_active_count": 63,
+    "type_reduced_time": 0.026855945587158203,
+    "type_reduced_count": 8,
+    "semantic_reject": 2,
+    "llm_time": 1.0910773277282715,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.114692211151123,
+    "constrainer_time": 0.019383668899536133,
+    "attribute_memo_store_time": 0.00014925003051757812,
+    "attribute_memo_store_calls": 41,
+    "attribute_memo_load_time": 0.0005657672882080078,
+    "attribute_memo_load_calls": 124,
+    "total_time": 2.2422382831573486,
+    "frequency": {
+        "1": 43,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS2345: Argument of type '{ (value: any, replacer?: ((this: any, key: string, value: any) => any) | undefined, space?: string | number | undefined): string; (value: any, replacer?: (string | number)[] | null | undefined, space?: string | ... 1 more ... | undefined): string; }' is not assignable to parameter of type '(value: [number, number], index: number, array: [number, number][]) => string'.\n  Types of parameters 'replacer' and 'index' are incompatible.\n    Type 'number' is not assignable to type '(this: any, key: string, value: any) => any'."
+    ]
+}

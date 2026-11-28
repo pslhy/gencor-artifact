@@ -1,0 +1,43 @@
+{
+    "tagcor_tag_check_time": 0.0024030208587646484,
+    "tagcor_tag_check": 229,
+    "symkind_tag_check": 197,
+    "on_accept_time": 0.004166364669799805,
+    "call_tagcor": 254,
+    "check_after_gen_feed_time": 0.556957483291626,
+    "check_after_gen_feed_count": 362,
+    "ummac_tag_check_time": 0.0010089874267578125,
+    "ummac_tag_check": 143,
+    "symbols_to_check_time": 0.009343147277832031,
+    "analyze_time": 0.2807140350341797,
+    "decoded": 167,
+    "tagcor_lsp_time": 0.26845598220825195,
+    "tagcor_lsp_used": 39,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 79,
+    "tagcor_reject": 80,
+    "llm_time": 9.058779954910278,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.894890308380127,
+    "constrainer_time": 0.09628963470458984,
+    "attribute_memo_store_time": 0.0012519359588623047,
+    "attribute_memo_store_calls": 104,
+    "attribute_memo_load_time": 0.004478931427001953,
+    "attribute_memo_load_calls": 334,
+    "total_time": 10.12477707862854,
+    "frequency": {
+        "1": 163,
+        "29": 1,
+        "11": 1,
+        "2": 2
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/67.ml:6:15: This expression has type \"string\" but an expression was expected of type\n\"'a array\""
+    ]
+}

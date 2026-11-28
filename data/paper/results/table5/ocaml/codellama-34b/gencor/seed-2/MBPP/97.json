@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0011057853698730469,
+    "tagcor_tag_check": 166,
+    "symkind_tag_check": 358,
+    "on_accept_time": 0.007523298263549805,
+    "call_tagcor": 110,
+    "check_after_gen_feed_time": 0.5123145580291748,
+    "check_after_gen_feed_count": 121,
+    "ummac_tag_check_time": 0.0005643367767333984,
+    "ummac_tag_check": 89,
+    "symbols_to_check_time": 0.005561113357543945,
+    "analyze_time": 0.18494248390197754,
+    "decoded": 109,
+    "tagcor_lsp_time": 0.15876245498657227,
+    "tagcor_lsp_used": 23,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 4.0531158447265625e-06,
+    "ummac_module_status_check": 2,
+    "ummac_member_names_time": 0.0068225860595703125,
+    "ummac_member_names_check": 2,
+    "llm_time": 5.772268295288086,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7304186820983887,
+    "constrainer_time": 0.10588526725769043,
+    "attribute_memo_store_time": 0.0009872913360595703,
+    "attribute_memo_store_calls": 90,
+    "attribute_memo_load_time": 0.0023627281188964844,
+    "attribute_memo_load_calls": 193,
+    "total_time": 6.642548084259033,
+    "frequency": {
+        "1": 109
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/97.ml:12:13: This variant pattern is expected to have type \"(int * int) list\"\nThere is no constructor \"()\" within type \"list\""
+    ]
+}

@@ -1,0 +1,35 @@
+{
+    "decoded": 996,
+    "llm_time": 59.45721411705017,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 30.603152751922607,
+    "constrainer_time": 0.0,
+    "total_time": 90.06036686897278,
+    "frequency": {
+        "1": 982,
+        "8": 2,
+        "7": 1,
+        "2": 8,
+        "3": 1,
+        "4": 2
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": true,
+    "time_limit": 90,
+    "errors": [
+        "../tmp/tmpqqkpckh0.ts(143,14): error TS1005: '}' expected."
+    ],
+    "did_compile": false,
+    "llm_finished": false,
+    "num_tokens_guessed": 1032,
+    "num_tokens_generated": 996,
+    "total_realizability_time": 30.603152751922607,
+    "lexing_time": 1.630154567406862,
+    "parsing_time": 20.01257865021762,
+    "syntax_conversion_time": 3.750560133223189,
+    "type_constraint_time": 5.180764914068277,
+    "nonempty_time": 0.02096172895107884,
+    "check_without_lex_parse_time": 8.960419534298126
+}

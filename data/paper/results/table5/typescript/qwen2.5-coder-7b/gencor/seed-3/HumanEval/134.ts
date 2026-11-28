@@ -1,0 +1,25 @@
+
+function check_if_last_char_is_a_letter(txt: string): boolean {
+    // Trim any trailing spaces from the text
+    txt = txt.trim();
+    // Check if the last character is an alphabetical letter and the character before it is a space or if it's the only character
+    return /^[a-zA-Z]$/.test(txt.charAt.call('a-1 + 1 - 1+1-1 + 1 - 1a+1 - -1a-1 + 1 - 11 - 1-1 +1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1a+1 - -1a-1 + 1 - 11 - 1-1 +1 - 1-1 - 1a+1-1 - -1a-1 + 1 - 11 - 1-1 +1 - 1-1 + 1 - 1-1a+1 - -1a-1 + 1 - 1 + 1 - 1-1 + 1 - 1 - 1a+1 - -1a-1 + 1 - 1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1 - 1 - 1a+1 - -1a-1 + 1 - 1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - -1a-1+1-1- -1a-1+1-1- + 1 - 1 - 1a+1 - -1a-1 + 1 - 1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1 - 1 - 1a+1 - -1a-1 + 1 - 1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1 - 1 - 1 - 1a+1 - -1a-1 + 1 - 1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1 - 1 - 1a+1 - -1a-1 + 1 - 1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 31a1ab-1 + -1a-1 + 1 - 1a1 + az-1 a-1a+1- -1a12 + z-1 + -1a13a -1a13 )$/[txt.length - 1]) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && /^[a-zA-Z]$/.test(txt.charAt.call(txt, txt.length - 1)) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]/.test(txt.charAt.call(txt, txt.length - 2)) || /^[-]/.test(txt.charAt.call(txt, txt.length - 2)))) && (txt.length === 1 || /[ -]a+1-1 - -1a-1 + 1 - 11 - 1-1 +1 - 1-1 + 1 - 1-1a+1 - -1a-1 + 1 - 1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1-1 + 1 - 1 - 1 - 1a+1 - -1a-1 + 1 -
+
+// <System Prompt>
+//     You are an expert in TypeScript programming. Solve the given problem by writing solution code in TypeScript. When answering, insert the solution code in a ```typescript...``` block.
+//     Do not include test cases or explanations as comments in the code.
+// 
+// < User Prompt >
+//     Create a function that returns true if the last character
+//     of a given string is an alphabetical character and is not
+//     a part of a word, and false otherwise.
+//     Note: "word" is a group of characters separated by space.
+//     Examples:
+//     >>> check_if_last_char_is_a_letter("apple pie")
+//     false
+//     >>> check_if_last_char_is_a_letter("apple pi e")
+//     true
+//     >>> check_if_last_char_is_a_letter("apple pi e ")
+//     false
+//     >>> check_if_last_char_is_a_letter("")
+//     false

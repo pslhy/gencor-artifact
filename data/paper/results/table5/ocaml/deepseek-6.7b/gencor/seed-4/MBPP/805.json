@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.002309083938598633,
+    "tagcor_tag_check": 314,
+    "symkind_tag_check": 457,
+    "on_accept_time": 0.008887767791748047,
+    "call_tagcor": 158,
+    "check_after_gen_feed_time": 0.5847234725952148,
+    "check_after_gen_feed_count": 184,
+    "ummac_tag_check_time": 0.0008919239044189453,
+    "ummac_tag_check": 165,
+    "symbols_to_check_time": 0.008295774459838867,
+    "analyze_time": 0.31396055221557617,
+    "decoded": 157,
+    "tagcor_lsp_time": 0.28415584564208984,
+    "tagcor_lsp_used": 44,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 4.76837158203125e-06,
+    "ummac_module_status_check": 2,
+    "ummac_member_names_time": 0.0068171024322509766,
+    "ummac_member_names_check": 2,
+    "llm_time": 3.8809282779693604,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.9417068958282471,
+    "constrainer_time": 0.08683252334594727,
+    "attribute_memo_store_time": 0.0012841224670410156,
+    "attribute_memo_store_calls": 123,
+    "attribute_memo_load_time": 0.003405332565307617,
+    "attribute_memo_load_calls": 278,
+    "total_time": 4.955604314804077,
+    "frequency": {
+        "1": 157
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/805.ml:14:20: The function \"aux\" has type\nint list list -> int -> int -> int list -> int list\nIt is applied to too many arguments"
+    ]
+}

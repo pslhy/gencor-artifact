@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0002703666687011719,
+    "tagcor_tag_check": 44,
+    "symkind_tag_check": 36,
+    "on_accept_time": 0.0004520416259765625,
+    "call_tagcor": 41,
+    "check_after_gen_feed_time": 0.20884180068969727,
+    "check_after_gen_feed_count": 48,
+    "ummac_tag_check_time": 0.00011706352233886719,
+    "ummac_tag_check": 22,
+    "symbols_to_check_time": 0.0013475418090820312,
+    "analyze_time": 0.07190418243408203,
+    "decoded": 40,
+    "tagcor_lsp_time": 0.07024836540222168,
+    "tagcor_lsp_used": 9,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 2.1200292110443115,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.2895693778991699,
+    "constrainer_time": 0.0792839527130127,
+    "attribute_memo_store_time": 0.00037860870361328125,
+    "attribute_memo_store_calls": 34,
+    "attribute_memo_load_time": 0.0009226799011230469,
+    "attribute_memo_load_calls": 74,
+    "total_time": 2.501539945602417,
+    "frequency": {
+        "1": 40
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/283.ml:6:12: The function \"validate\" has type int -> bool\nIt is applied to too many arguments"
+    ]
+}

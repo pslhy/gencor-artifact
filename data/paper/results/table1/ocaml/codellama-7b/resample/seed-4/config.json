@@ -1,0 +1,16 @@
+{
+  "prefix": "```ocaml\n",
+  "postfix": "let",
+  "prompt": "You are an expert in OCaml programming. Solve the given problem by writing solution code in OCaml. When answering, insert the solution code in a ```ocaml...``` block.\nDo not include test cases or explanations as comments in the code.",
+  "model": "codellama/CodeLlama-7b-Instruct-hf",
+  "revision": "22cb240e0292b0b5ab4c17ccd97aa3a2f799cbed",
+  "seed": 4,
+  "checker_base": "none",
+  "checker_flags": [],
+  "timeout": 90,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "repetition_penalty": 1.0,
+  "rejection_sampling": 5
+}

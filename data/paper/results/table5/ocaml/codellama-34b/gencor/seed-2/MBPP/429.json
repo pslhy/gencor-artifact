@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0030832290649414062,
+    "tagcor_tag_check": 320,
+    "symkind_tag_check": 288,
+    "on_accept_time": 0.005464315414428711,
+    "call_tagcor": 164,
+    "check_after_gen_feed_time": 0.510814905166626,
+    "check_after_gen_feed_count": 173,
+    "ummac_tag_check_time": 0.001287698745727539,
+    "ummac_tag_check": 188,
+    "symbols_to_check_time": 0.00931239128112793,
+    "analyze_time": 0.17712998390197754,
+    "decoded": 163,
+    "tagcor_lsp_time": 0.16832995414733887,
+    "tagcor_lsp_used": 23,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 8.68899655342102,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7326529026031494,
+    "constrainer_time": 0.14260315895080566,
+    "attribute_memo_store_time": 0.0012013912200927734,
+    "attribute_memo_store_calls": 114,
+    "attribute_memo_load_time": 0.003423452377319336,
+    "attribute_memo_load_calls": 276,
+    "total_time": 9.6163911819458,
+    "frequency": {
+        "1": 163
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/429.ml:4:26: This expression should not be a constructor, the expected type is\n\"int * int * int * int\""
+    ]
+}

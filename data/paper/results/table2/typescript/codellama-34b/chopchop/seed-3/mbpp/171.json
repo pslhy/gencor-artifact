@@ -1,0 +1,32 @@
+{
+    "decoded": 41,
+    "llm_time": 2.3281407356262207,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.5826117992401123,
+    "constrainer_time": 0.0,
+    "total_time": 3.910752534866333,
+    "frequency": {
+        "1": 40,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "../tmp/tmpcxrb1sje.ts(2,10): error TS2393: Duplicate function implementation.",
+        "../tmp/tmpcxrb1sje.ts(8,10): error TS2393: Duplicate function implementation."
+    ],
+    "did_compile": false,
+    "llm_finished": true,
+    "num_tokens_guessed": 42,
+    "num_tokens_generated": 41,
+    "total_realizability_time": 1.5826117992401123,
+    "lexing_time": 0.02690893599356059,
+    "parsing_time": 0.9765791500394698,
+    "syntax_conversion_time": 0.1062374280882068,
+    "type_constraint_time": 0.4619773239392089,
+    "nonempty_time": 0.010723659986979328,
+    "check_without_lex_parse_time": 0.5791237132070819
+}

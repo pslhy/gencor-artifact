@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.0009963512420654297,
+    "tagcor_tag_check": 132,
+    "symkind_tag_check": 99,
+    "on_accept_time": 0.000997781753540039,
+    "call_tagcor": 133,
+    "check_after_gen_feed_time": 0.4412856101989746,
+    "check_after_gen_feed_count": 149,
+    "ummac_tag_check_time": 0.00039649009704589844,
+    "ummac_tag_check": 69,
+    "symbols_to_check_time": 0.004535675048828125,
+    "analyze_time": 0.12277555465698242,
+    "decoded": 122,
+    "tagcor_lsp_time": 0.11932587623596191,
+    "tagcor_lsp_used": 16,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 6,
+    "tagcor_reject": 6,
+    "llm_time": 2.986752986907959,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.5925543308258057,
+    "constrainer_time": 0.09775996208190918,
+    "attribute_memo_store_time": 0.0008604526519775391,
+    "attribute_memo_store_calls": 78,
+    "attribute_memo_load_time": 0.002518892288208008,
+    "attribute_memo_load_calls": 204,
+    "total_time": 3.7159180641174316,
+    "frequency": {
+        "1": 119,
+        "2": 3
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/424.ml:4:7: This pattern should not be a list literal, the expected type is\n\"string * string * string\""
+    ]
+}

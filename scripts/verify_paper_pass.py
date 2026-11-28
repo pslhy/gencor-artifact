@@ -14,7 +14,7 @@ import sys
 import tempfile
 import time
 
-from paper_snapshot import paper_data
+from paper_results import observations
 from paper_tables import (
     DATASETS, EXTENSIONS, METHODS, MODELS, MODEL_IDS, ROOT,
     add_selection_arguments, case_ids, case_metadata, failure_list, load_runs,
@@ -29,7 +29,7 @@ GENERATION_FAILURE_FIELDS = ("is_err", "is_uv", "is_synerr", "is_timeout")
 
 def grade_case(job):
     path = Path(job["code_path"])
-    meta = case_metadata(path)
+    meta = case_metadata(path, job.pop("observation", None))
     archived = meta.get("archived_observation")
     if recorded_exception(path, meta):
         result = {k: v for k, v in job.items() if k not in ("test", "entry_point", "ocaml", "node", "typescript")}
@@ -117,17 +117,18 @@ def jobs_for(data, language, ocaml, node=None, typescript=None, models=None, see
                     if method == "vanilla" and full_key in runs:
                         key = full_key
                     directory = runs[key]
+                    saved = observations(directory)
                     for task, item in dataset.items():
                         if method != "vanilla" and task not in selected:
                             continue
                         code = directory / (task + EXTENSIONS[language])
                         if not code.is_file():
-                            recorded_exception(code, case_metadata(code))
+                            recorded_exception(code, case_metadata(code, saved.get(task)))
                         jobs.append(dict(table=table, language=language, model=model, seed=seed,
                                          method=method, task_id=task, in_failure_subset=task in selected,
                                          code_path=str(code), test=item["test" if language == "python" else "tests"],
                                          entry_point=item.get("entry_point", "task_func"), ocaml=ocaml,
-                                         node=node, typescript=typescript))
+                                         node=node, typescript=typescript, observation=saved.get(task)))
     return jobs
 
 
@@ -151,7 +152,7 @@ def check_typescript(jobs, output):
             with (output / "compiler.jsonl").open("w") as file:
                 for i, job in enumerate(jobs, 1):
                     path = Path(job["code_path"])
-                    meta = case_metadata(path)
+                    meta = case_metadata(path, job.get("observation"))
                     row = meta.get("archived_observation", {})
                     if recorded_exception(path, meta):
                         check = dict(code_path=str(path), code_sha256=None, compile_error=None,
@@ -273,8 +274,7 @@ def main():
     data_root = (ROOT / "data").resolve()
     if output == data_root or data_root in output.parents:
         parser.error("Output must be outside bundled experiment data.")
-    with paper_data(data, args.tables, [args.language], args.models, args.seeds) as snapshot:
-        execute(args, snapshot, output)
+    execute(args, data, output)
 
 
 def execute(args, data, output):

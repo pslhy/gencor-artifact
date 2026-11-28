@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.0018150806427001953,
+    "tagcor_tag_check": 236,
+    "symkind_tag_check": 197,
+    "on_accept_time": 0.008512735366821289,
+    "call_tagcor": 106,
+    "check_after_gen_feed_time": 0.5680966377258301,
+    "check_after_gen_feed_count": 118,
+    "ummac_tag_check_time": 0.0008089542388916016,
+    "ummac_tag_check": 124,
+    "symbols_to_check_time": 0.006315469741821289,
+    "analyze_time": 0.3031144142150879,
+    "decoded": 102,
+    "tagcor_lsp_time": 0.2864971160888672,
+    "tagcor_lsp_used": 44,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 2,
+    "tagcor_reject": 2,
+    "llm_time": 5.447533845901489,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.9078178405761719,
+    "constrainer_time": 0.1196587085723877,
+    "attribute_memo_store_time": 0.001180887222290039,
+    "attribute_memo_store_calls": 102,
+    "attribute_memo_load_time": 0.002604246139526367,
+    "attribute_memo_load_calls": 197,
+    "total_time": 6.508115530014038,
+    "frequency": {
+        "1": 101,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/160.ml:9:20: This expression has type \"int -> int * int option\"\nbut an expression was expected of type \"'a * 'b\"\nHint: This function application is partial,\nmaybe some arguments are missing."
+    ]
+}

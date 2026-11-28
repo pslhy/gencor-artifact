@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0004918575286865234,
+    "tagcor_tag_check": 84,
+    "symkind_tag_check": 68,
+    "on_accept_time": 0.0007174015045166016,
+    "call_tagcor": 49,
+    "check_after_gen_feed_time": 0.28862428665161133,
+    "check_after_gen_feed_count": 54,
+    "ummac_tag_check_time": 0.00022530555725097656,
+    "ummac_tag_check": 40,
+    "symbols_to_check_time": 0.0018694400787353516,
+    "tagcor_lsp_time": 0.07188630104064941,
+    "tagcor_lsp_used": 9,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "analyze_time": 0.07350587844848633,
+    "decoded": 48,
+    "llm_time": 1.1968021392822266,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.37236762046813965,
+    "constrainer_time": 0.10185456275939941,
+    "attribute_memo_store_time": 0.0005855560302734375,
+    "attribute_memo_store_calls": 55,
+    "attribute_memo_load_time": 0.0010094642639160156,
+    "attribute_memo_load_calls": 92,
+    "total_time": 1.6873509883880615,
+    "frequency": {
+        "1": 48
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/766.ml:5:34: The function \"pair_wise\" has type int list -> (int * int) list\nIt is applied to too many arguments"
+    ]
+}

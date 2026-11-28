@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.0019714832305908203,
+    "tagcor_tag_check": 246,
+    "symkind_tag_check": 180,
+    "on_accept_time": 0.0017511844635009766,
+    "call_tagcor": 146,
+    "check_after_gen_feed_time": 0.6039800643920898,
+    "check_after_gen_feed_count": 169,
+    "ummac_tag_check_time": 0.0006842613220214844,
+    "ummac_tag_check": 132,
+    "symbols_to_check_time": 0.007370710372924805,
+    "analyze_time": 0.36024904251098633,
+    "decoded": 141,
+    "tagcor_lsp_time": 0.35056424140930176,
+    "tagcor_lsp_used": 53,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 2,
+    "tagcor_reject": 2,
+    "llm_time": 7.516405344009399,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.0035324096679688,
+    "constrainer_time": 0.07811522483825684,
+    "attribute_memo_store_time": 0.001384735107421875,
+    "attribute_memo_store_calls": 115,
+    "attribute_memo_load_time": 0.0036487579345703125,
+    "attribute_memo_load_calls": 251,
+    "total_time": 8.644717454910278,
+    "frequency": {
+        "1": 140,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/256.ml:0:0: The value \"prime\" is not an instance variable"
+    ]
+}

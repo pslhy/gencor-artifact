@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.0034780502319335938,
+    "tagcor_tag_check": 313,
+    "symkind_tag_check": 222,
+    "on_accept_time": 0.002614736557006836,
+    "call_tagcor": 188,
+    "check_after_gen_feed_time": 0.6044056415557861,
+    "check_after_gen_feed_count": 204,
+    "ummac_tag_check_time": 0.001077413558959961,
+    "ummac_tag_check": 163,
+    "symbols_to_check_time": 0.0128021240234375,
+    "analyze_time": 0.29102468490600586,
+    "decoded": 183,
+    "tagcor_lsp_time": 0.28250598907470703,
+    "tagcor_lsp_used": 42,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 4,
+    "tagcor_reject": 4,
+    "llm_time": 9.757842063903809,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.9664230346679688,
+    "constrainer_time": 0.08007287979125977,
+    "attribute_memo_store_time": 0.0016205310821533203,
+    "attribute_memo_store_calls": 123,
+    "attribute_memo_load_time": 0.005567789077758789,
+    "attribute_memo_load_calls": 299,
+    "total_time": 10.875089883804321,
+    "frequency": {
+        "1": 181,
+        "2": 2
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/477.ml:4:7: This pattern matches values of type \"'a list\"\nbut a pattern was expected which matches values of type \"string\""
+    ]
+}

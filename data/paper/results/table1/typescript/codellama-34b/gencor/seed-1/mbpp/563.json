@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 5.793571472167969e-05,
+    "check_after_gen_feed_time": 0.15405035018920898,
+    "symbols_to_check_time": 0.01978611946105957,
+    "type_api_time": 0.3739327766234055,
+    "type_api_count": 85,
+    "type_api_cache_hits": 25,
+    "type_frontier_time": 0.010297439061105251,
+    "type_frontier_count": 212,
+    "type_reachability_time": 0.000547255389392376,
+    "type_reachability_count": 212,
+    "analyze_time": 0.5240497589111328,
+    "check_after_gen_feed_count": 82,
+    "decoded": 73,
+    "type_inspect_time": 0.12684154510498047,
+    "type_inspect_count": 25,
+    "type_active_time": 0.20227742195129395,
+    "type_active_count": 212,
+    "type_reduced_time": 0.010203361511230469,
+    "type_reduced_count": 6,
+    "semantic_reject": 65,
+    "llm_time": 3.8503756523132324,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7225990295410156,
+    "constrainer_time": 0.012377023696899414,
+    "attribute_memo_store_time": 0.00013399124145507812,
+    "attribute_memo_store_calls": 34,
+    "attribute_memo_load_time": 0.0009245872497558594,
+    "attribute_memo_load_calls": 260,
+    "total_time": 4.635981321334839,
+    "frequency": {
+        "1": 72,
+        "76": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS2322: Type 'RegExpMatchArray | null' is not assignable to type 'string[]'.\n  Type 'null' is not assignable to type 'string[]'."
+    ]
+}

@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.005774974822998047,
+    "tagcor_tag_check": 532,
+    "symkind_tag_check": 2733,
+    "on_accept_time": 0.02893972396850586,
+    "call_tagcor": 338,
+    "check_after_gen_feed_time": 1.1414401531219482,
+    "check_after_gen_feed_count": 358,
+    "ummac_tag_check_time": 0.002695322036743164,
+    "ummac_tag_check": 327,
+    "symbols_to_check_time": 0.030169248580932617,
+    "analyze_time": 0.7913227081298828,
+    "decoded": 337,
+    "tagcor_lsp_time": 0.724207878112793,
+    "tagcor_lsp_used": 97,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 1.0013580322265625e-05,
+    "ummac_module_status_check": 5,
+    "ummac_member_names_time": 0.013482093811035156,
+    "ummac_member_names_check": 5,
+    "llm_time": 8.10092282295227,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 2.0559074878692627,
+    "constrainer_time": 0.11245560646057129,
+    "attribute_memo_store_time": 0.003520965576171875,
+    "attribute_memo_store_calls": 314,
+    "attribute_memo_load_time": 0.007906436920166016,
+    "attribute_memo_load_calls": 596,
+    "total_time": 10.379409551620483,
+    "frequency": {
+        "1": 337
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/747.ml:4:12: The function \"Array.make_matrix\" has type\nint -> int -> 'a -> 'a array array\nIt is applied to too many arguments"
+    ]
+}

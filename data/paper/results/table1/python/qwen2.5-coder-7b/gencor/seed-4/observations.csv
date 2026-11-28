@@ -1,0 +1,14 @@
+experiment,language,model,method,seed,task_id,target_error,passed,timed_seconds,timed_tokens,analysis_seconds,false_rejection,timeout,program_sha256,grade_skip
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/17,0,0,5.886686325073242,108,,,,070626ab0063576483a2a1d43cff1b205bed4b520e406156b23fb95c84cd9205,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/82,0,0,16.547425746917725,381,,,,1840956872be11a9d65df277cb5984bbbf271ff31b4e184a595d45182151b055,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/108,0,0,9.238945484161377,252,,,,990f3d2e5c875cfd1b7d0fe4102c4691dfcd5aeeed64642db145af45030c38a6,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/227,0,0,12.504267930984497,291,,,,d3bd81d4f3f523b6ffc16f77f2c8d84f4ba828d7aa526c5f3e59e83f63590f4f,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/239,0,0,11.686996698379517,273,,,,b841fabe18dabc2828809a4a6f566bbbf84a836f8dd24197daddfe31ef0e48d6,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/267,0,0,6.502356290817261,129,,,,4e82c31692615cd3006ea20119ec1cc3d1616d453018ebb9c13ba91782f82c7b,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/461,0,0,10.47808289527893,283,,,,0b54eeeea81913dcd072b2fe54470cb1027b3908336845bbf1ab80d84221cd45,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/486,0,0,5.515764474868774,117,,,,3247b6102d4620890119cd6499ea56ced4d5e798770b0d616668f87bedeff764,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/509,0,0,18.540847539901733,426,,,,5cf8e8573afd2f9ec099ea08fee05e11d106ca4317175a7328bbb5bcf6b655ba,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/590,0,0,7.3498241901397705,182,,,,37d64b27d608fe70ae33ded2f90d9d2725a909b6906b7555fe40b3051d8009af,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/752,0,0,10.667680978775024,250,,,,a721ea3e00b1a85f6a707505dea75439d9ab6ccd8e5aa4be9bab984faa36c6f9,
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/906,1,0,,,,,,61742a7c7a463d05763ff04e03376b9b5330612c468955987f80e813639febd3,generation_failure
+main,python,qwen2.5-coder-7b,gencor,4,BigCodeBench/916,0,0,7.937918424606323,173,,,,2380561c889bbc16a3939a5a2cc1c9785a857c70f5625e4c21881d56cfe95509,

@@ -1,0 +1,30 @@
+{
+    "decoded": 181,
+    "llm_time": 6.00426459312439,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 58.56849479675293,
+    "constrainer_time": 0.0,
+    "total_time": 64.57275938987732,
+    "frequency": {
+        "1": 175,
+        "2": 5,
+        "4": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": false,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [],
+    "did_compile": true,
+    "llm_finished": true,
+    "num_tokens_guessed": 189,
+    "num_tokens_generated": 181,
+    "total_realizability_time": 58.56849479675293,
+    "lexing_time": 0.36545856195152737,
+    "parsing_time": 52.68355409798096,
+    "syntax_conversion_time": 1.0724402390624164,
+    "type_constraint_time": 4.351953084100387,
+    "nonempty_time": 0.09335053188260645,
+    "check_without_lex_parse_time": 5.519482136820443
+}

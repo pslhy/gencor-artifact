@@ -1,0 +1,43 @@
+{
+    "tagcor_tag_check_time": 0.0018248558044433594,
+    "tagcor_tag_check": 234,
+    "symkind_tag_check": 152,
+    "on_accept_time": 0.001247406005859375,
+    "call_tagcor": 140,
+    "check_after_gen_feed_time": 0.3448607921600342,
+    "check_after_gen_feed_count": 156,
+    "ummac_tag_check_time": 0.0005388259887695312,
+    "ummac_tag_check": 113,
+    "symbols_to_check_time": 0.006260395050048828,
+    "analyze_time": 0.25594305992126465,
+    "decoded": 115,
+    "tagcor_lsp_time": 0.2487339973449707,
+    "tagcor_lsp_used": 39,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 18,
+    "tagcor_reject": 18,
+    "llm_time": 6.149838447570801,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.6334726810455322,
+    "constrainer_time": 0.11406564712524414,
+    "attribute_memo_store_time": 0.0007977485656738281,
+    "attribute_memo_store_calls": 68,
+    "attribute_memo_load_time": 0.00298309326171875,
+    "attribute_memo_load_calls": 202,
+    "total_time": 6.940725564956665,
+    "frequency": {
+        "1": 109,
+        "2": 4,
+        "4": 1,
+        "3": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/286.ml:0:0: The value \"sum\" is not an instance variable"
+    ]
+}

@@ -1,0 +1,41 @@
+{
+    "on_accept_time": 7.843971252441406e-05,
+    "check_after_gen_feed_time": 0.13578343391418457,
+    "symbols_to_check_time": 0.00732874870300293,
+    "type_api_time": 0.3354076769319363,
+    "type_api_count": 50,
+    "type_api_cache_hits": 33,
+    "type_frontier_time": 0.0010614730417728424,
+    "type_frontier_count": 38,
+    "type_reachability_time": 0.0008826010162010789,
+    "type_reachability_count": 38,
+    "analyze_time": 0.4046599864959717,
+    "check_after_gen_feed_count": 52,
+    "decoded": 47,
+    "type_inspect_time": 0.12183403968811035,
+    "type_inspect_count": 21,
+    "type_active_time": 0.19647908210754395,
+    "type_active_count": 38,
+    "type_reduced_time": 0.01428985595703125,
+    "type_reduced_count": 4,
+    "llm_time": 1.127490520477295,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.5555675029754639,
+    "constrainer_time": 0.011502981185913086,
+    "attribute_memo_store_time": 0.00011157989501953125,
+    "attribute_memo_store_calls": 33,
+    "attribute_memo_load_time": 0.00044536590576171875,
+    "attribute_memo_load_calls": 104,
+    "total_time": 1.709062099456787,
+    "frequency": {
+        "1": 47
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS2322: Type 'undefined' is not assignable to type 'number'."
+    ]
+}

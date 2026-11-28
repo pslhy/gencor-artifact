@@ -1,0 +1,43 @@
+{
+    "tagcor_tag_check_time": 0.0015230178833007812,
+    "tagcor_tag_check": 214,
+    "symkind_tag_check": 132,
+    "on_accept_time": 0.0009870529174804688,
+    "call_tagcor": 134,
+    "check_after_gen_feed_time": 0.36215829849243164,
+    "check_after_gen_feed_count": 152,
+    "ummac_tag_check_time": 0.0004756450653076172,
+    "ummac_tag_check": 104,
+    "symbols_to_check_time": 0.0050868988037109375,
+    "analyze_time": 0.16685771942138672,
+    "decoded": 89,
+    "tagcor_lsp_time": 0.16181707382202148,
+    "tagcor_lsp_used": 28,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 38,
+    "tagcor_reject": 38,
+    "llm_time": 2.201430082321167,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.5544970035552979,
+    "constrainer_time": 0.09410524368286133,
+    "attribute_memo_store_time": 0.0007541179656982422,
+    "attribute_memo_store_calls": 68,
+    "attribute_memo_load_time": 0.0023801326751708984,
+    "attribute_memo_load_calls": 198,
+    "total_time": 2.8873705863952637,
+    "frequency": {
+        "1": 86,
+        "15": 1,
+        "5": 1,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/97.ml:8:18: This expression is not an object; it has type \"out_channel\""
+    ]
+}

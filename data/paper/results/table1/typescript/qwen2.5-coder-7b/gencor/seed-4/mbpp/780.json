@@ -1,0 +1,41 @@
+{
+    "on_accept_time": 6.29425048828125e-05,
+    "check_after_gen_feed_time": 0.15264320373535156,
+    "symbols_to_check_time": 0.008517742156982422,
+    "type_api_time": 0.2636156660155393,
+    "type_api_count": 42,
+    "type_api_cache_hits": 17,
+    "type_frontier_time": 0.0007234469521790743,
+    "type_frontier_count": 24,
+    "type_reachability_time": 0.005035156093072146,
+    "type_reachability_count": 24,
+    "analyze_time": 0.32372283935546875,
+    "check_after_gen_feed_count": 47,
+    "decoded": 41,
+    "type_inspect_time": 0.12610435485839844,
+    "type_inspect_count": 23,
+    "type_active_time": 0.09910726547241211,
+    "type_active_count": 24,
+    "type_reduced_time": 0.00840306282043457,
+    "type_reduced_count": 5,
+    "llm_time": 1.049170970916748,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.49170351028442383,
+    "constrainer_time": 0.023389577865600586,
+    "attribute_memo_store_time": 0.00014925003051757812,
+    "attribute_memo_store_calls": 43,
+    "attribute_memo_load_time": 0.0004291534423828125,
+    "attribute_memo_load_calls": 113,
+    "total_time": 1.5788562297821045,
+    "frequency": {
+        "1": 41
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS2345: Argument of type 'number' is not assignable to parameter of type '[number, number]'."
+    ]
+}

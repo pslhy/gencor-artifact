@@ -1,0 +1,13 @@
+
+function extract_quotation(text1: string): any[] {
+    let pattern = /"([^"]*)"/g;
+    let matches = [...text1.matchAll(pattern)];
+    return matches.map(match => match[1]);
+}
+
+// <System Prompt>
+//     You are an expert in TypeScript programming. Solve the given problem by writing solution code in TypeScript. When answering, insert the solution code in a ```typescript...``` block.
+//     Do not include test cases or explanations as comments in the code.
+// 
+// < User Prompt >
+//     Write a function to extract values between quotation marks " " of the given string.

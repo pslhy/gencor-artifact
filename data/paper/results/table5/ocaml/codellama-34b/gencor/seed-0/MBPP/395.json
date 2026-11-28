@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0006482601165771484,
+    "tagcor_tag_check": 84,
+    "symkind_tag_check": 83,
+    "on_accept_time": 0.006885528564453125,
+    "call_tagcor": 67,
+    "check_after_gen_feed_time": 0.31595683097839355,
+    "check_after_gen_feed_count": 76,
+    "ummac_tag_check_time": 0.00037217140197753906,
+    "ummac_tag_check": 46,
+    "symbols_to_check_time": 0.003429412841796875,
+    "analyze_time": 0.12984561920166016,
+    "decoded": 66,
+    "tagcor_lsp_time": 0.11353898048400879,
+    "tagcor_lsp_used": 14,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 3.5071041584014893,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.4720344543457031,
+    "constrainer_time": 0.08467268943786621,
+    "attribute_memo_store_time": 0.0006644725799560547,
+    "attribute_memo_store_calls": 53,
+    "attribute_memo_load_time": 0.0018854141235351562,
+    "attribute_memo_load_calls": 115,
+    "total_time": 4.086787223815918,
+    "frequency": {
+        "1": 66
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/395.ml:12:5: This expression has type \"char option\"\nbut an expression was expected of type \"string option\"\nType \"char\" is not compatible with type \"string\""
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0003795623779296875,
+    "tagcor_tag_check": 64,
+    "symkind_tag_check": 64,
+    "on_accept_time": 0.0005946159362792969,
+    "call_tagcor": 39,
+    "check_after_gen_feed_time": 0.21694040298461914,
+    "check_after_gen_feed_count": 42,
+    "ummac_tag_check_time": 0.0002110004425048828,
+    "ummac_tag_check": 40,
+    "symbols_to_check_time": 0.0017113685607910156,
+    "analyze_time": 0.09435772895812988,
+    "decoded": 38,
+    "tagcor_lsp_time": 0.0923624038696289,
+    "tagcor_lsp_used": 12,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 0.9277050495147705,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.3202180862426758,
+    "constrainer_time": 0.07755875587463379,
+    "attribute_memo_store_time": 0.0004363059997558594,
+    "attribute_memo_store_calls": 38,
+    "attribute_memo_load_time": 0.0008492469787597656,
+    "attribute_memo_load_calls": 70,
+    "total_time": 1.3384294509887695,
+    "frequency": {
+        "1": 38
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/84.ml:4:8: The function \"sequence\" has type int -> int\nIt is applied to too many arguments"
+    ]
+}

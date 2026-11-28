@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0012874603271484375,
+    "tagcor_tag_check": 180,
+    "symkind_tag_check": 115,
+    "on_accept_time": 0.0009109973907470703,
+    "call_tagcor": 83,
+    "check_after_gen_feed_time": 0.2400813102722168,
+    "check_after_gen_feed_count": 94,
+    "ummac_tag_check_time": 0.0003762245178222656,
+    "ummac_tag_check": 82,
+    "symbols_to_check_time": 0.0041005611419677734,
+    "analyze_time": 0.18521952629089355,
+    "decoded": 65,
+    "tagcor_lsp_time": 0.18033146858215332,
+    "tagcor_lsp_used": 27,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 10,
+    "tagcor_reject": 10,
+    "llm_time": 1.6588501930236816,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.44449687004089355,
+    "constrainer_time": 0.11024308204650879,
+    "attribute_memo_store_time": 0.0004680156707763672,
+    "attribute_memo_store_calls": 41,
+    "attribute_memo_load_time": 0.0016598701477050781,
+    "attribute_memo_load_calls": 121,
+    "total_time": 2.236001491546631,
+    "frequency": {
+        "1": 63,
+        "2": 1,
+        "5": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/750.ml:0:0: The function \"add_tuple\" has type int list -> int * int -> int list\nIt is applied to too many arguments"
+    ]
+}

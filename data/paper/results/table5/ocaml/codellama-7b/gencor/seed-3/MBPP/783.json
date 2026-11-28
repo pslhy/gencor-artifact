@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0008349418640136719,
+    "tagcor_tag_check": 140,
+    "symkind_tag_check": 88,
+    "on_accept_time": 0.001001119613647461,
+    "call_tagcor": 48,
+    "check_after_gen_feed_time": 0.20291852951049805,
+    "check_after_gen_feed_count": 49,
+    "ummac_tag_check_time": 0.0002529621124267578,
+    "ummac_tag_check": 51,
+    "symbols_to_check_time": 0.002204418182373047,
+    "analyze_time": 0.14563298225402832,
+    "decoded": 47,
+    "tagcor_lsp_time": 0.14227581024169922,
+    "tagcor_lsp_used": 21,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 1.2219898700714111,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.360121488571167,
+    "constrainer_time": 0.11463451385498047,
+    "attribute_memo_store_time": 0.0004508495330810547,
+    "attribute_memo_store_calls": 40,
+    "attribute_memo_load_time": 0.0010538101196289062,
+    "attribute_memo_load_calls": 84,
+    "total_time": 1.7112388610839844,
+    "frequency": {
+        "1": 47
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/783.ml:4:16: The function \"max\" has type int -> int\nIt is applied to too many arguments"
+    ]
+}

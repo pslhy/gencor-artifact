@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0007257461547851562,
+    "tagcor_tag_check": 125,
+    "symkind_tag_check": 97,
+    "on_accept_time": 0.0008733272552490234,
+    "call_tagcor": 60,
+    "check_after_gen_feed_time": 0.2702457904815674,
+    "check_after_gen_feed_count": 64,
+    "ummac_tag_check_time": 0.0002872943878173828,
+    "ummac_tag_check": 63,
+    "symbols_to_check_time": 0.0024573802947998047,
+    "analyze_time": 0.12155318260192871,
+    "decoded": 59,
+    "tagcor_lsp_time": 0.11854791641235352,
+    "tagcor_lsp_used": 18,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 1.4802334308624268,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.40488171577453613,
+    "constrainer_time": 0.07490253448486328,
+    "attribute_memo_store_time": 0.0005679130554199219,
+    "attribute_memo_store_calls": 53,
+    "attribute_memo_load_time": 0.0012388229370117188,
+    "attribute_memo_load_calls": 107,
+    "total_time": 1.9812648296356201,
+    "frequency": {
+        "1": 59
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/46.ml:5:10: This expression has type \"'a -> 'a\"\nbut an expression was expected of type \"'a\"\nThe type variable \"'a\" occurs inside \"'a -> 'a\"\nHint: This function application is partial,\nmaybe some arguments are missing."
+    ]
+}

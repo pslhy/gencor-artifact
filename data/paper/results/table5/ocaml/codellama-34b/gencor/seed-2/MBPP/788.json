@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0006361007690429688,
+    "tagcor_tag_check": 96,
+    "symkind_tag_check": 60,
+    "on_accept_time": 0.0006253719329833984,
+    "call_tagcor": 46,
+    "check_after_gen_feed_time": 0.6707167625427246,
+    "check_after_gen_feed_count": 50,
+    "ummac_tag_check_time": 0.00017905235290527344,
+    "ummac_tag_check": 36,
+    "symbols_to_check_time": 0.0021779537200927734,
+    "analyze_time": 0.07761597633361816,
+    "decoded": 45,
+    "tagcor_lsp_time": 0.07592439651489258,
+    "tagcor_lsp_used": 9,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 2.3778042793273926,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.759002685546875,
+    "constrainer_time": 0.10802459716796875,
+    "attribute_memo_store_time": 0.00035190582275390625,
+    "attribute_memo_store_calls": 31,
+    "attribute_memo_load_time": 0.0009226799011230469,
+    "attribute_memo_load_calls": 74,
+    "total_time": 3.2590081691741943,
+    "frequency": {
+        "1": 45
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/788.ml:4:13: This expression should not be a list literal, the expected type is\n\"string * string * string\""
+    ]
+}

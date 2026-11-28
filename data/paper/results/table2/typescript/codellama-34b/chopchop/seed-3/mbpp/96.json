@@ -1,0 +1,35 @@
+{
+    "decoded": 398,
+    "llm_time": 26.940911531448364,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 63.207144021987915,
+    "constrainer_time": 0.0,
+    "total_time": 90.14805555343628,
+    "frequency": {
+        "1": 380,
+        "5": 2,
+        "2": 11,
+        "4": 3,
+        "6": 1,
+        "3": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": true,
+    "time_limit": 90,
+    "errors": [
+        "../tmp/tmpfb32auha.ts(274,1): error TS1005: '}' expected."
+    ],
+    "did_compile": false,
+    "llm_finished": false,
+    "num_tokens_guessed": 433,
+    "num_tokens_generated": 398,
+    "total_realizability_time": 63.207144021987915,
+    "lexing_time": 0.8692063850030536,
+    "parsing_time": 58.1170419150003,
+    "syntax_conversion_time": 1.172820574051002,
+    "type_constraint_time": 2.9799213011428947,
+    "nonempty_time": 0.05983293105964549,
+    "check_without_lex_parse_time": 4.2208957219845615
+}

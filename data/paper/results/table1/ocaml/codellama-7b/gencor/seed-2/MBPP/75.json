@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.4232485294342041,
+    "tagcor_tag_check": 5582,
+    "symkind_tag_check": 4819,
+    "on_accept_time": 0.2237856388092041,
+    "call_tagcor": 2152,
+    "check_after_gen_feed_time": 8.154296398162842,
+    "check_after_gen_feed_count": 2161,
+    "ummac_tag_check_time": 0.1211538314819336,
+    "ummac_tag_check": 3468,
+    "symbols_to_check_time": 0.7038440704345703,
+    "analyze_time": 24.764224529266357,
+    "decoded": 2075,
+    "tagcor_lsp_time": 24.621711492538452,
+    "tagcor_lsp_used": 739,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 42,
+    "tagcor_reject": 42,
+    "llm_time": 54.40569496154785,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 34.37152647972107,
+    "constrainer_time": 0.15251636505126953,
+    "attribute_memo_store_time": 0.024461746215820312,
+    "attribute_memo_store_calls": 1417,
+    "attribute_memo_load_time": 0.10289359092712402,
+    "attribute_memo_load_calls": 3546,
+    "total_time": 90.02410912513733,
+    "frequency": {
+        "1": 2058,
+        "2": 15,
+        "3": 3
+    },
+    "is_uv": false,
+    "is_synerr": true,
+    "is_err": true,
+    "is_timeout": true,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/75.ml:13:3217: Syntax error: \"operator\" expected."
+    ]
+}

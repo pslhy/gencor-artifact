@@ -1,0 +1,16 @@
+{
+  "prefix": "```typescript\n",
+  "postfix": "",
+  "prompt": "You are an expert in TypeScript programming. Solve the given problem by writing solution code in TypeScript. When answering, insert the solution code in a ```typescript...``` block.\nDo not include test cases or explanations as comments in the code.",
+  "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
+  "revision": "e5d64addd26a6a1db0f9b863abf6ee3141936807",
+  "seed": 2,
+  "checker_base": "sem_type",
+  "checker_flags": [],
+  "timeout": 90,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "repetition_penalty": 1.0,
+  "rejection_sampling": 1
+}

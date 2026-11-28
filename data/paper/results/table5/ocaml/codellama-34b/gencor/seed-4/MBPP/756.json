@@ -1,0 +1,37 @@
+{
+    "tagcor_tag_check_time": 4.029273986816406e-05,
+    "tagcor_tag_check": 8,
+    "symkind_tag_check": 7,
+    "on_accept_time": 0.0001385211944580078,
+    "call_tagcor": 210,
+    "check_after_gen_feed_time": 0.02745842933654785,
+    "check_after_gen_feed_count": 209,
+    "ummac_tag_check_time": 6.67572021484375e-06,
+    "ummac_tag_check": 1,
+    "symbols_to_check_time": 0.0039348602294921875,
+    "analyze_time": 0.0010309219360351562,
+    "decoded": 205,
+    "semantic_reject": 2,
+    "tagcor_reject": 4,
+    "llm_time": 10.988840103149414,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 70.42306351661682,
+    "constrainer_time": 0.07858753204345703,
+    "attribute_memo_store_time": 6.937980651855469e-05,
+    "attribute_memo_store_calls": 5,
+    "attribute_memo_load_time": 0.0036470890045166016,
+    "attribute_memo_load_calls": 210,
+    "total_time": 90.00046920776367,
+    "frequency": {
+        "1": 204,
+        "2": 2
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": true,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/756.ml:14:33: This expression has type \"int -> string\"\nbut an expression was expected of type \"string\"\nHint: This function application is partial,\nmaybe some arguments are missing."
+    ]
+}

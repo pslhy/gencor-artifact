@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 0.00011849403381347656,
+    "check_after_gen_feed_time": 0.639392614364624,
+    "symbols_to_check_time": 0.01476144790649414,
+    "type_api_time": 0.7053033681004308,
+    "type_api_count": 142,
+    "type_api_cache_hits": 67,
+    "type_frontier_time": 0.004930021183099598,
+    "type_frontier_count": 135,
+    "type_reachability_time": 0.0006874839309602976,
+    "type_reachability_count": 135,
+    "analyze_time": 0.7994766235351562,
+    "check_after_gen_feed_count": 91,
+    "decoded": 81,
+    "type_inspect_time": 0.23741507530212402,
+    "type_inspect_count": 63,
+    "type_active_time": 0.3826472759246826,
+    "type_active_count": 135,
+    "semantic_reject": 2,
+    "type_reduced_time": 0.0003342628479003906,
+    "type_reduced_count": 12,
+    "llm_time": 1.9779140949249268,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.4700872898101807,
+    "constrainer_time": 0.012465953826904297,
+    "attribute_memo_store_time": 0.0002052783966064453,
+    "attribute_memo_store_calls": 59,
+    "attribute_memo_load_time": 0.0008902549743652344,
+    "attribute_memo_load_calls": 191,
+    "total_time": 3.488097906112671,
+    "frequency": {
+        "1": 80,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS1534: This backreference refers to a group that does not exist. There are no capturing groups in this regular expression."
+    ]
+}

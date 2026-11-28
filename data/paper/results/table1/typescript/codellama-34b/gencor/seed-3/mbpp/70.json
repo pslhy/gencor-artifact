@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 1.621246337890625e-05,
+    "check_after_gen_feed_time": 0.05891084671020508,
+    "symbols_to_check_time": 0.1172633171081543,
+    "type_api_time": 0.1821085901465267,
+    "type_api_count": 22,
+    "type_api_cache_hits": 1577,
+    "type_frontier_time": 0.09087530727265403,
+    "type_frontier_count": 1581,
+    "type_reachability_time": 0.0035139567335136235,
+    "type_reachability_count": 1577,
+    "analyze_time": 1.4668810367584229,
+    "check_after_gen_feed_count": 1649,
+    "decoded": 1569,
+    "type_inspect_time": 0.06474471092224121,
+    "type_inspect_count": 2,
+    "type_active_time": 0.3661344051361084,
+    "type_active_count": 1581,
+    "semantic_reject": 42,
+    "llm_time": 87.53629946708679,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.8582632541656494,
+    "constrainer_time": 0.015032768249511719,
+    "attribute_memo_store_time": 3.528594970703125e-05,
+    "attribute_memo_store_calls": 10,
+    "attribute_memo_load_time": 0.007439613342285156,
+    "attribute_memo_load_calls": 1619,
+    "total_time": 90.02582812309265,
+    "frequency": {
+        "1": 1563,
+        "2": 6,
+        "16": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": true,
+    "time_limit": 90,
+    "errors": [
+        "TS2355: A function whose declared type is neither 'undefined', 'void', nor 'any' must return a value.",
+        "TS2551: Property 'lengt' does not exist on type 'number[][]'. Did you mean 'length'?"
+    ]
+}

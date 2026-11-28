@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0010445117950439453,
+    "tagcor_tag_check": 146,
+    "symkind_tag_check": 100,
+    "on_accept_time": 0.0007314682006835938,
+    "call_tagcor": 64,
+    "check_after_gen_feed_time": 0.22421646118164062,
+    "check_after_gen_feed_count": 69,
+    "ummac_tag_check_time": 0.00035262107849121094,
+    "ummac_tag_check": 74,
+    "symbols_to_check_time": 0.003327608108520508,
+    "analyze_time": 0.1256868839263916,
+    "decoded": 63,
+    "tagcor_lsp_time": 0.12252974510192871,
+    "tagcor_lsp_used": 18,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 3.3230738639831543,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.36468982696533203,
+    "constrainer_time": 0.07535815238952637,
+    "attribute_memo_store_time": 0.0004646778106689453,
+    "attribute_memo_store_calls": 41,
+    "attribute_memo_load_time": 0.001302957534790039,
+    "attribute_memo_load_calls": 100,
+    "total_time": 3.7820773124694824,
+    "frequency": {
+        "1": 63
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/244.ml:3:16: The function \"int_of_float\" has type float -> int\nIt is applied to too many arguments"
+    ]
+}

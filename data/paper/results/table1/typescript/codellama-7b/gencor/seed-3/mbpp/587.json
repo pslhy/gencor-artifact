@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 4.649162292480469e-05,
+    "check_after_gen_feed_time": 0.12122297286987305,
+    "symbols_to_check_time": 0.0054361820220947266,
+    "type_api_time": 0.21474871487589553,
+    "type_api_count": 33,
+    "type_api_cache_hits": 19,
+    "type_frontier_time": 0.0004386187647469342,
+    "type_frontier_count": 21,
+    "type_reachability_time": 0.00013287225738167763,
+    "type_reachability_count": 21,
+    "analyze_time": 0.2959740161895752,
+    "check_after_gen_feed_count": 37,
+    "decoded": 31,
+    "type_inspect_time": 0.09760046005249023,
+    "type_inspect_count": 16,
+    "type_active_time": 0.08583402633666992,
+    "type_active_count": 21,
+    "type_reduced_time": 0.013570547103881836,
+    "type_reduced_count": 3,
+    "type_value_prefix_time": 0.008156776428222656,
+    "type_value_prefix_count": 6,
+    "llm_time": 0.7519745826721191,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.4283909797668457,
+    "constrainer_time": 0.012186527252197266,
+    "attribute_memo_store_time": 9.179115295410156e-05,
+    "attribute_memo_store_calls": 26,
+    "attribute_memo_load_time": 0.00032210350036621094,
+    "attribute_memo_load_calls": 73,
+    "total_time": 1.2025787830352783,
+    "frequency": {
+        "1": 31
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS2839: This condition will always return 'true' since JavaScript compares objects by reference, not value."
+    ]
+}

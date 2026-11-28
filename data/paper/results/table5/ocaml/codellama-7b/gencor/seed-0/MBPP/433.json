@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.0015325546264648438,
+    "tagcor_tag_check": 188,
+    "symkind_tag_check": 130,
+    "on_accept_time": 0.0013725757598876953,
+    "call_tagcor": 134,
+    "check_after_gen_feed_time": 0.4507606029510498,
+    "check_after_gen_feed_count": 149,
+    "ummac_tag_check_time": 0.000537872314453125,
+    "ummac_tag_check": 96,
+    "symbols_to_check_time": 0.0061686038970947266,
+    "analyze_time": 0.24892044067382812,
+    "decoded": 120,
+    "tagcor_lsp_time": 0.24151086807250977,
+    "tagcor_lsp_used": 39,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 6,
+    "tagcor_reject": 6,
+    "llm_time": 3.078761100769043,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7337057590484619,
+    "constrainer_time": 0.09600567817687988,
+    "attribute_memo_store_time": 0.0008909702301025391,
+    "attribute_memo_store_calls": 78,
+    "attribute_memo_load_time": 0.0029349327087402344,
+    "attribute_memo_load_calls": 209,
+    "total_time": 3.948382616043091,
+    "frequency": {
+        "1": 117,
+        "2": 3
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/433.ml:0:0: The function \"check_greater\" has type int list -> int -> bool\nIt is applied to too many arguments"
+    ]
+}

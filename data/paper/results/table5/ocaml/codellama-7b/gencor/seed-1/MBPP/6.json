@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0015587806701660156,
+    "tagcor_tag_check": 146,
+    "symkind_tag_check": 113,
+    "on_accept_time": 0.001390218734741211,
+    "call_tagcor": 88,
+    "check_after_gen_feed_time": 0.32746267318725586,
+    "check_after_gen_feed_count": 94,
+    "ummac_tag_check_time": 0.0004832744598388672,
+    "ummac_tag_check": 77,
+    "symbols_to_check_time": 0.005445957183837891,
+    "analyze_time": 0.19361448287963867,
+    "decoded": 87,
+    "tagcor_lsp_time": 0.18818402290344238,
+    "tagcor_lsp_used": 29,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 2.2571589946746826,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.5492658615112305,
+    "constrainer_time": 0.09562325477600098,
+    "attribute_memo_store_time": 0.0008299350738525391,
+    "attribute_memo_store_calls": 69,
+    "attribute_memo_load_time": 0.0022399425506591797,
+    "attribute_memo_load_calls": 145,
+    "total_time": 2.9318461418151855,
+    "frequency": {
+        "1": 87
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/6.ml:6:9: The value \"diff\" is not an instance variable"
+    ]
+}

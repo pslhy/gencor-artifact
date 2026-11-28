@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.002971172332763672,
+    "tagcor_tag_check": 337,
+    "on_accept_time": 0.0800943374633789,
+    "call_tagcor": 198,
+    "check_after_gen_feed_time": 2.136448860168457,
+    "check_after_gen_feed_count": 202,
+    "symbols_to_check_time": 0.006178855895996094,
+    "analyze_time": 0.3940713405609131,
+    "decoded": 197,
+    "ummac_tag_check_time": 0.0007128715515136719,
+    "ummac_tag_check": 142,
+    "tagcor_lsp_time": 0.30921459197998047,
+    "tagcor_lsp_used": 64,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "tagcor_add_to_be_open": 6,
+    "ummac_module_status_time": 0.045685768127441406,
+    "ummac_module_status_check": 9,
+    "ummac_member_names_time": 0.11434650421142578,
+    "ummac_member_names_check": 3,
+    "llm_time": 5.101257801055908,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 2.6633331775665283,
+    "constrainer_time": 0.13971209526062012,
+    "attribute_memo_store_time": 0.002192974090576172,
+    "attribute_memo_store_calls": 188,
+    "attribute_memo_load_time": 0.0043222904205322266,
+    "attribute_memo_load_calls": 349,
+    "total_time": 7.970175504684448,
+    "frequency": {
+        "1": 197
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "BigCodeBench/147.py:15:9: `global results` is unused: name is never assigned in scope"
+    ]
+}

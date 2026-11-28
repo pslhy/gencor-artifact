@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0010955333709716797,
+    "tagcor_tag_check": 162,
+    "symkind_tag_check": 122,
+    "on_accept_time": 0.0012054443359375,
+    "call_tagcor": 66,
+    "check_after_gen_feed_time": 0.33177638053894043,
+    "check_after_gen_feed_count": 74,
+    "ummac_tag_check_time": 0.0003991127014160156,
+    "ummac_tag_check": 68,
+    "symbols_to_check_time": 0.003221750259399414,
+    "analyze_time": 0.12042999267578125,
+    "decoded": 65,
+    "tagcor_lsp_time": 0.11733388900756836,
+    "tagcor_lsp_used": 17,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 1.6031055450439453,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.46677088737487793,
+    "constrainer_time": 0.14560532569885254,
+    "attribute_memo_store_time": 0.000640869140625,
+    "attribute_memo_store_calls": 63,
+    "attribute_memo_load_time": 0.0014195442199707031,
+    "attribute_memo_load_calls": 125,
+    "total_time": 2.2343380451202393,
+    "frequency": {
+        "1": 65
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/579.ml:4:20: Variable \"i\" is bound several times in this matching"
+    ]
+}

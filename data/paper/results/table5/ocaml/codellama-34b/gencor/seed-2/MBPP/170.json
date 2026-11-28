@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0013225078582763672,
+    "tagcor_tag_check": 184,
+    "symkind_tag_check": 125,
+    "on_accept_time": 0.0012557506561279297,
+    "call_tagcor": 87,
+    "check_after_gen_feed_time": 0.4341304302215576,
+    "check_after_gen_feed_count": 97,
+    "ummac_tag_check_time": 0.0004367828369140625,
+    "ummac_tag_check": 82,
+    "symbols_to_check_time": 0.004263877868652344,
+    "analyze_time": 0.1985182762145996,
+    "decoded": 86,
+    "tagcor_lsp_time": 0.1932218074798584,
+    "tagcor_lsp_used": 29,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 4.605429649353027,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.6547071933746338,
+    "constrainer_time": 0.10816717147827148,
+    "attribute_memo_store_time": 0.0007741451263427734,
+    "attribute_memo_store_calls": 68,
+    "attribute_memo_load_time": 0.0020258426666259766,
+    "attribute_memo_load_calls": 152,
+    "total_time": 5.398456573486328,
+    "frequency": {
+        "1": 86
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/170.ml:8:22: This expression has type \"int\" but an expression was expected of type\n\"unit\"\nbecause it is in the result of a conditional with no else branch"
+    ]
+}

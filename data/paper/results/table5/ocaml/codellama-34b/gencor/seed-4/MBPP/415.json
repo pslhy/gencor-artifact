@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0011410713195800781,
+    "tagcor_tag_check": 162,
+    "symkind_tag_check": 134,
+    "on_accept_time": 0.002906322479248047,
+    "call_tagcor": 124,
+    "check_after_gen_feed_time": 0.5024011135101318,
+    "check_after_gen_feed_count": 134,
+    "ummac_tag_check_time": 0.0005228519439697266,
+    "ummac_tag_check": 86,
+    "symbols_to_check_time": 0.0047054290771484375,
+    "analyze_time": 0.18847250938415527,
+    "decoded": 123,
+    "tagcor_lsp_time": 0.17843317985534668,
+    "tagcor_lsp_used": 25,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 6.526540279388428,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7219066619873047,
+    "constrainer_time": 0.09070920944213867,
+    "attribute_memo_store_time": 0.0010364055633544922,
+    "attribute_memo_store_calls": 85,
+    "attribute_memo_load_time": 0.0027289390563964844,
+    "attribute_memo_load_calls": 204,
+    "total_time": 7.377904415130615,
+    "frequency": {
+        "1": 123
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/415.ml:10:18: The function \"max_Product\" has type int list -> int * int\nIt is applied to too many arguments"
+    ]
+}

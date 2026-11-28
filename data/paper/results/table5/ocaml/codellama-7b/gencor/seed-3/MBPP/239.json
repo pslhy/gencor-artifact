@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0044689178466796875,
+    "tagcor_tag_check": 434,
+    "symkind_tag_check": 314,
+    "on_accept_time": 0.0029485225677490234,
+    "call_tagcor": 243,
+    "check_after_gen_feed_time": 0.678626537322998,
+    "check_after_gen_feed_count": 259,
+    "ummac_tag_check_time": 0.001497030258178711,
+    "ummac_tag_check": 236,
+    "symbols_to_check_time": 0.01313161849975586,
+    "analyze_time": 0.3712575435638428,
+    "decoded": 242,
+    "tagcor_lsp_time": 0.36040663719177246,
+    "tagcor_lsp_used": 58,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 5.893667697906494,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.1072947978973389,
+    "constrainer_time": 0.09436249732971191,
+    "attribute_memo_store_time": 0.0017044544219970703,
+    "attribute_memo_store_calls": 155,
+    "attribute_memo_load_time": 0.004765748977661133,
+    "attribute_memo_load_calls": 382,
+    "total_time": 7.1702635288238525,
+    "frequency": {
+        "1": 242
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/239.ml:18:7: The value \"sequences\" is not an instance variable"
+    ]
+}

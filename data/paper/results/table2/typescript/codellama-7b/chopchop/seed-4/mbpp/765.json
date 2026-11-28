@@ -1,0 +1,33 @@
+{
+    "decoded": 304,
+    "llm_time": 9.97296404838562,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 80.07662320137024,
+    "constrainer_time": 0.0,
+    "total_time": 90.04958724975586,
+    "frequency": {
+        "1": 292,
+        "2": 8,
+        "3": 3,
+        "4": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": true,
+    "time_limit": 90,
+    "errors": [
+        "../tmp/tmpegaav0ku.ts(25,63): error TS1109: Expression expected."
+    ],
+    "did_compile": false,
+    "llm_finished": false,
+    "num_tokens_guessed": 321,
+    "num_tokens_generated": 304,
+    "total_realizability_time": 80.07662320137024,
+    "lexing_time": 0.8490018268494168,
+    "parsing_time": 72.84963187716494,
+    "syntax_conversion_time": 1.586989658913808,
+    "type_constraint_time": 4.68665416391741,
+    "nonempty_time": 0.09955590905155987,
+    "check_without_lex_parse_time": 6.377989497355884
+}

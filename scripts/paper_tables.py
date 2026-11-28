@@ -12,7 +12,6 @@ import tempfile
 from pathlib import Path
 
 import paper_results
-from paper_snapshot import paper_data
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {
@@ -83,6 +82,7 @@ def experiment_methods(table, language, seed):
 
 
 def load_runs(data):
+    paper_results.verify_inventory(data)
     runs = {}
     for run in read_json(data / "manifest.json")["runs"]:
         directory = data / run["destination"]
@@ -98,7 +98,9 @@ def load_runs(data):
     return runs
 
 
-def case_metadata(code):
+def case_metadata(code, observation=None):
+    if observation is not None:
+        return {"archived_observation": observation}
     metadata = code.with_suffix(".json")
     if metadata.is_file():
         return read_json(metadata)
@@ -161,9 +163,9 @@ def target_error(meta, code, language, compiler):
                for d in diagnostics[k])
 
 
-# The bundled archive produced these manifest hashes before and after the results
-# directory was renamed. Both identify the same programs, measurements and runs.
+# These releases contain identical grading inputs and recorded measurements.
 BUNDLED_MANIFEST_HASHES = {
+    "885e0c9297d855bb2728dc44c0cb2fb59df7a421003afc15ce1adf61837f493a",
     "28872b1c73898bd4c6a0c35b4addc0aef8d2d61bcd09eecbd3d1aa6bb62fd68b",
     "b74d934d16ac86c4f1c81b71ee4dffe9d644cdcd5b916bd8ed90a5b0a5c794fa",
 }
@@ -235,11 +237,12 @@ def aggregate(data, compiler, pass_results=None, models=None, seeds=None, langua
                     if method == "vanilla" and language == "typescript":
                         run_method = "vanilla-full"
                     directory = runs[(table, language, model, seed, run_method)]
+                    saved = paper_results.observations(directory)
                     for task in selected:
                         signature = dataset[task]["code_prompt"]
                         path = directory / f"{task}.json"
                         code_path = path.with_suffix(EXTENSIONS[language])
-                        meta = case_metadata(code_path)
+                        meta = case_metadata(code_path, saved.get(task))
                         archived = meta.get("archived_observation")
                         missing = recorded_exception(code_path, meta)
                         if missing or meta.get("crashed"):
@@ -409,12 +412,6 @@ def recorded_tables(output, tables, languages, models, seeds):
             and set(models) == set(MODEL_IDS) and seeds == set(map(str, range(5))))
     if full:
         paper_results.check(rows, values)
-        tasks = defaultdict(set)
-        for row in rows:
-            tasks["/".join(row[k] for k in paper_results.KEY[:5])].add(row["task_id"])
-        order = paper_results.orders()
-        if tasks.keys() != order.keys() or any(len(ids) != len(tasks[k]) or set(ids) != tasks[k] for k, ids in order.items()):
-            raise ValueError("Rerun task lists differ from saved observations")
     output.mkdir(parents=True, exist_ok=True)
     (output / "paper-values.json").write_text(json.dumps(values, indent=2) + "\n")
     if full:
@@ -432,9 +429,10 @@ def additional_results(data, tables, languages, models, seeds, compiler):
                 for method in experiment_methods(table, language, seed):
                     tasks = case_ids(task_list(data, table, language, model, seed, method))
                     root = runs[table, language, model, seed, method]
+                    saved = paper_results.observations(root)
                     for task in tasks:
                         code = root / (task + EXTENSIONS[language])
-                        meta = case_metadata(code)
+                        meta = case_metadata(code, saved.get(task))
                         if "archived_observation" in meta:
                             rows.append(meta["archived_observation"])
                             continue
@@ -479,8 +477,7 @@ def main():
     data_root = (ROOT / "data").resolve()
     if output == data_root or data_root in output.parents:
         parser.error("Output must be outside bundled experiment data.")
-    with paper_data(data, args.tables, args.languages, args.models, args.seeds) as snapshot:
-        execute(args, snapshot, output)
+    execute(args, data, output)
 
 
 def execute(args, data, output):

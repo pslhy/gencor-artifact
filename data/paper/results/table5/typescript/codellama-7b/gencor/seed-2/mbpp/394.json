@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 3.790855407714844e-05,
+    "check_after_gen_feed_time": 0.08595657348632812,
+    "symbols_to_check_time": 0.003976583480834961,
+    "type_api_time": 0.28132067900151014,
+    "type_api_count": 37,
+    "type_api_cache_hits": 26,
+    "type_frontier_time": 0.0018499279976822436,
+    "type_frontier_count": 36,
+    "type_reachability_time": 0.00013244799265521578,
+    "type_reachability_count": 22,
+    "analyze_time": 0.32393860816955566,
+    "check_after_gen_feed_count": 29,
+    "decoded": 21,
+    "type_inspect_time": 0.08680462837219238,
+    "type_inspect_count": 12,
+    "type_active_time": 0.11019539833068848,
+    "type_active_count": 36,
+    "type_reduced_time": 6.318092346191406e-05,
+    "type_reduced_count": 2,
+    "semantic_reject": 6,
+    "llm_time": 0.5310807228088379,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.4178955554962158,
+    "constrainer_time": 0.012802600860595703,
+    "attribute_memo_store_time": 6.794929504394531e-05,
+    "attribute_memo_store_calls": 20,
+    "attribute_memo_load_time": 0.00025153160095214844,
+    "attribute_memo_load_calls": 59,
+    "total_time": 0.9703075885772705,
+    "frequency": {
+        "1": 20,
+        "4": 1
+    },
+    "is_uv": true,
+    "is_synerr": false,
+    "is_err": false,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS2593: Cannot find name 'test'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha` and then add 'jest' or 'mocha' to the types field in your tsconfig."
+    ]
+}

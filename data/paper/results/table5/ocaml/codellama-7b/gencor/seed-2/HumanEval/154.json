@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.004729747772216797,
+    "tagcor_tag_check": 410,
+    "symkind_tag_check": 2098,
+    "on_accept_time": 0.033386945724487305,
+    "call_tagcor": 328,
+    "check_after_gen_feed_time": 1.0706956386566162,
+    "check_after_gen_feed_count": 353,
+    "ummac_tag_check_time": 0.0020279884338378906,
+    "ummac_tag_check": 244,
+    "symbols_to_check_time": 0.02983236312866211,
+    "analyze_time": 0.536705493927002,
+    "decoded": 327,
+    "tagcor_lsp_time": 0.4572131633758545,
+    "tagcor_lsp_used": 61,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 1.4781951904296875e-05,
+    "ummac_module_status_check": 6,
+    "ummac_member_names_time": 0.016547203063964844,
+    "ummac_member_names_check": 6,
+    "llm_time": 8.821485042572021,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.7573375701904297,
+    "constrainer_time": 0.09853458404541016,
+    "attribute_memo_store_time": 0.0030574798583984375,
+    "attribute_memo_store_calls": 222,
+    "attribute_memo_load_time": 0.009140968322753906,
+    "attribute_memo_load_calls": 532,
+    "total_time": 10.807247161865234,
+    "frequency": {
+        "1": 327
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/154.ml:11:15: The function \"String.contains_from\" has type\nstring -> int -> char -> bool\nIt is applied to too many arguments"
+    ]
+}

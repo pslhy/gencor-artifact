@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.003040313720703125,
+    "tagcor_tag_check": 391,
+    "symkind_tag_check": 245,
+    "on_accept_time": 0.0027780532836914062,
+    "call_tagcor": 201,
+    "check_after_gen_feed_time": 1.2560603618621826,
+    "check_after_gen_feed_count": 217,
+    "ummac_tag_check_time": 0.0009186267852783203,
+    "ummac_tag_check": 170,
+    "symbols_to_check_time": 0.00894927978515625,
+    "analyze_time": 0.33955907821655273,
+    "decoded": 200,
+    "tagcor_lsp_time": 0.33100414276123047,
+    "tagcor_lsp_used": 47,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 4.908560752868652,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.6416544914245605,
+    "constrainer_time": 0.12118840217590332,
+    "attribute_memo_store_time": 0.0017027854919433594,
+    "attribute_memo_store_calls": 159,
+    "attribute_memo_load_time": 0.004183530807495117,
+    "attribute_memo_load_calls": 346,
+    "total_time": 6.731724977493286,
+    "frequency": {
+        "1": 200
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/108.ml:6:45: This expression has type \"'a list\"\nbut an expression was expected of type \"'a list list\"\nThe type variable \"'a\" occurs inside \"'a list\""
+    ]
+}

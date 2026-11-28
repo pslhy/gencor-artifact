@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0006859302520751953,
+    "tagcor_tag_check": 114,
+    "symkind_tag_check": 84,
+    "on_accept_time": 0.0007958412170410156,
+    "call_tagcor": 62,
+    "check_after_gen_feed_time": 0.2886312007904053,
+    "check_after_gen_feed_count": 75,
+    "ummac_tag_check_time": 0.00023412704467773438,
+    "ummac_tag_check": 56,
+    "symbols_to_check_time": 0.0024590492248535156,
+    "analyze_time": 0.11872673034667969,
+    "decoded": 61,
+    "tagcor_lsp_time": 0.11588931083679199,
+    "tagcor_lsp_used": 16,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 1.4722380638122559,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.42086338996887207,
+    "constrainer_time": 0.07780909538269043,
+    "attribute_memo_store_time": 0.0005788803100585938,
+    "attribute_memo_store_calls": 51,
+    "attribute_memo_load_time": 0.0014491081237792969,
+    "attribute_memo_load_calls": 115,
+    "total_time": 1.9891138076782227,
+    "frequency": {
+        "1": 61
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/732.ml:5:7: This pattern matches values of type \"'a list\"\nbut a pattern was expected which matches values of type \"string\""
+    ]
+}

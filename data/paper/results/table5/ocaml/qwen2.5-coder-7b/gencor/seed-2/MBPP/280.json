@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0006787776947021484,
+    "tagcor_tag_check": 110,
+    "symkind_tag_check": 88,
+    "on_accept_time": 0.0007331371307373047,
+    "call_tagcor": 64,
+    "check_after_gen_feed_time": 0.3556489944458008,
+    "check_after_gen_feed_count": 74,
+    "ummac_tag_check_time": 0.0003402233123779297,
+    "ummac_tag_check": 57,
+    "symbols_to_check_time": 0.002637147903442383,
+    "analyze_time": 0.1182546615600586,
+    "decoded": 63,
+    "tagcor_lsp_time": 0.11521458625793457,
+    "tagcor_lsp_used": 17,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 1.6243646144866943,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.48754048347473145,
+    "constrainer_time": 0.10234832763671875,
+    "attribute_memo_store_time": 0.0006177425384521484,
+    "attribute_memo_store_calls": 58,
+    "attribute_memo_load_time": 0.0012705326080322266,
+    "attribute_memo_load_calls": 116,
+    "total_time": 2.2359447479248047,
+    "frequency": {
+        "1": 63
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/280.ml:8:18: The function \"find_index\" has type int -> bool * int\nIt is applied to too many arguments"
+    ]
+}

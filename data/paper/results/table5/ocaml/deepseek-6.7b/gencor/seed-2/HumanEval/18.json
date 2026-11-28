@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.001996755599975586,
+    "tagcor_tag_check": 243,
+    "symkind_tag_check": 699,
+    "on_accept_time": 0.011569499969482422,
+    "call_tagcor": 131,
+    "check_after_gen_feed_time": 0.3935544490814209,
+    "check_after_gen_feed_count": 141,
+    "ummac_tag_check_time": 0.0007965564727783203,
+    "ummac_tag_check": 137,
+    "symbols_to_check_time": 0.008431196212768555,
+    "analyze_time": 0.2327735424041748,
+    "decoded": 130,
+    "tagcor_lsp_time": 0.20021724700927734,
+    "tagcor_lsp_used": 30,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 8.58306884765625e-06,
+    "ummac_module_status_check": 4,
+    "ummac_member_names_time": 0.009073257446289062,
+    "ummac_member_names_check": 4,
+    "llm_time": 3.461737632751465,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.6684191226959229,
+    "constrainer_time": 0.09481120109558105,
+    "attribute_memo_store_time": 0.0009546279907226562,
+    "attribute_memo_store_calls": 83,
+    "attribute_memo_load_time": 0.002717733383178711,
+    "attribute_memo_load_calls": 206,
+    "total_time": 4.266686677932739,
+    "frequency": {
+        "1": 130
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/18.ml:10:23: The function \"String.index\" has type string -> char -> int\nIt is applied to too many arguments"
+    ]
+}

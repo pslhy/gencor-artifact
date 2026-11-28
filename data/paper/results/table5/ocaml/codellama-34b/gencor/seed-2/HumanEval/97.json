@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.001577615737915039,
+    "tagcor_tag_check": 211,
+    "symkind_tag_check": 149,
+    "on_accept_time": 0.0016117095947265625,
+    "call_tagcor": 95,
+    "check_after_gen_feed_time": 0.42174482345581055,
+    "check_after_gen_feed_count": 107,
+    "ummac_tag_check_time": 0.0004734992980957031,
+    "ummac_tag_check": 99,
+    "symbols_to_check_time": 0.0047054290771484375,
+    "analyze_time": 0.27150392532348633,
+    "decoded": 94,
+    "tagcor_lsp_time": 0.26441335678100586,
+    "tagcor_lsp_used": 40,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 5.038655042648315,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7195372581481934,
+    "constrainer_time": 0.4957306385040283,
+    "attribute_memo_store_time": 0.0010149478912353516,
+    "attribute_memo_store_calls": 87,
+    "attribute_memo_load_time": 0.0023789405822753906,
+    "attribute_memo_load_calls": 173,
+    "total_time": 6.285738229751587,
+    "frequency": {
+        "1": 94
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/97.ml:9:14: The function \"inner\" has type int -> int -> int\nIt is applied to too many arguments"
+    ]
+}

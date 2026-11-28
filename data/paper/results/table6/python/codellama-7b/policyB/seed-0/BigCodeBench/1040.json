@@ -1,0 +1,43 @@
+{
+    "tagcor_tag_check_time": 0.007395505905151367,
+    "tagcor_tag_check": 659,
+    "on_accept_time": 0.1826491355895996,
+    "call_tagcor": 493,
+    "check_after_gen_feed_time": 3.3425464630126953,
+    "check_after_gen_feed_count": 502,
+    "symbols_to_check_time": 0.015124797821044922,
+    "analyze_time": 0.7048854827880859,
+    "decoded": 492,
+    "ummac_tag_check_time": 0.0020270347595214844,
+    "ummac_tag_check": 322,
+    "tagcor_lsp_time": 0.6748991012573242,
+    "tagcor_lsp_used": 116,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "tagcor_add_to_be_open": 13,
+    "ummac_module_status_time": 0.12900614738464355,
+    "ummac_module_status_check": 24,
+    "ummac_member_names_time": 0.0738067626953125,
+    "ummac_member_names_check": 7,
+    "llm_time": 11.56797480583191,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 4.3465187549591064,
+    "constrainer_time": 0.2548041343688965,
+    "attribute_memo_store_time": 0.004200935363769531,
+    "attribute_memo_store_calls": 353,
+    "attribute_memo_load_time": 0.009567022323608398,
+    "attribute_memo_load_calls": 783,
+    "total_time": 16.338696241378784,
+    "frequency": {
+        "1": 492
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "BigCodeBench/1040.py:12:53: local variable 'socket' defined in enclosing scope on line 3 referenced before assignment",
+        "BigCodeBench/1040.py:35:17: import 'socket' from line 3 shadowed by loop variable"
+    ]
+}

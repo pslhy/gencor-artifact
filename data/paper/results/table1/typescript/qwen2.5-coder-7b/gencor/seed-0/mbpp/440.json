@@ -1,0 +1,43 @@
+{
+    "on_accept_time": 0.0001633167266845703,
+    "check_after_gen_feed_time": 0.5274946689605713,
+    "symbols_to_check_time": 0.03913712501525879,
+    "type_api_time": 1.0481318540405482,
+    "type_api_count": 179,
+    "type_api_cache_hits": 86,
+    "type_frontier_time": 0.005376995890401304,
+    "type_frontier_count": 179,
+    "type_reachability_time": 0.007433728955220431,
+    "type_reachability_count": 174,
+    "analyze_time": 1.2372102737426758,
+    "check_after_gen_feed_count": 129,
+    "decoded": 111,
+    "type_inspect_time": 0.24146127700805664,
+    "type_inspect_count": 71,
+    "type_active_time": 0.7150037288665771,
+    "type_active_count": 177,
+    "type_reduced_time": 0.08278751373291016,
+    "type_reduced_count": 22,
+    "semantic_reject": 3,
+    "llm_time": 2.7299509048461914,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.8268680572509766,
+    "constrainer_time": 0.020020008087158203,
+    "attribute_memo_store_time": 0.00037026405334472656,
+    "attribute_memo_store_calls": 106,
+    "attribute_memo_load_time": 0.0011513233184814453,
+    "attribute_memo_load_calls": 295,
+    "total_time": 4.6183881759643555,
+    "frequency": {
+        "1": 109,
+        "2": 2
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "TS18048: 'startIndex' is possibly 'undefined'."
+    ]
+}

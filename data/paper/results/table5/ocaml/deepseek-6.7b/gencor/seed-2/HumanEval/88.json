@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0010335445404052734,
+    "tagcor_tag_check": 146,
+    "symkind_tag_check": 500,
+    "on_accept_time": 0.014449834823608398,
+    "call_tagcor": 92,
+    "check_after_gen_feed_time": 0.4740161895751953,
+    "check_after_gen_feed_count": 107,
+    "ummac_tag_check_time": 0.0005488395690917969,
+    "ummac_tag_check": 86,
+    "symbols_to_check_time": 0.005548954010009766,
+    "analyze_time": 0.21493315696716309,
+    "decoded": 91,
+    "tagcor_lsp_time": 0.16245675086975098,
+    "tagcor_lsp_used": 23,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 1.0728836059570312e-05,
+    "ummac_module_status_check": 5,
+    "ummac_member_names_time": 0.01578545570373535,
+    "ummac_member_names_check": 5,
+    "llm_time": 2.2523555755615234,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7268097400665283,
+    "constrainer_time": 0.0880591869354248,
+    "attribute_memo_store_time": 0.0010018348693847656,
+    "attribute_memo_store_calls": 87,
+    "attribute_memo_load_time": 0.0022771358489990234,
+    "attribute_memo_load_calls": 172,
+    "total_time": 3.097909450531006,
+    "frequency": {
+        "1": 91
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "HumanEval/88.ml:8:31: The function applied to this argument has type 'a list -> 'a list\nThis argument cannot be applied with label \"~compare\""
+    ]
+}

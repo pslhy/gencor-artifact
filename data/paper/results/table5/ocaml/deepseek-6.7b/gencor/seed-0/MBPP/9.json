@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0017094612121582031,
+    "tagcor_tag_check": 212,
+    "symkind_tag_check": 558,
+    "on_accept_time": 0.010993719100952148,
+    "call_tagcor": 102,
+    "check_after_gen_feed_time": 0.40010571479797363,
+    "check_after_gen_feed_count": 113,
+    "ummac_tag_check_time": 0.0005993843078613281,
+    "ummac_tag_check": 107,
+    "symbols_to_check_time": 0.006682872772216797,
+    "analyze_time": 0.2717928886413574,
+    "decoded": 101,
+    "tagcor_lsp_time": 0.23941707611083984,
+    "tagcor_lsp_used": 39,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 7.3909759521484375e-06,
+    "ummac_module_status_check": 4,
+    "ummac_member_names_time": 0.009100914001464844,
+    "ummac_member_names_check": 4,
+    "llm_time": 2.4498417377471924,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.7077128887176514,
+    "constrainer_time": 0.07817411422729492,
+    "attribute_memo_store_time": 0.0010063648223876953,
+    "attribute_memo_store_calls": 87,
+    "attribute_memo_load_time": 0.0024302005767822266,
+    "attribute_memo_load_calls": 179,
+    "total_time": 3.266577959060669,
+    "frequency": {
+        "1": 101
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/9.ml:10:13: The value \"temp\" is not an instance variable"
+    ]
+}

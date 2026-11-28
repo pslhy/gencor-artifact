@@ -1,0 +1,4 @@
+experiment,language,model,method,seed,task_id,target_error,passed,timed_seconds,timed_tokens,analysis_seconds,false_rejection,timeout,program_sha256,grade_skip
+main,python,deepseek-6.7b,repair,1,BigCodeBench/509,0,0,23.807798624038696,298,,,,6c137f93f20bd94e1038cfe751e0e5b2364db9eaf799aea1d2e0164c90815b2e,
+main,python,deepseek-6.7b,repair,1,BigCodeBench/879,0,1,17.137588024139404,333,,,,c45e068df0365eb4653d56d22ea620b641b7fba28521e31eb7a4a3732801e37f,
+main,python,deepseek-6.7b,repair,1,BigCodeBench/1004,1,0,,,,,,147c8a51818622a010a2e6c924d0c76606dc959b4c916c71e1db48f256d00e3c,generation_failure

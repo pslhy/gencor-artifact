@@ -1,0 +1,10 @@
+
+function are_equivalent(num1: number, num2: number): boolean {
+  const divisors1 = num1.toString().split('').map(Number).map(x => x.toString()).map(v => Math.sqrt(v.slice(0, v.length / 2) + '.' + v.slice(v.length / 2 + 1) + ''  + v.slice(v.length / 2 + 1) + '.' + v.slice(v.length / 2 + 1, v.length / 2 + 2) + '.' + v.slice(v. length / 2 + 2, v.length / 2 + 3) + '.' + v.slice(v.length / 2 + 3, v.length / 2 + 4) + ''.replace(/0{4,}/, '.'  + v.slice(v.length / 2 + 4, v.length / 2 + 5) + '.' + v.slice(v.length / 2 + 5, v.length / 2 + 6) + ''.replace(/0{4,}/, '' + v.slice(v.length / 2 + 6, v.length / 2 + 7) + ''.replace(/0+/, '')) + ''.replace(/0+/, '').replace('', '').replace('', '').replace('', '') + ''.slice(v.length / 2 + 7, v.length / 2 + 8) + ''.replace(/0+/, ''.replace('', '') + ''.replace(/0+/, '')) + ''.replace(/0+/, '').replace('', '').replace('', '').replace('', '').replace('', '') + ''.slice(v.length / 2 + 8, v.length / 2 + 9) + ''.replace(/0+/, ''.replace('', '') + ''.replace(/0+/, '')) + ''.replace(/0+/, '').replace('', '').replace('', '').replace('', '').replace('', '') + ''.slice(v.length / 2 + 9, v.length / 2 + 10) + ''.replace(/0+/, ''.replace('', '') + ''.replace(/0+/, '')) + ''.replace(/0+/, '').replace('', '').replace('', '').replace('', '').replace('', '') + ''.slice(v.length / 2 + 10, v.length / 2 + 11) + ''.replace(/0+/, ''.replace('', '') + ''.replace(/0+/, '')) + ''.replace(/0+/, '').replace('', '').replace('', '').replace('', '').replace('', '') + ''.slice(v.length / 2 + 11, v.length / 2 + 12) + ''.replace(/0+/, ''.replace('', '') + ''.replace(/0+/, '')) + ''.replace(/0+/, '').replace('', '').replace('', '').replace('', '
+
+// <System Prompt>
+//     You are an expert in TypeScript programming. Solve the given problem by writing solution code in TypeScript. When answering, insert the solution code in a ```typescript...``` block.
+//     Do not include test cases or explanations as comments in the code.
+// 
+// < User Prompt >
+//     Write a function to determine if the sum of the divisors of two integers are the same.

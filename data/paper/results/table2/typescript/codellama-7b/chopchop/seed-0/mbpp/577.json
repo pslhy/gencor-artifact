@@ -1,0 +1,36 @@
+{
+    "decoded": 51,
+    "llm_time": 3.5731709003448486,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 4.012868881225586,
+    "constrainer_time": 0.0,
+    "total_time": 7.586039781570435,
+    "frequency": {
+        "1": 40,
+        "2": 5,
+        "3": 2,
+        "48": 1,
+        "6": 2,
+        "5": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "../tmp/tmpqo9azojg.ts(7,3): error TS2322: Type 'number | boolean' is not assignable to type 'number'.",
+        "  Type 'boolean' is not assignable to type 'number'."
+    ],
+    "did_compile": false,
+    "llm_finished": true,
+    "num_tokens_guessed": 121,
+    "num_tokens_generated": 51,
+    "total_realizability_time": 4.012868881225586,
+    "lexing_time": 0.03910529307904653,
+    "parsing_time": 2.6494400840456365,
+    "syntax_conversion_time": 0.22799133794615045,
+    "type_constraint_time": 1.071227901862585,
+    "nonempty_time": 0.02461120198131539,
+    "check_without_lex_parse_time": 1.324323504100903
+}

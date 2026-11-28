@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0006854534149169922,
+    "tagcor_tag_check": 95,
+    "symkind_tag_check": 67,
+    "on_accept_time": 0.0007164478302001953,
+    "call_tagcor": 53,
+    "check_after_gen_feed_time": 0.2763388156890869,
+    "check_after_gen_feed_count": 62,
+    "ummac_tag_check_time": 0.0002148151397705078,
+    "ummac_tag_check": 46,
+    "symbols_to_check_time": 0.0025844573974609375,
+    "analyze_time": 0.1299426555633545,
+    "decoded": 52,
+    "tagcor_lsp_time": 0.1266937255859375,
+    "tagcor_lsp_used": 17,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 2.7660069465637207,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.42054033279418945,
+    "constrainer_time": 0.07978105545043945,
+    "attribute_memo_store_time": 0.0005128383636474609,
+    "attribute_memo_store_calls": 44,
+    "attribute_memo_load_time": 0.0012938976287841797,
+    "attribute_memo_load_calls": 94,
+    "total_time": 3.2835001945495605,
+    "frequency": {
+        "1": 52
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/764.ml:4:18: This expression has type \"string\" but an expression was expected of type\n\"'a * 'b\""
+    ]
+}

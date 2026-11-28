@@ -1,0 +1,13 @@
+experiment,language,model,method,seed,task_id,target_error,passed,timed_seconds,timed_tokens,analysis_seconds,false_rejection,timeout,program_sha256,grade_skip
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/37,0,1,9.480942964553833,211,,,,bdc058ea5040497fb924c4c3fc3e82ba64896a211ec8f3c01116387b5d9290a7,
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/177,0,0,6.86237645149231,149,,,,285ae01aef1573c4026a72d42b44327090b6e0efb8919c5875cd08633f5f99fd,
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/227,0,0,12.811572074890137,302,,,,5ea7b7698137a060869c0f5d1f464fc028d4f4786fc749c656855701c9a0c7c3,
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/526,0,0,7.980298280715942,182,,,,b4279025b67208bcc5789cab1463043eb4c3bce8105a29b293ac5be875e5d25a,
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/590,0,0,6.010395050048828,142,,,,c99fc916e0250a09b8ad9fdd390cfef53e57da13511e180a91c8e9e3e527ad25,
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/618,0,0,18.054380178451538,400,,,,b5aae98c0b73d34a3f8053148c0a7f3f9d8e647ee5e361b267843cafe0e09af7,
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/771,0,0,5.982271194458008,147,,,,b5c5d14780c0defffadc089fee5effe635b842f5c6c3d331fbb1d1e1d899b54c,
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/785,1,0,,,,,,1ae0d88908c1d9fc24c03e3c1caa218de313348b157d36e08f8a8663e98c1685,generation_failure
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/945,1,0,,,,,,7d917ac54f98605d24759da394afc55e874b3c1e70f3110279098ee8ad9844f6,generation_failure
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/969,0,0,5.3014819622039795,144,,,,1f8805b9e2b6713b3c00c8dbe14ca8ba41f0347ef9abcde09ee2597c29726a7e,
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/988,0,0,7.132207155227661,161,,,,619ae037ab60e7288b0efc453a19224f928516e5ee38a04253217eb860ff1250,
+main,python,qwen2.5-coder-7b,gencor,3,BigCodeBench/1077,0,0,6.808470964431763,175,,,,049876b21eee84dc58a973d380f2056a8c3c771130a84ce85f902a355568bb73,

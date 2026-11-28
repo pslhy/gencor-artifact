@@ -1,0 +1,19 @@
+{
+  "prefix": "```ocaml\n",
+  "postfix": "let",
+  "prompt": "You are an expert in OCaml programming. Solve the given problem by writing solution code in OCaml. When answering, insert the solution code in a ```ocaml...``` block.\nDo not include test cases or explanations as comments in the code.",
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "seed": 0,
+  "checker_base": "uv_open",
+  "checker_flags": [
+    "ummac",
+    "kind"
+  ],
+  "timeout": 90,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "repetition_penalty": 1.0,
+  "rejection_sampling": 1
+}

@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.003983974456787109,
+    "tagcor_tag_check": 321,
+    "symkind_tag_check": 241,
+    "on_accept_time": 0.0024383068084716797,
+    "call_tagcor": 196,
+    "check_after_gen_feed_time": 0.6636688709259033,
+    "check_after_gen_feed_count": 208,
+    "ummac_tag_check_time": 0.0012006759643554688,
+    "ummac_tag_check": 183,
+    "symbols_to_check_time": 0.013379096984863281,
+    "analyze_time": 0.2831912040710449,
+    "decoded": 193,
+    "tagcor_lsp_time": 0.2753455638885498,
+    "tagcor_lsp_used": 37,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 2,
+    "tagcor_reject": 2,
+    "llm_time": 4.879171848297119,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.0111725330352783,
+    "constrainer_time": 0.08669209480285645,
+    "attribute_memo_store_time": 0.0015430450439453125,
+    "attribute_memo_store_calls": 111,
+    "attribute_memo_load_time": 0.0053522586822509766,
+    "attribute_memo_load_calls": 300,
+    "total_time": 6.050044059753418,
+    "frequency": {
+        "1": 192,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/784.ml:10:11: The function \"mul_even_odd_helper\" has type\nint * int -> int list -> int * int\nIt is applied to too many arguments"
+    ]
+}

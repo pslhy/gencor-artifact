@@ -1,0 +1,41 @@
+{
+    "tagcor_tag_check_time": 0.0016219615936279297,
+    "tagcor_tag_check": 217,
+    "symkind_tag_check": 187,
+    "on_accept_time": 0.00171661376953125,
+    "call_tagcor": 135,
+    "check_after_gen_feed_time": 0.6942474842071533,
+    "check_after_gen_feed_count": 160,
+    "ummac_tag_check_time": 0.0007710456848144531,
+    "ummac_tag_check": 131,
+    "symbols_to_check_time": 0.006234884262084961,
+    "analyze_time": 0.35222911834716797,
+    "decoded": 129,
+    "tagcor_lsp_time": 0.33986425399780273,
+    "tagcor_lsp_used": 56,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "semantic_reject": 2,
+    "tagcor_reject": 2,
+    "llm_time": 3.0559237003326416,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.0774123668670654,
+    "constrainer_time": 0.10715484619140625,
+    "attribute_memo_store_time": 0.0014615058898925781,
+    "attribute_memo_store_calls": 131,
+    "attribute_memo_load_time": 0.0030565261840820312,
+    "attribute_memo_load_calls": 245,
+    "total_time": 4.279372692108154,
+    "frequency": {
+        "1": 128,
+        "2": 1
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/228.ml:14:21: The value \"pos\" is not an instance variable"
+    ]
+}

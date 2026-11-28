@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.006441593170166016,
+    "tagcor_tag_check": 684,
+    "symkind_tag_check": 456,
+    "on_accept_time": 0.0049173831939697266,
+    "call_tagcor": 328,
+    "check_after_gen_feed_time": 1.1564340591430664,
+    "check_after_gen_feed_count": 360,
+    "ummac_tag_check_time": 0.002274751663208008,
+    "ummac_tag_check": 329,
+    "symbols_to_check_time": 0.018066883087158203,
+    "analyze_time": 0.6323611736297607,
+    "decoded": 327,
+    "tagcor_lsp_time": 0.6157667636871338,
+    "tagcor_lsp_used": 92,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 8.016156673431396,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 1.867790699005127,
+    "constrainer_time": 0.8223752975463867,
+    "attribute_memo_store_time": 0.0029685497283935547,
+    "attribute_memo_store_calls": 267,
+    "attribute_memo_load_time": 0.006957530975341797,
+    "attribute_memo_load_calls": 571,
+    "total_time": 10.823631286621094,
+    "frequency": {
+        "1": 327
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/560.ml:13:16: This expression has type \"'a\" but an expression was expected of type\n\"'b list -> 'c list -> 'a\"\nThe type variable \"'a\" occurs inside \"'b list -> 'c list -> 'a\""
+    ]
+}

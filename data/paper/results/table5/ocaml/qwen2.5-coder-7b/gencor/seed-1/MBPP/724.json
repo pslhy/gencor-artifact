@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0010540485382080078,
+    "tagcor_tag_check": 152,
+    "symkind_tag_check": 121,
+    "on_accept_time": 0.0011289119720458984,
+    "call_tagcor": 85,
+    "check_after_gen_feed_time": 0.36640048027038574,
+    "check_after_gen_feed_count": 92,
+    "ummac_tag_check_time": 0.0004305839538574219,
+    "ummac_tag_check": 80,
+    "symbols_to_check_time": 0.003711700439453125,
+    "analyze_time": 0.16138124465942383,
+    "decoded": 84,
+    "tagcor_lsp_time": 0.15723252296447754,
+    "tagcor_lsp_used": 24,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 2.1089110374450684,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.5462069511413574,
+    "constrainer_time": 0.09182119369506836,
+    "attribute_memo_store_time": 0.0007646083831787109,
+    "attribute_memo_store_calls": 71,
+    "attribute_memo_load_time": 0.0017118453979492188,
+    "attribute_memo_load_calls": 146,
+    "total_time": 2.7751657962799072,
+    "frequency": {
+        "1": 84
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/724.ml:9:17: The function \"int_of_string\" has type string -> int\nIt is applied to too many arguments"
+    ]
+}

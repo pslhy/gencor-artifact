@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0008542537689208984,
+    "tagcor_tag_check": 130,
+    "symkind_tag_check": 262,
+    "on_accept_time": 0.008938074111938477,
+    "call_tagcor": 66,
+    "check_after_gen_feed_time": 0.28560352325439453,
+    "check_after_gen_feed_count": 71,
+    "ummac_tag_check_time": 0.0003387928009033203,
+    "ummac_tag_check": 61,
+    "symbols_to_check_time": 0.003697633743286133,
+    "analyze_time": 0.17256522178649902,
+    "decoded": 65,
+    "tagcor_lsp_time": 0.146867036819458,
+    "tagcor_lsp_used": 20,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 5.0067901611328125e-06,
+    "ummac_module_status_check": 3,
+    "ummac_member_names_time": 0.008160114288330078,
+    "ummac_member_names_check": 3,
+    "llm_time": 1.7421538829803467,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.48318004608154297,
+    "constrainer_time": 0.09816360473632812,
+    "attribute_memo_store_time": 0.000606536865234375,
+    "attribute_memo_store_calls": 52,
+    "attribute_memo_load_time": 0.0015685558319091797,
+    "attribute_memo_load_calls": 114,
+    "total_time": 2.3448309898376465,
+    "frequency": {
+        "1": 65
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/633.ml:7:5: The value \"arr\" is not an instance variable"
+    ]
+}

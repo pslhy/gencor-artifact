@@ -1,0 +1,38 @@
+{
+    "tagcor_tag_check_time": 0.0013761520385742188,
+    "tagcor_tag_check": 186,
+    "symkind_tag_check": 133,
+    "on_accept_time": 0.0012502670288085938,
+    "call_tagcor": 129,
+    "check_after_gen_feed_time": 0.4034078121185303,
+    "check_after_gen_feed_count": 137,
+    "ummac_tag_check_time": 0.0004639625549316406,
+    "ummac_tag_check": 91,
+    "symbols_to_check_time": 0.005082130432128906,
+    "analyze_time": 0.1588149070739746,
+    "decoded": 128,
+    "tagcor_lsp_time": 0.15447688102722168,
+    "tagcor_lsp_used": 22,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "llm_time": 6.803168535232544,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.5946118831634521,
+    "constrainer_time": 0.09944581985473633,
+    "attribute_memo_store_time": 0.0008752346038818359,
+    "attribute_memo_store_calls": 73,
+    "attribute_memo_load_time": 0.0027365684509277344,
+    "attribute_memo_load_calls": 198,
+    "total_time": 7.537916421890259,
+    "frequency": {
+        "1": 128
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/94.ml:8:58: The function \"helper\" has type int -> int -> int\nIt is applied to too many arguments"
+    ]
+}

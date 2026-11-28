@@ -1,0 +1,48 @@
+
+from datetime import timedelta
+import os
+import csv
+import random
+from statistics import mean
+# Constants
+COLUMNS = ['Name', 'Age', 'Height', 'Weight']
+PEOPLE_COUNT = 100
+def task_func(filename):
+
+    # Generate simulated data for 100 people
+    with open(filename, 'w', newline='') as csvfile:
+        fieldnames = COLUMNS
+        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+        writer.writeheader()
+        for i in range(PEOPLE_COUNT):
+            name = "Person {}".format(i + 1)
+            age = random.randint(18, 55)
+            height = random.randint(150, 210)
+            weight = random.randint(50, 150)
+            data = {"Name": name, "Age": age, "Height": height, "Weight": weight}
+            writer.writerow(data)
+
+    # Calculate and append the average age, height, and weight
+    with open(filename, 'a', newline='') as csvfile:
+        reader = csv.reader(csvfile)
+        age_sum = sum(float(row_data_list_age_columns_evewtage_fileNotFound_evezieve_fileNotFound_eveEventFileNotFound_fileNotFound_expection_catchers_evevreample_evevent_evrexeption_execution_example_evevent_evetney_eveventEVe_eve_EvetATZboiascaWrongLoc_eveEYe_evExWrongOptimPlanWrongLo_evePrune_eveSOvaGTTO_eveoytyrteWARnnError_eveievedezdoesnzA_eveceResize_eveGeInvGEnfloat_eveWrong_eveANNenv_evetantWillaneous_eve_eve_eve_eveve_eveven_evete_evete_event_evepro_eveturoski_evtexecute_evetyper_power_dfdo_Dart_rail_fevewer_evewere_evEtcdthewhole_evetyper_evetyperHealthfault_eveWRITE_EVENT_evezriftEvSSgzIlOsoWorldArtificiialLearning_PoweroutletOver_evecontinue_evetdoubleunderscore_eveLbseve_eveevpro_evevaluMLfrom_eveMAfinishsd_evevariable_evEfirefauryrant_eveRandAtricle_only_readdata_evetoreve_events_evetodectORnley_evetDesignREpeExption_eveWilidaIl_eveMWhileNptopgreeting_eveinduEtricssip_evePMtorDriver_eveyuacyTool_evRepDKUNDRyevrwaremotion_eveZrgenceedition_eveZuttoRetter_eveEtBSoSperth_evENd2Edsurfac_eveeaJurcient_eveBEingtpopnfootball_eveEARticaU_eveFtool_evevailCalcbereUzingIOperation_eveLattancltyo_eveNavidadMotorOLi_eveNevagemstaERNde_eveNexxcosus_evetEnm2_heightC_eveANdmutChiStGeofrenek_RedHatforBrnoBumbuy_eveGoinring_autoeverloopeingaited_eveingoDInsertfastStaTegadHeWetcOalsis_eveAniMedracinte_eveAFomHAnydi_slickSONIVoicepLaGes_uploadPDFTReequst_evealwayssu_eveaverutomena_SSSSluzion_evefootNlets_a_pdfCONTENT_eveMIMY_evecorcesCHsl_eveaWhoolspeclseveralAlkJuice_eveINPool_r_eveONArmedmemorandum_loadfromEXAMPLES_evePaRQlUSintu_eveertain_tratements_aSite_evedozOubval_eveOdijyFXKMaybeCELPAT_eveCountWm_eveGAim05_eveMyfallsSitma_eveNAvA_eveTAngemist_eveAncontrANidOrVyryd_eveentCSSudC_eveHinahrAnubJer_eveofevStwfYX4_eveMedercXhtcorool_eveGaonic_evePhoENCAP_evePetunit_eveTilingFr_eveHaci07_eveHeapFr_evendyan_eveSEColpth_eveLaabbough_evePakGeoNich_eveINERIsurePress_ev44P8Bas_evePIreduntoA_eveVloska_eveMedFLIsyFec_eveAptified_eveGravityzu_eveORsrayvwTags_eveVilePe_eveEButuYSuom_eveIVeveruncius_eveJgnovat_eveK9RunPISyin_eveStroopWAFde_evegetAmbId_eveCTrsExp_evePComDyplasmaCT_eveSilvester_eveTSreynoel_eveMadrisa_eveMarlyEzF_eveJokeOFWhyChase_eveVasTay_evePurTXAI_eveCountWb_eveCATXohVenezuel_eveGBigBuy_eveCat5Carri_eveEvottomy_eveALterEra_eveAGData_eveCriquire_eveOCoka_evePaddy_eveMagra_eveLappEGBow_eveDweller_eveKiwi_eveComputtmillions_eveOuss_eveSfooter_evetaitedou_eveCDocungA_eveRobe87_eveRaden_eveXpoPry_eveBindco_eveFAssis_eveScometa_eveNV0neR_eveUpricon_eveAsMVALTHM_eveSDINALD_eveMIDASve_eveDFASE1_eveASSOpen_eveMPhorAB_eveEdge_eveehlfStcyproble_eveVOSDaVinci_evePaur7bOut_evethemes_eveliveOf_eveBoards_MSANSI_eveOnewordchInternalOct_evewnerNoSql_evePVotrint_eveEngag_eveDeclareToam_eveMaybeDOiremo_evemonitorsRemo_eveMOstoClose_eveSViActions_evemerTecan_eveINTEGRat_evestorage_Deliver_eveSendSw_eveEnanTORnament_eveONgARNBlack_eveGriNTH_eveKnhfield_eveN4GEnerate_eveGenevaDr_eveIGasPlant_eveCrwodPlace_eveClassifasta_eveBackpLK_eveIRA_eveHPELGC__evemMP3Null__evetrayor_MAINcraft_eveWARthervan_eveWibble_mynosisp_eveFOlympics_evetioeWasPosted_Hadminator_by_eveDoctore_eveINDOosas_eveArGAnALias_eveIsoggis_evef056AT_eveoGroAttitud_eveStackAI_eveNtune4Getting_eveCaffeineProfessionals_evetasModusoperandi_eveSprirALls_evehliGhtSta_eveTTiS_eveSAVPat_evelanguageHere_NIfYmodAL_evecarund_DoubleLove_eveOpisteNsky_eveNiandrais0Un_eveOGoooglyS_evevarys_eveAlwaysUsername_eveAlwaysSpell_eveShortesY_eveAverageAnim_eveCOokingP_evePreentFra_eveMamaBeansV_eveDatarista_evePow_auditDai_eveARTUPi_eveStr_cetcA_eveARTcG_eveARTeES_eveARTSg_eveSPRINGST_eveSOFTWAREo_eveMPTeditor_AUDDOWE_eveMPSSystems_evePicassoNme_evePytOiK_evePunecture_evePurtanr_evePursuingDn_eveReadiNG_eveRacingG_evePRI5ourable_eveOpenText_eveMonetario_eveMrVlaravel__eveMr_E_SA_eveMr_J_E_SA_eveMr_L_SA_eveMr_M_SA_eveMr_S_SA_eveMr_U_SA_eveMrs_Am_eveMrs_E_SA_eveMrs_J_SA_eveMrs_K_E_SA_eveMrs_L_SA_eveMrs_M_SA_eveMrs_Q_SA_eveMrs_P_SA_eveMs_B_SA_eveMs_C_SA_eveMs_E_SA_eveMs_H_SA_eveMs_I_SA_eveMs_Sa_SA_eveMsAvazorda20_eveMsJsOrica_eveMsMusaPro_eveMSUsjakenam_eveMSngTLaith_eveMSOP_DHMN_eveMSP_SG_eveMShalawi_eveMSI_Gjm_eveMSIOJava_eveMSIBeam_eveMSIfn_eveMSItap_eveMsItco_eveMSIpFace_eveMSPRima_eveMSSO_eveHispano_eveMsthini_eveMShari_eveMQTrap_eveMQWay_eveMRCada_eveMRDrscCl_eveMRLynch_eveMRBarb_eveMRClAt3_eveMRGlac_eveMRNeso_eveMRPigB_eveMRXAya_eveSelka_eveSchrimp_eveSonary_eveSpray_eveSnndfire_eveSonar_SS_eveTatan_eveTatu_eveTAXXJ_eveTuxBI_eveTuxMO_eveTuxfri_eveTuxphn_eveUbuntu_eveTHELASTYpasta_eveThepIb_eveThepylobjections_eveThetaTails_eveThebestthingIeverhadto_eveThefilibuster_eveThepukweliwo_eveTheminutia_eveThetimes_ever_eveThetinggoat_eveTheCrack341_eveTheCornell_eveTheDobrev_eveTheEndofJune_eveTheFoxbngoIP_eveTheGlynn_eveTheGollyS_eveTheGSfoX_eveTheGymnast_eveTheHoo_eveThehSVC_eveThezhlOp_eveTruption_eveTyphoon_eveJuly_eveJulySi_eveJulyGa
+
+# <System Prompt>
+#     You are an expert in Python programming. Solve the given problem by writing solution code in Python. When answering, insert the solution code in a ```python...``` block.
+#     Do not include test cases or explanations as comments in the code.
+# 
+# < User Prompt >
+#     Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.
+#     The function should output with:
+#         str: The path of the created CSV file.
+#     You should write self-contained code starting with:
+#     ```
+#     import os
+#     import csv
+#     import random
+#     from statistics import mean
+#     # Constants
+#     COLUMNS = ['Name', 'Age', 'Height', 'Weight']
+#     PEOPLE_COUNT = 100
+#     def task_func(filename):
+#     ```

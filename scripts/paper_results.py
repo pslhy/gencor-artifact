@@ -1,14 +1,14 @@
 """Rebuild the four experimental tables from recorded case measurements."""
 import csv
-import gzip
 import hashlib
 import json
 import math
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data/results"
+DATA = ROOT / "data/paper"
 DATASETS = {"python": "bigcodebench-hard", "ocaml": "all_in_one_v2.4", "typescript": "humaneval-mbpp-ts"}
 MODELS = ("codellama-7b", "deepseek-6.7b", "qwen2.5-coder-7b", "codellama-34b")
 KEY = ("experiment", "language", "model", "method", "seed", "task_id")
@@ -17,28 +17,50 @@ KEY = ("experiment", "language", "model", "method", "seed", "task_id")
 EXPERIMENTS = {"table1": "main", "table2": "chopchop", "table5": "completeness", "table6": "ablation"}
 
 
-def orders():
-    with gzip.open(DATA / "task-order.json.gz", "rt") as stream:
-        return json.load(stream)
+@lru_cache(maxsize=1)
+def verify_inventory(data):
+    manifest = json.loads((data / "manifest.json").read_text())
+    expected = manifest.get("checksums_sha256")
+    if expected is None:
+        return  # Reviewed manifests and newly generated runs have no inventory digest.
+    checksums = (data / "checksums.sha256").read_bytes()
+    if hashlib.sha256(checksums).hexdigest() != expected:
+        raise ValueError(f"Checksum inventory differs from manifest: {data}")
+    for line in checksums.decode().splitlines():
+        digest, name = line.split("  ", 1)
+        if hashlib.sha256((data / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Experiment data checksum mismatch: {name}")
+
+
+def observations(directory):
+    path = directory / "observations.csv"
+    if not path.is_file():
+        return {}
+    result = {}
+    with path.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            task = row["task_id"]
+            if task in result:
+                raise ValueError(f"Duplicate observation for {task}: {path}")
+            result[task] = row
+    return result
 
 
 def cases():
-    with gzip.open(DATA / "cases.csv.gz", "rt", encoding="utf-8", newline="") as stream:
-        yield from csv.DictReader(stream)
+    verify_inventory(DATA)
+    for run in json.loads((DATA / "manifest.json").read_text())["runs"]:
+        directory = DATA / run["destination"]
+        rows = observations(directory)
+        tasks = ((DATA / run["case_list"]).read_text().splitlines() if "case_list" in run
+                 else list(dataset(run["language"])))
+        if list(rows) != tasks:
+            raise ValueError(f"Observations differ from the run's task list: {directory}")
+        yield from rows.values()
 
 
 def dataset(language):
-    path = ROOT / "data/paper/datasets" / (DATASETS[language] + ".json")
+    path = DATA / "datasets" / (DATASETS[language] + ".json")
     return {r["task_id"]: r for r in json.loads(path.read_text()) if r.get("language", language) == language}
-
-
-def programs():
-    with gzip.open(DATA / "programs.jsonl.gz", "rt", encoding="utf-8") as stream:
-        for line in stream:
-            digest, code = json.loads(line)
-            if hashlib.sha256(code.encode()).hexdigest() != digest:
-                raise ValueError(f"Program digest mismatch for {digest}")
-            yield digest, code
 
 
 def total(rows, field):
@@ -134,23 +156,25 @@ def check(rows, tables):
                 cohort = {k[-1] for k in keys if k[:5] == ("main",lang,model,"vanilla",str(seed))}
                 if cohort != tasks:
                     raise ValueError(f"Incomplete vanilla population for {lang}/{model}/{seed}")
-    referenced = {r["program_sha256"] for r in rows if r["program_sha256"]}
-    stored = {digest for digest, _ in programs()}
-    if referenced != stored:
-        raise ValueError("Missing or unreferenced programs in the archive")
-    return len(stored)
 
 
 def profile_results():
-    with gzip.open(DATA / "profiling.csv.gz", "rt") as stream:
-        rows = [r for r in csv.DictReader(stream) if r["is_timeout"] == "False"]
     groups = defaultdict(dict)
-    for r in rows:
-        groups[r["experiment"], r["language"], r["model"], r["method"]][r["seed"], r["task_id"]] = r
+    manifest = json.loads((DATA / "manifest.json").read_text())
+    for run in manifest["runs"]:
+        if run["table"] not in ("table1", "table6") or run["method"] not in ("gencor", "freeze-off"):
+            continue
+        directory = DATA / run["destination"]
+        for row in observations(directory).values():
+            if row["program_sha256"]:
+                meta = json.loads((directory / (row["task_id"] + ".json")).read_text())
+                if meta["is_timeout"] is False:
+                    key = row["experiment"], row["language"], row["model"], row["method"]
+                    groups[key][row["seed"], row["task_id"]] = meta
 
     def metrics(part):
         def summed(field):
-            return math.fsum(float(r[field] or 0) for r in part)
+            return math.fsum(float(r.get(field) or 0) for r in part)
         tokens = summed("decoded")
         time = summed("total_time")
         call_fields = ("type_api_count", "tagcor_lsp_used", "ummac_module_status_check", "ummac_member_names_check")

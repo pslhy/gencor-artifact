@@ -1,0 +1,42 @@
+{
+    "tagcor_tag_check_time": 0.0016813278198242188,
+    "tagcor_tag_check": 182,
+    "symkind_tag_check": 814,
+    "on_accept_time": 0.013906478881835938,
+    "call_tagcor": 156,
+    "check_after_gen_feed_time": 0.5417141914367676,
+    "check_after_gen_feed_count": 177,
+    "ummac_tag_check_time": 0.0007503032684326172,
+    "ummac_tag_check": 108,
+    "symbols_to_check_time": 0.01096963882446289,
+    "analyze_time": 0.2759065628051758,
+    "decoded": 155,
+    "tagcor_lsp_time": 0.2343134880065918,
+    "tagcor_lsp_used": 31,
+    "tagcor_lsp_check_time": 0.0,
+    "tagcor_lsp_autocomplete_time": 0.0,
+    "ummac_module_status_time": 7.62939453125e-06,
+    "ummac_module_status_check": 4,
+    "ummac_member_names_time": 0.01328730583190918,
+    "ummac_member_names_check": 4,
+    "llm_time": 4.11185884475708,
+    "after_llm_time": 0.0,
+    "check_after_gen_time": 0.8762211799621582,
+    "constrainer_time": 0.08062601089477539,
+    "attribute_memo_store_time": 0.0011839866638183594,
+    "attribute_memo_store_calls": 96,
+    "attribute_memo_load_time": 0.0037660598754882812,
+    "attribute_memo_load_calls": 245,
+    "total_time": 5.121636867523193,
+    "frequency": {
+        "1": 155
+    },
+    "is_uv": false,
+    "is_synerr": false,
+    "is_err": true,
+    "is_timeout": false,
+    "time_limit": 90,
+    "errors": [
+        "MBPP/643.ml:0:0: The function \"print_endline\" has type string -> unit\nIt is applied to too many arguments"
+    ]
+}
