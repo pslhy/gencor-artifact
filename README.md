@@ -40,7 +40,7 @@ From the repository root, run the following command on CPU.
 python3 artifact.py --recorded --output output/paper
 ```
 
-It checks the values in Tables 3–6 and writes them to `output/paper/paper-values.json`. The profiling measurements are in `output/paper/profile.json`.
+It checks the values in Tables 3–6 and writes them to `output/paper/paper-values.json`. It also prints Tables 5 and 6 and saves them as `output/paper/table5.txt` and `output/paper/table6.txt`, with CSV and LaTeX versions alongside them. The profiling measurements are in `output/paper/profile.json`.
 
 Use a new output directory for each GPU run.
 
@@ -104,7 +104,7 @@ Table 5 measures preservation and false rejections. Table 6 compares GenCor with
 python3 artifact.py run --tables table5 table6 --models codellama-7b --seeds 0 --output output/additional
 ```
 
-The results are in `output/additional/tables/paper-values.json`. Omit `--models` and `--seeds` to run the full configuration. Freeze OFF uses seed 0.
+The command prints both tables and writes `table5.txt`, `table6.txt`, and `paper-values.json` under `output/additional/tables/`. Select just `--tables table5` or `--tables table6` to produce either table separately. Omit `--models` and `--seeds` to run the full configuration. Freeze OFF uses seed 0.
 
 ## Running GenCor on Other Tasks
 

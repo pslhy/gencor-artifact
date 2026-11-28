@@ -376,6 +376,57 @@ def display(value, places=None):
     return "NA" if value is None else (f"{value:.{places}f}" if places is not None else str(value))
 
 
+def write_additional_table(output, table, title, columns, rows):
+    if not rows:
+        for suffix in ("csv", "txt", "tex"):
+            (output / f"{table}.{suffix}").unlink(missing_ok=True)
+        return
+
+    with (output / f"{table}.csv").open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(columns)
+        writer.writerows(rows)
+
+    cells = [columns] + [[display(value) for value in row] for row in rows]
+    widths = [max(map(len, column)) for column in zip(*cells)]
+    lines = [f"{table} — {title}"]
+    for row in cells:
+        lines.append(" | ".join(value.ljust(width) for value, width in zip(row, widths)).rstrip())
+    text = "\n".join(lines)
+    (output / f"{table}.txt").write_text(text + "\n", encoding="utf-8")
+    print(text)
+
+    tex = [r"\begin{tabular}{" + "l" * len(columns) + "}", r"\hline"]
+    for row in cells:
+        tex.append(" & ".join(value.replace("%", r"\%") for value in row) + r" \\")
+    tex.extend([r"\hline", r"\end{tabular}"])
+    (output / f"{table}.tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
+
+
+def write_additional_tables(output, values):
+    completeness = []
+    for language in DATASETS:
+        for method, label in (("gencor", "GenCor"), ("tcg", "TCG")):
+            metrics = values.get(f"completeness/{language}/{method}")
+            if metrics is not None:
+                completeness.append([language, label, metrics["population"], metrics["preserved"],
+                                     metrics["preserved_pct"], metrics["false_rejections"],
+                                     metrics["false_rejection_pct"]])
+    write_additional_table(output, "table5", "Preservation and false rejections",
+                           ["Language", "Method", "Samples", "Preserved", "Preserved (%)",
+                            "False rejections", "False rejections (%)"], completeness)
+
+    ablation = []
+    for model, tag in MODELS.values():
+        metrics = values.get(f"ablation/python/{tag}")
+        if metrics is not None:
+            ablation.append([model, metrics["gencor_errors"], metrics["policyB_errors"],
+                             metrics.get("gencor_timeouts"), metrics.get("freeze_off_timeouts")])
+    write_additional_table(output, "table6", "Python ablation (timeouts use seed 0)",
+                           ["Model", "GenCor errors", "Policy B errors", "GenCor timeouts",
+                            "Freeze OFF timeouts"], ablation)
+
+
 def write_tables(output, rows, case_rows):
     output.mkdir(parents=True, exist_ok=True)
     (output / "tables.json").write_text(json.dumps({"rows": rows},
@@ -458,6 +509,7 @@ def recorded_tables(output, tables, languages, models, seeds):
     if full:
         paper_results.check(rows, values)
     output.mkdir(parents=True, exist_ok=True)
+    write_additional_tables(output, values)
     (output / "paper-values.json").write_text(json.dumps(values, indent=2) + "\n")
     if full:
         (output / "profile.json").write_text(json.dumps(paper_results.profile_results(), indent=2) + "\n")
@@ -565,6 +617,7 @@ def execute(args, data, output):
     output.mkdir(parents=True, exist_ok=True)
     if rows:
         write_tables(output, rows, case_rows)
+    write_additional_tables(output, extra_values)
     published = published_comparisons(rows, case_rows)
     published.update(extra_values)
     (output / "paper-values.json").write_text(json.dumps(published, indent=2, sort_keys=True) + "\n")
