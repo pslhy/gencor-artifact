@@ -361,7 +361,7 @@ def aggregate(data, compiler, pass_results=None, models=None, seeds=None, langua
                 group_rows.append(row)
                 print(f"{table} {language} {MODELS[model][0]} {METHODS[method]}: "
                       f"errors={row['errors']}, ms/token={display(row['ms_per_token'], 1)}, "
-                      f"pass@1={display(passed) if passed is not None else 'pending grading'}", file=sys.stderr, flush=True)
+                      f"passed={display(passed) if passed is not None else 'pending grading'}", file=sys.stderr, flush=True)
             base = group_rows[0]
             for row in group_rows:
                 row["error_reduction_pct"] = (100 * (base["errors"] - row["errors"]) / base["errors"]
@@ -405,7 +405,7 @@ def write_formatted_table(output, table, title, columns, rows):
     (output / f"{table}.tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
 
 
-def write_recorded_comparison(output, table, values):
+def write_comparison_table(output, table, values):
     experiment = paper_results.EXPERIMENTS[table]
     fields = [("errors", "Errors"), ("errors_change_pct", "Errors change (%)"),
               ("ms_per_token", "ms/token"), ("ms_per_token_change_pct", "Time change (%)")]
@@ -428,7 +428,11 @@ def write_recorded_comparison(output, table, values):
     write_formatted_table(output, table, title, columns, rows)
 
 
-def write_additional_tables(output, values):
+def write_tables(output, values, *, include_comparisons=True):
+    if include_comparisons:
+        for table in ("table3", "table4"):
+            write_comparison_table(output, table, values)
+
     completeness = []
     for language in DATASETS:
         for method, label in (("gencor", "GenCor"), ("tcg", "TCG")):
@@ -452,46 +456,13 @@ def write_additional_tables(output, values):
                            "Freeze OFF timeouts"], ablation)
 
 
-def write_tables(output, rows, case_rows):
-    output.mkdir(parents=True, exist_ok=True)
+def write_grading_details(output, rows, case_rows):
     (output / "tables.json").write_text(json.dumps({"rows": rows},
                                                   ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with (output / "cases.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(case_rows[0]))
         writer.writeheader()
         writer.writerows(case_rows)
-    for table in ("table3", "table4"):
-        selected = [row for row in rows if row["table"] == table]
-        if not selected:
-            # Do not leave a previous full-run table beside new subset results.
-            for suffix in ("csv", "txt", "tex"):
-                (output / f"{table}.{suffix}").unlink(missing_ok=True)
-            continue
-        fields = list(selected[0])
-        with (output / f"{table}.csv").open("w", encoding="utf-8", newline="") as file:
-            writer = csv.DictWriter(file, fieldnames=fields, extrasaction="ignore")
-            writer.writeheader()
-            writer.writerows(selected)
-        nmethods = 3 if table == "table3" else 2
-        labels = "Vanilla / Baseline / GenCor" if table == "table3" else "ChopChop / GenCor"
-        lines = [f"{table} — {labels}",
-                 "Baseline: ReSample (Python/OCaml), TCG (TypeScript).",
-                 "language | model | errors | ms/token | pass@1"]
-        tex = ["% Generated from saved programs; pass@1 uses saved or recomputed grading.",
-               r"\begin{tabular}{ll" + "r" * (3 * nmethods) + "}", r"\hline",
-               "Language & Model & " + " & ".join(["Errors"] * nmethods + ["ms/token"] * nmethods + ["pass@1"] * nmethods) + r" \\",
-               " & & " + " & ".join(labels.split(" / ") * 3) + r" \\", r"\hline"]
-        for i in range(0, len(selected), nmethods):
-            group = selected[i:i + nmethods]
-            language, model = group[0]["language"], MODELS[group[0]["model"]][0]
-            values = [[display(row[key], places) for row in group]
-                      for key, places in (("errors", None), ("ms_per_token", 1), ("pass_at_1", None))]
-            lines.append(" | ".join([language, model] + [" / ".join(xs) for xs in values]))
-            tex.append(" & ".join([language, model] + sum(values, [])) + r" \\")
-        tex += [r"\hline", r"\end{tabular}"]
-        (output / f"{table}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        (output / f"{table}.tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
-        print("\n".join(lines))
 
 
 def published_comparisons(rows, cases):
@@ -534,9 +505,7 @@ def recorded_tables(output, tables, languages, models, seeds):
     if full:
         paper_results.check(rows, values)
     output.mkdir(parents=True, exist_ok=True)
-    for table in ("table3", "table4"):
-        write_recorded_comparison(output, table, values)
-    write_additional_tables(output, values)
+    write_tables(output, values)
     (output / "paper-values.json").write_text(json.dumps(values, indent=2) + "\n")
     if full:
         (output / "profile.json").write_text(json.dumps(paper_results.profile_results(), indent=2) + "\n")
@@ -643,10 +612,10 @@ def execute(args, data, output):
             row.update(pass_at_1=passed)
     output.mkdir(parents=True, exist_ok=True)
     if rows:
-        write_tables(output, rows, case_rows)
-    write_additional_tables(output, extra_values)
+        write_grading_details(output, rows, case_rows)
     published = published_comparisons(rows, case_rows)
     published.update(extra_values)
+    write_tables(output, published, include_comparisons=bool(rows))
     (output / "paper-values.json").write_text(json.dumps(published, indent=2, sort_keys=True) + "\n")
     print(f"\nSaved to {output}")
 
