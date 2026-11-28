@@ -31,7 +31,7 @@ docker run --rm -it --gpus device=0 \
   gencor-artifact:latest bash
 ```
 
-Run the commands below inside the container.
+If using Docker, run the commands below inside the container.
 
 ## Reproduce Tables 3–6 from the recorded results
 
