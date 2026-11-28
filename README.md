@@ -32,7 +32,7 @@ If using Docker, run the commands below inside the container.
 
 ## Reproduce Tables 3–6 from the recorded results
 
-From the repository root, run the following command on CPU.
+The recorded measurements and generated programs are in [data/results](data/results/). From the repository root, run the following command on CPU.
 
 ```bash
 python3 artifact.py --recorded --output output/paper

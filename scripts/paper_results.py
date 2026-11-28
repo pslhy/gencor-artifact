@@ -1,4 +1,4 @@
-"""Rebuild the four experimental tables from camera-ready case records."""
+"""Rebuild the four experimental tables from recorded case measurements."""
 import csv
 import gzip
 import hashlib
@@ -8,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data/camera-ready"
+DATA = ROOT / "data/results"
 DATASETS = {"python": "bigcodebench-hard", "ocaml": "all_in_one_v2.4", "typescript": "humaneval-mbpp-ts"}
 MODELS = ("codellama-7b", "deepseek-6.7b", "qwen2.5-coder-7b", "codellama-34b")
 KEY = ("experiment", "language", "model", "method", "seed", "task_id")

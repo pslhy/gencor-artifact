@@ -74,7 +74,7 @@ def paper_data(source, tables, languages, models, seeds):
             digest, filename = entry.split(maxsplit=1)
             if hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() != digest:
                 raise ValueError(f"Final artifact checksum mismatch: {filename}")
-        manifest = dict(source_mode="camera-ready", checksums=checksums, runs=runs)
+        manifest = dict(source_mode="recorded", checksums=checksums, runs=runs)
         (data / "manifest.json").write_text(json.dumps(manifest, sort_keys=True))
         paths = {}
         for row in cases():
