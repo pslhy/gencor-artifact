@@ -43,31 +43,33 @@ python3 artifact.py tables --check --output tables.json
 
 The command writes `tables.json` and checks all 264 values. Inside the container, use `--output output/tables.json` to keep the file in the mounted directory.
 
-Generate new programs for the full Table 3 experiment (4 models, 5 seeds) on a GPU.
+After setup, the reviewed workflow generates programs, runs the unit tests, and writes the table. Its original selector `table1` corresponds to Table 3 in the final paper. Run all four models and five seeds on a GPU.
 
 ```bash
-python3 artifact.py run --experiment main --output output/full-table3
+python3 artifact.py run --tables table1 --output output/full-table3
 ```
 
 For one model and seed, use the following command.
 
 ```bash
-python3 artifact.py run --experiment main --model codellama-7b --seed 0 --output output/rerun-table3
+python3 artifact.py run --tables table1 --models codellama-7b --seeds 0 --output output/rerun-table3
 ```
 
 ## Comparison with ChopChop (Table 4 in the paper)
 
-The same CPU command includes Table 4. To generate new programs with both methods on the 72 TypeScript tasks, run the full experiment (4 models, 5 seeds) on a GPU.
+The same CPU command includes Table 4. The reviewed workflow uses `table2` for this 72-task TypeScript comparison. To generate, grade, and tabulate both methods for all four models and five seeds, run this command on a GPU.
 
 ```bash
-python3 artifact.py run --experiment chopchop --output output/full-table4
+python3 artifact.py run --tables table2 --output output/full-table4
 ```
 
 For one model and seed, use the following command.
 
 ```bash
-python3 artifact.py run --experiment chopchop --model codellama-7b --seed 0 --output output/rerun-table4
+python3 artifact.py run --tables table2 --models codellama-7b --seeds 0 --output output/rerun-table4
 ```
+
+The example writes `output/rerun-table4/tables/table2.txt`, with CSV, LaTeX, and case records in the same directory.
 
 ## Completeness and Ablation (Tables 5 and 6 in the paper)
 

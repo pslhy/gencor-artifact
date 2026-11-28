@@ -62,6 +62,35 @@ def variant_directory(key, model_id, job):
     return directory / lang / model_id / "paper" / f"{variant}-s{seed}"
 
 
+def pinned_environment(tag, model, pins, env):
+    if tag not in pins:
+        sys.path.insert(0, str(ROOT / "tools/gencor"))
+        from lsp.runtime import backend_path
+        pins[tag] = subprocess.check_output(
+            [backend_path("python"), str(ROOT / "scripts/pin_model.py"), model["id"], model["revision"]],
+            text=True, env=env).strip()
+    return dict(env, HF_HUB_CACHE=pins[tag], TRANSFORMERS_CACHE=pins[tag], HF_HUB_OFFLINE="1")
+
+
+def run_driver(command, env, log=None):
+    """Retry only GenCor's pre-generation transducer construction failure."""
+    driver = command[1] if command[0] == sys.executable else command[0]
+    attempt = 1
+    while True:
+        try:
+            subprocess.run(command, cwd=ROOT, env=env, stdout=log,
+                           stderr=subprocess.STDOUT if log else None, check=True)
+            return
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode != 42 or Path(driver) != ROOT / "gencor-run":
+                raise
+            attempt += 1
+            message = f"GenCor initialization exited 42; retrying (attempt {attempt})."
+            print(message, flush=True)
+            if log:
+                print(message, file=log, flush=True)
+
+
 def run(args):
     settings = json.loads((DATA / "settings.json").read_text())
     datasets = {lang: dataset(lang) for lang in DATASETS}
@@ -85,19 +114,14 @@ def run(args):
         count += 1
         if args.dry_run:
             continue
-        if tag not in pins:
-            sys.path.insert(0, str(ROOT / "tools/gencor"))
-            from lsp.runtime import backend_path
-            os.environ.setdefault("GENCOR_RUNTIME_CONFIG", str(ROOT / ".gencor/runtime.json"))
-            model = settings["models"][tag]
-            pins[tag] = subprocess.check_output([backend_path("python"), str(ROOT / "scripts/pin_model.py"),
-                                                 model["id"], model["revision"]], text=True).strip()
+        env = os.environ.copy()
+        env.setdefault("GENCOR_RUNTIME_CONFIG", str(ROOT / ".gencor/runtime.json"))
+        env = pinned_environment(tag, settings["models"][tag], pins, env)
         job.mkdir(parents=True, exist_ok=True)
         (job / "tasks.txt").write_text("\n".join(tasks) + "\n")
         if method in ("tcg", "chopchop"):
             (job / "benchmark.json").write_text(json.dumps([datasets[lang][t] for t in tasks]))
-        env = dict(os.environ, HF_HUB_CACHE=pins[tag], TRANSFORMERS_CACHE=pins[tag], HF_HUB_OFFLINE="1")
-        subprocess.run(command, cwd=ROOT, env=env, check=True)
+        run_driver(command, env)
     if not count:
         raise ValueError("No recorded cases match this selection (task IDs are case-sensitive).")
     return count

@@ -45,6 +45,31 @@ Both the Git checkout and the submission archive include the semantic parser. Th
 
 Setup uses Python 3.12.11 for generation, Python 3.10.18 for Python functional evaluation, Node 22.14.0, TypeScript 6.0.3 and OCaml 5.2.1. Linux x86-64 generation dependency constraints are taken from the final experiment environment. Python-only regrading can use `./setup.sh --evaluation-only`. Generation needs a CUDA-capable GPU with enough memory for the selected model. The paper reports runs on NVIDIA A100s. Model access follows the model provider's terms. The launcher downloads the recorded revision into the Hugging Face cache and uses that revision for the run.
 
+## Run the reviewed experiments
+
+The reviewed selectors `table1` and `table2` correspond to final Tables 3 and 4. After setup, the original commands use the final GenCor and final data. Without `run`, this workflow reads saved programs, checks TypeScript compilation and grades the selected programs. With `run`, it generates, grades, and writes tables for the same selection. For Table 3 it regenerates Vanilla on the recorded failure list and inherits the remaining Vanilla programs. Use a new output directory for each generation run.
+
+```bash
+python3 artifact.py --tables table2 --models codellama-7b --seeds 0 --output output/saved-subset
+python3 artifact.py run --tables table2 --models codellama-7b --seeds 0 --output output/fresh-subset
+```
+
+The table files include TXT, CSV and LaTeX. The reviewed table reports the number of passing programs and the population. The final paper reports pass@1 as a percentage. The grading directory contains the per-program records, summary, evaluator settings and hashes. The reviewed options include `--languages`, `--workers`, `--eval-seed`, `--device`, `--regrade`, `--pass-results`, and `--data` for a native snapshot containing a manifest. The following commands grade a selection and then reuse its summary.
+
+```bash
+./paper-pass --language typescript --tables table2 --models codellama-7b --seeds 0 --output output/grades-ts
+./paper-tables --languages typescript --tables table2 --models codellama-7b --seeds 0 --pass-results output/grades-ts/summary.json --output output/graded-subset
+```
+
+The bundled observations identify the saved program, final outcome and available measurements. The reviewed commands expand the selected cases into a temporary directory. Measurements absent from the archive remain empty.
+
+To select a final table from the saved measurements on CPU, use `tables --experiment` with `main`, `chopchop`, `completeness`, or `ablation`. Optional filters are `--model`, `--language`, and `--seed`. The same filters with `--grades` require all cases in the selected scope. For example, run the following commands.
+
+```bash
+python3 artifact.py tables --experiment ablation --output ablation.json
+python3 artifact.py tables --experiment chopchop --model codellama-7b --seed 0 --output saved-subset.json
+```
+
 ## Regrade saved programs
 
 The following commands run the functional evaluators on three saved programs that passed in the paper. Each emits a JSON record with the saved outcome, new outcome and tests run. The Python evaluator seeds the task process with 0. The time limits are 12 seconds for Python and OCaml and 5 seconds for TypeScript functional tests. Run functional evaluation in an isolated environment intended for executing benchmark programs.
@@ -78,7 +103,7 @@ The same filters select `tcg`, `chopchop`, `repair`, `vanilla`, `policyB` and `f
 For the full experiment, the following commands generate each recorded cohort, grade the resulting programs and compute a separate set of tables. Use `--dry-run` on the generation command to list the work first. The three grading commands read native generation metadata and the bundled tests. The final aggregation checks coverage and reports missing or duplicate observations.
 
 ```bash
-python3 artifact.py run --output output/full
+python3 artifact.py generate --output output/full
 ./paper-pass --run-root output/full --language python --output output/full/python.jsonl
 ./paper-pass --run-root output/full --language ocaml --output output/full/ocaml.jsonl
 ./paper-pass --run-root output/full --language typescript --output output/full/typescript.jsonl

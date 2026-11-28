@@ -23,21 +23,60 @@ def selection(parser, language_required=False):
     parser.add_argument("--task", help="Exact benchmark task ID")
 
 
+REVIEW_OPTIONS = {"--tables", "--models", "--seeds", "--languages", "--data", "--regrade",
+                  "--pass-results", "--workers", "--eval-seed", "--device"}
+
+
+def reviewed_workflow(argv, command):
+    """Plural selectors use the reviewed CLI. An unqualified run grades and tabulates."""
+    flags = {arg.split("=", 1)[0] for arg in argv if arg.startswith("--")}
+    if flags & REVIEW_OPTIONS:
+        return True
+    selectors = {"--experiment", "--model", "--method", "--seed", "--task", "--run-root", "--program-dir",
+                 "--check", "--grades", "--dry-run", "--help"}
+    if command != "grade":
+        selectors.add("--language")
+    if flags & selectors or command in ("generate", "profile"):
+        return False
+    if command == "run" or not argv or argv == ["tables"]:
+        return True
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--output", type=Path)
+    output = parser.parse_known_args(argv)[0].output
+    return output is not None and (output.is_dir() or output.suffix.lower() not in (".json", ".jsonl"))
+
+
 def main():
+    argv = sys.argv[1:]
+    command = argv[0] if argv and not argv[0].startswith("-") else "tables"
+    if reviewed_workflow(argv, command):
+        from paper_experiments import main as reviewed_main
+        reviewed_main()
+        return
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.epilog = "For the reviewed generate–grade–tabulate workflow, use --tables table1 or table2. Pass --tables table1 --help for its options."
     sub = parser.add_subparsers(dest="action", required=True)
     tables = sub.add_parser("tables", help="Aggregate saved per-case observations using the Python standard library")
+    tables.epilog = "For per-program regrading and TXT/CSV/LaTeX output, use --tables table1 or table2."
+    tables.add_argument("--experiment", choices=EXPERIMENTS)
+    tables.add_argument("--model", choices=MODELS)
+    tables.add_argument("--language", choices=DATASETS)
+    tables.add_argument("--seed", choices=tuple(map(str, range(5))))
     tables.add_argument("--check", action="store_true", help="Compare the primary values in all four tables and verify program hashes and task lists")
     tables.add_argument("--grades", nargs="+", type=Path, help="Aggregate fresh paper-pass JSONL files covering the recorded cohorts")
     tables.add_argument("--output", type=Path, help="Write computed values as JSON")
     profile = sub.add_parser("profile", help="Recompute analyzer overhead and paired Freeze OFF ratios from the per-case counters")
     profile.add_argument("--output", type=Path, help="Write computed values as JSON")
-    generate = sub.add_parser("run", help="Run the selected paper configurations")
+    generate = sub.add_parser("run", aliases=["generate"], help="Generate programs for the selected paper configurations")
     selection(generate)
     generate.add_argument("--dry-run", action="store_true", help="Print commands without downloading weights or running generation")
     generate.add_argument("--output", type=Path, default=ROOT / "output/reproduction")
-    args = parser.parse_args(sys.argv[1:] or ["tables", "--check", "--output", "tables.json"])
-    if args.action == "run":
+    args = parser.parse_args(argv)
+    if args.output is not None:
+        dest = args.output.resolve()
+        if dest == ROOT / "data" or ROOT / "data" in dest.parents:
+            parser.error("Output must be outside the bundled experiment data.")
+    if args.action in ("run", "generate"):
         count = run(args)
         print(f"{count} configurations {'selected' if args.dry_run else 'finished'}.")
         return
@@ -48,7 +87,12 @@ def main():
         else:
             print(data, end="")
         return
-    rows = list(cases())
+    filters = {k: getattr(args, k) for k in ("experiment", "model", "language", "seed") if getattr(args, k)}
+    if args.check and filters:
+        parser.error("--check verifies all four published tables; omit it for a subset.")
+    rows = [r for r in cases() if all(r[k] == v for k, v in filters.items())]
+    if not rows:
+        parser.error("No recorded cases match this table selection.")
     if args.grades:
         if args.check:
             parser.error("Use --check with the archived observations. Fresh runs have their own timings and outputs.")

@@ -86,6 +86,8 @@ def aggregate(rows):
         for method in (("gencor", "tcg") if lang == "typescript" else ("gencor",)):
             group = [r for m in MODELS for r in groups["completeness", lang, m, method]]
             kept = len(group) - total(group, "target_error")
+            if not group:
+                continue
             fr = total(group, "false_rejection")
             result[f"completeness/{lang}/{method}"] = dict(population=len(group), preserved=kept, false_rejections=fr,
                                                            preserved_pct=round(100 * kept / len(group), 1),
@@ -94,10 +96,12 @@ def aggregate(rows):
         full = groups["ablation", "python", model, "gencor"]
         immediate = groups["ablation", "python", model, "policyB"]
         unfrozen = groups["ablation", "python", model, "freeze-off"]
-        result[f"ablation/python/{model}"] = dict(gencor_errors=total(full, "target_error"),
-            policyB_errors=total(immediate, "target_error"),
-            gencor_timeouts=sum(r["timeout"] == "1" for r in full if r["seed"] == "0"),
-            freeze_off_timeouts=sum(r["timeout"] == "1" for r in unfrozen))
+        if full and immediate:
+            metrics = dict(gencor_errors=total(full, "target_error"), policyB_errors=total(immediate, "target_error"))
+            if unfrozen:
+                metrics["gencor_timeouts"] = sum(r["timeout"] == "1" for r in full if r["seed"] == "0")
+                metrics["freeze_off_timeouts"] = sum(r["timeout"] == "1" for r in unfrozen)
+            result[f"ablation/python/{model}"] = metrics
     return dict(sorted(result.items()))
 
 

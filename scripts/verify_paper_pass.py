@@ -13,6 +13,7 @@ import time
 
 from camera_tables import DATA, KEY, ROOT, cases, dataset, programs
 from camera_runs import matches, orders, variant_directory
+from paper_tables import target_error
 sys.path.insert(0, str(ROOT))
 from artifact import selection
 sys.path.insert(0, str(ROOT / "tools/gencor"))
@@ -90,27 +91,6 @@ def grade_case(job):
     return result
 
 
-def target_error(meta, code, language, compiler):
-    if language != "typescript":
-        return any(meta[k] for k in ("is_uv", "is_synerr", "is_timeout"))
-    if meta["is_timeout"]:
-        return True
-    generated = code.split("```", 1)[0]
-    result = compiler.inspect(
-        generated, offset=len(generated.encode("utf-16-le")) // 2,
-        include_completions=False, include_symbols=False, skip_hole_probe=True,
-    )
-    diagnostics = result.get("diagnostics")
-    # The bridge may turn a compiler failure into empty diagnostics plus error;
-    # that fail-open generation response is not a successful offline grade.
-    if result.get("error") or result.get("fatalError") or not isinstance(diagnostics, dict):
-        raise ValueError(f"TypeScript inspection failed: {result.get('error', result)}")
-    if not all(isinstance(diagnostics.get(k), list) for k in ("syntactic", "semantic")):
-        raise ValueError(f"Incomplete TypeScript diagnostics: {diagnostics}")
-    return any(d["category"] == "Error" for k in ("syntactic", "semantic")
-               for d in diagnostics[k])
-
-
 def observation(r, meta, compile_error, passed, selected_failure, exception=False):
     exp, lang, method = r["experiment"], r["language"], r["method"]
     timeout = bool(meta.get("is_timeout"))
@@ -142,6 +122,7 @@ def observation(r, meta, compile_error, passed, selected_failure, exception=Fals
 
 def main():
     parser = argparse.ArgumentParser(description="Regrade saved or newly generated programs on the bundled benchmark tests.")
+    parser.epilog = "For parallel cohort grading, summary files and evaluator metadata, use --tables table1 or table2."
     selection(parser, language_required=True)
     location = parser.add_mutually_exclusive_group()
     location.add_argument("--run-root", type=Path, help="Read fresh outputs from the root passed to artifact.py run")
